@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "sourceId": "168946",
+  "sourceSha256": "21c7f0a4a8b79230a6b874366d832d5c889b28aaee4e4ce51fa82bb620d54cae",
+  "reference": "https://www.nekopost.net/novel/14982/51",
+  "reviewedBy": "openai-codex-main-agent",
+  "note": "ดึงเนื้อหาต้นทาง Nekopost ผ่าน API และเทียบข้อความทุกย่อหน้ากับ Markdown (normalized) แล้ว; ข้อความตรงกันและ hash ตรงกับไฟล์ที่เก็บ"
+}

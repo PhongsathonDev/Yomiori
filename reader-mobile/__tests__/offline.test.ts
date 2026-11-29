@@ -236,7 +236,6 @@ describe('metadata, settings and progress compatibility', () => {
     },
   );
 
-<<<<<<< HEAD
   test('Renai metadata skeleton has four characters and no invented readable chapters', async () => {
     const novelId = 'renai-soudan';
     expect(await fetchNovels(true)).toContainEqual(expect.objectContaining({ id: novelId, totalOriginalChapters: 127 }));

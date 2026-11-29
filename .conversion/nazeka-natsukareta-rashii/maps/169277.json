@@ -1,0 +1,821 @@
+{
+  "sourceSha256": "1b17ca5e23ae0ef1f668d62fbc794182c34fc070d8309de66a25e6e91a44ac1b",
+  "tokens": [
+    {
+      "id": "p1-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p1-1",
+              "p2-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 128,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p2-1",
+              "p1-1",
+              "p3-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 38,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p3-1",
+              "p2-1",
+              "p4-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration/คำศัพท์ที่มีเครื่องหมายคำพูด ไม่ใช่บทสนทนา ตามบริบทต้นฉบับ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 68,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p4-1",
+              "p3-1",
+              "p5-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 58,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p5-1",
+              "p4-1",
+              "p6-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p6-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 81,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p6-1",
+              "p5-1",
+              "p7-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-mizuki"
+        }
+      ]
+    },
+    {
+      "id": "p7-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 66,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p7-1",
+              "p6-1",
+              "p8-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-eita"
+        }
+      ]
+    },
+    {
+      "id": "p8-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 126,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p8-1",
+              "p7-1",
+              "p9-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p9-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 45,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p9-1",
+              "p8-1",
+              "p10-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-mizuki"
+        }
+      ]
+    },
+    {
+      "id": "p10-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 88,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p10-1",
+              "p9-1",
+              "p11-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-eita"
+        }
+      ]
+    },
+    {
+      "id": "p11-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 58,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p11-1",
+              "p10-1",
+              "p12-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-mizuki"
+        }
+      ]
+    },
+    {
+      "id": "p12-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 43,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p12-1",
+              "p11-1",
+              "p13-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p13-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 49,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p13-1",
+              "p12-1",
+              "p14-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p14-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 91,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p14-1",
+              "p13-1",
+              "p15-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p15-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 34,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p15-1",
+              "p14-1",
+              "p16-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p16-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 106,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p16-1",
+              "p15-1",
+              "p17-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-eita"
+        }
+      ]
+    },
+    {
+      "id": "p17-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 107,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p17-1",
+              "p16-1",
+              "p18-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-mizuki"
+        }
+      ]
+    },
+    {
+      "id": "p18-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 84,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p18-1",
+              "p17-1",
+              "p19-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-eita"
+        }
+      ]
+    },
+    {
+      "id": "p19-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p19-1",
+              "p18-1",
+              "p20-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-mizuki"
+        }
+      ]
+    },
+    {
+      "id": "p20-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 92,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p20-1",
+              "p19-1",
+              "p21-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p21-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 44,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p21-1",
+              "p20-1",
+              "p22-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p22-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 103,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p22-1",
+              "p21-1",
+              "p23-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-eita"
+        }
+      ]
+    },
+    {
+      "id": "p23-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 48,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p23-1",
+              "p22-1",
+              "p24-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-mizuki"
+        }
+      ]
+    },
+    {
+      "id": "p24-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 120,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p24-1",
+              "p23-1",
+              "p25-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p25-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 45,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p25-1",
+              "p24-1",
+              "p26-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p26-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 116,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p26-1",
+              "p25-1",
+              "p27-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p27-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 51,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p27-1",
+              "p26-1",
+              "p28-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-eita"
+        }
+      ]
+    },
+    {
+      "id": "p28-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p28-1",
+              "p27-1",
+              "p29-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p29-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 48,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p29-1",
+              "p28-1",
+              "p30-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p30-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 36,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p30-1",
+              "p29-1",
+              "p31-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-mizuki"
+        }
+      ]
+    },
+    {
+      "id": "p31-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 32,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p31-1",
+              "p30-1",
+              "p32-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-eita"
+        }
+      ]
+    },
+    {
+      "id": "p32-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 111,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p32-1",
+              "p31-1",
+              "p33-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-mizuki"
+        }
+      ]
+    },
+    {
+      "id": "p33-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 74,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p33-1",
+              "p32-1",
+              "p34-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p34-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 140,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p34-1",
+              "p33-1",
+              "p35-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-eita"
+        }
+      ]
+    },
+    {
+      "id": "p35-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 58,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p35-1",
+              "p34-1",
+              "p36-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-mizuki"
+        }
+      ]
+    },
+    {
+      "id": "p36-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 104,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p36-1",
+              "p35-1",
+              "p37-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-eita"
+        }
+      ]
+    },
+    {
+      "id": "p37-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 96,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p37-1",
+              "p36-1",
+              "p38-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p38-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 13,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p38-1",
+              "p37-1",
+              "p39-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p39-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 72,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p39-1",
+              "p38-1",
+              "p40-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p40-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 119,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p40-1",
+              "p39-1",
+              "p41-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-daiki"
+        }
+      ]
+    },
+    {
+      "id": "p41-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 47,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p41-1",
+              "p40-1",
+              "p42-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-eita"
+        }
+      ]
+    },
+    {
+      "id": "p42-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 51,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p42-1",
+              "p41-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    }
+  ]
+}

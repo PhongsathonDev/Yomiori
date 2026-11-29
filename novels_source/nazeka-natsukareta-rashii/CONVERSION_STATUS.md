@@ -9,7 +9,8 @@
 - **บทสนทนา:** 3,748 บล็อก `dialogue` แยกจาก narration ทุกย่อหน้า; ทุกบล็อกมี `speakerId`/`speakerName` จาก roster จริง ไม่มี `unknown`
 - **ตัวละคร:** 40 คน (ตัวเอก 3 คนเดิม + ครอบครัว เพื่อน โรงเรียน และตัวประกอบที่มีบทพูด) ซิงค์เว็บ/มือถือตรงกัน
 - **ภาพแทรก:** 6 ภาพ (`ch20`, `ch26`, `ch32`, `ch36`, `ch37`, `ch999`) คัดลอกเข้า `reader-web/src/data/novels/nazeka-natsukareta-rashii/illustrations/` และอยู่ใน illustration block ตามตำแหน่งเดิม
-- **ตรวจความครบ:** เทียบข้อความแบบ exact หลังตัดช่องว่าง/เครื่องหมายหัวไฟล์ครบทั้ง 141 ตอน (ผ่านทั้งหมด); `npm run verify` ผ่าน 140/141 ตอน ช่วง 96–100% — ตอน `ch-999` เป็นภาพเดี่ยวไม่มี prose จึงอยู่นอกเกณฑ์อัตราความยาว
+- **ตรวจความครบ:** ผ่าน `conversion audit --complete` เป็น `verified: 141, pending: 0, legacyUnverified: 0, excluded: 0`; มี source-review เทียบเนื้อหากับ Nekopost ครบ 141 รายการ และ map/receipt อยู่ใน `.conversion/nazeka-natsukareta-rashii/`
+- **ตรวจข้อความ:** เทียบข้อความแบบ exact หลังตัดช่องว่าง/เครื่องหมายหัวไฟล์ครบทั้ง 141 ตอน; `npm run verify` ผ่าน 140/141 ตอน ช่วง 96–100% — ตอน `ch-999` เป็นภาพเดี่ยวไม่มี prose จึงอยู่นอกเกณฑ์อัตราความยาว
 - **Manifest:** production build ส่งออก `totalAvailable: 141`, `chapters` 141 รายการ และตัวละคร 40 คน
 - **มือถือเมื่อไม่มี CDN:** roster ยัง bundle ไว้ แต่รายการตอนยังมาจาก manifest/CDN ตามเดิม (ไม่ได้เปลี่ยน runtime bundled scope และไม่ต้องออก APK ใหม่เพื่ออ่านตอนออนไลน์)
 

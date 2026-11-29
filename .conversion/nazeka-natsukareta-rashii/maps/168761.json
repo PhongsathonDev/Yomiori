@@ -1,0 +1,1390 @@
+{
+  "sourceSha256": "c3b4eafebc6d857e21ba70018daec0de72f6b47a3983fe1531eee83a050bb0d0",
+  "tokens": [
+    {
+      "id": "p1-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 37,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p1-1",
+              "p2-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 22,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p2-1",
+              "p1-1",
+              "p4-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 102,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p4-1",
+              "p2-1",
+              "p5-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-eita"
+        }
+      ]
+    },
+    {
+      "id": "p5-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 33,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p5-1",
+              "p4-1",
+              "p6-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-yuzu"
+        }
+      ]
+    },
+    {
+      "id": "p6-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 71,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p6-1",
+              "p5-1",
+              "p7-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-eita"
+        }
+      ]
+    },
+    {
+      "id": "p7-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 121,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p7-1",
+              "p6-1",
+              "p8-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p8-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p8-1",
+              "p7-1",
+              "p9-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p9-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 81,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p9-1",
+              "p8-1",
+              "p10-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p10-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 79,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p10-1",
+              "p9-1",
+              "p11-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p11-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 102,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p11-1",
+              "p10-1",
+              "p12-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration/คำศัพท์ที่มีเครื่องหมายคำพูด ไม่ใช่บทสนทนา ตามบริบทต้นฉบับ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p12-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 90,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p12-1",
+              "p11-1",
+              "p13-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p13-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 46,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p13-1",
+              "p12-1",
+              "p14-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p14-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 101,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p14-1",
+              "p13-1",
+              "p15-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-yuzu"
+        }
+      ]
+    },
+    {
+      "id": "p15-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 84,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p15-1",
+              "p14-1",
+              "p16-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p16-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 85,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p16-1",
+              "p15-1",
+              "p17-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p17-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 59,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p17-1",
+              "p16-1",
+              "p18-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-eita"
+        }
+      ]
+    },
+    {
+      "id": "p18-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 23,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p18-1",
+              "p17-1",
+              "p19-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-yuzu"
+        }
+      ]
+    },
+    {
+      "id": "p19-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 47,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p19-1",
+              "p18-1",
+              "p20-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-eita"
+        }
+      ]
+    },
+    {
+      "id": "p20-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 43,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p20-1",
+              "p19-1",
+              "p21-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-eita"
+        }
+      ]
+    },
+    {
+      "id": "p21-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 37,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p21-1",
+              "p20-1",
+              "p22-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-yuzu"
+        }
+      ]
+    },
+    {
+      "id": "p22-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 58,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p22-1",
+              "p21-1",
+              "p23-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-eita"
+        }
+      ]
+    },
+    {
+      "id": "p23-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 53,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p23-1",
+              "p22-1",
+              "p24-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p24-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 129,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p24-1",
+              "p23-1",
+              "p25-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration/คำศัพท์ที่มีเครื่องหมายคำพูด ไม่ใช่บทสนทนา ตามบริบทต้นฉบับ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p25-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 33,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p25-1",
+              "p24-1",
+              "p26-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p26-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 29,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p26-1",
+              "p25-1",
+              "p27-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p27-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 122,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p27-1",
+              "p26-1",
+              "p28-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p28-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 108,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p28-1",
+              "p27-1",
+              "p29-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p29-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 38,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p29-1",
+              "p28-1",
+              "p30-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p30-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 57,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p30-1",
+              "p29-1",
+              "p31-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p31-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 34,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p31-1",
+              "p30-1",
+              "p32-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-mei"
+        }
+      ]
+    },
+    {
+      "id": "p32-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 27,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p32-1",
+              "p31-1",
+              "p33-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-eita"
+        }
+      ]
+    },
+    {
+      "id": "p33-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 31,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p33-1",
+              "p32-1",
+              "p34-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-mei"
+        }
+      ]
+    },
+    {
+      "id": "p34-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 25,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p34-1",
+              "p33-1",
+              "p35-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-yuzu"
+        }
+      ]
+    },
+    {
+      "id": "p35-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 10,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p35-1",
+              "p34-1",
+              "p36-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-eita"
+        }
+      ]
+    },
+    {
+      "id": "p36-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 42,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p36-1",
+              "p35-1",
+              "p37-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p37-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 34,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p37-1",
+              "p36-1",
+              "p38-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p38-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 26,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p38-1",
+              "p37-1",
+              "p39-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p39-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 63,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p39-1",
+              "p38-1",
+              "p40-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p40-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 71,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p40-1",
+              "p39-1",
+              "p41-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p41-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 114,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p41-1",
+              "p40-1",
+              "p42-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p42-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 80,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p42-1",
+              "p41-1",
+              "p43-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p43-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 70,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p43-1",
+              "p42-1",
+              "p44-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p44-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 29,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p44-1",
+              "p43-1",
+              "p45-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p45-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 55,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p45-1",
+              "p44-1",
+              "p46-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p46-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 71,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p46-1",
+              "p45-1",
+              "p47-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p47-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 65,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p47-1",
+              "p46-1",
+              "p48-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p48-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 117,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p48-1",
+              "p47-1",
+              "p49-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p49-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 108,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p49-1",
+              "p48-1",
+              "p50-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p50-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 62,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p50-1",
+              "p49-1",
+              "p51-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p51-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 43,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p51-1",
+              "p50-1",
+              "p52-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p52-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 107,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p52-1",
+              "p51-1",
+              "p53-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p53-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 32,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p53-1",
+              "p52-1",
+              "p54-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p54-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 44,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p54-1",
+              "p53-1",
+              "p55-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p55-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 101,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p55-1",
+              "p54-1",
+              "p56-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p56-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 22,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p56-1",
+              "p55-1",
+              "p57-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p57-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 50,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p57-1",
+              "p56-1",
+              "p58-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p58-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 55,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p58-1",
+              "p57-1",
+              "p59-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p59-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 81,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p59-1",
+              "p58-1",
+              "p60-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p60-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p60-1",
+              "p59-1",
+              "p61-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p61-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 35,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p61-1",
+              "p60-1",
+              "p62-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p62-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 24,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p62-1",
+              "p61-1",
+              "p63-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p63-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 68,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p63-1",
+              "p62-1",
+              "p64-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p64-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 38,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p64-1",
+              "p63-1",
+              "p65-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p65-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 49,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p65-1",
+              "p64-1",
+              "p66-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p66-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 46,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p66-1",
+              "p65-1",
+              "p67-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-mei"
+        }
+      ]
+    },
+    {
+      "id": "p67-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 36,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p67-1",
+              "p66-1",
+              "p68-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-eita"
+        }
+      ]
+    },
+    {
+      "id": "p68-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 53,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p68-1",
+              "p67-1",
+              "p69-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-mei"
+        }
+      ]
+    },
+    {
+      "id": "p69-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 23,
+          "type": "dialogue",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p69-1",
+              "p68-1",
+              "p70-1"
+            ],
+            "reason": "ผู้พูดยืนยันจาก narration รอบข้าง คำเรียก และลำดับบทสนทนาในตอนเดียวกัน"
+          },
+          "speakerId": "nazeka-yuzu"
+        }
+      ]
+    },
+    {
+      "id": "p70-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 34,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p70-1",
+              "p69-1",
+              "p71-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p71-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 72,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p71-1",
+              "p70-1",
+              "p72-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p72-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 99,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p72-1",
+              "p71-1",
+              "p73-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p73-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 38,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p73-1",
+              "p72-1"
+            ],
+            "reason": "ข้อความนี้เป็น narration ตามบริบทต้นฉบับ ไม่มี speech tag ที่ระบุผู้พูด"
+          }
+        }
+      ]
+    }
+  ]
+}
