@@ -236,6 +236,7 @@ describe('metadata, settings and progress compatibility', () => {
     },
   );
 
+<<<<<<< HEAD
   test('Renai metadata skeleton has four characters and no invented readable chapters', async () => {
     const novelId = 'renai-soudan';
     expect(await fetchNovels(true)).toContainEqual(expect.objectContaining({ id: novelId, totalOriginalChapters: 127 }));
@@ -277,7 +278,7 @@ describe('metadata, settings and progress compatibility', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  test('Nazeka skeleton is discoverable locally with its three characters and no invented first chapter', async () => {
+  test('Nazeka roster is discoverable locally without inventing bundled chapters', async () => {
     const novelId = 'nazeka-natsukareta-rashii';
     const novels = await fetchNovels(true);
     expect(novels.find(novel => novel.id === novelId)).toMatchObject({
@@ -289,7 +290,7 @@ describe('metadata, settings and progress compatibility', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  test('Nazeka skeleton keeps its roster and empty chapter list when the CDN is unavailable', async () => {
+  test('Nazeka keeps its roster and an empty offline chapter list when the CDN is unavailable', async () => {
     const novelId = 'nazeka-natsukareta-rashii';
     expect(await fetchCharacters(novelId)).toEqual(bundledNazekaCharacters);
     expect(await getAvailableChapterList(novelId)).toEqual([]);
