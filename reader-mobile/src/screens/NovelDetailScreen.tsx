@@ -3,7 +3,7 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
+  FlatList,
   TouchableOpacity,
   ActivityIndicator,
   Alert,
@@ -44,6 +44,7 @@ import {
 } from '../services/storage';
 import { ImageLightboxModal } from '../components/ImageLightboxModal';
 import { themes } from '../theme/colors';
+import { getCachedTheme, setCachedTheme } from '../theme/themeCache';
 import { getReadChapterIds } from '../services/chapterReadHistory';
 import { isNovelList } from '../services/validation';
 import bundledNovels from '../data/novels.json';
@@ -80,7 +81,7 @@ const NovelDetailContent: React.FC<Props> = ({ route, navigation }) => {
   const downloadingId = job?.chapterId;
   const [error, setError] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
-  const [currentTheme, setCurrentTheme] = useState<ReaderTheme>('light');
+  const [currentTheme, setCurrentTheme] = useState<ReaderTheme>(() => getCachedTheme());
   const [loading, setLoading] = useState(true);
   const [chaptersLoading, setChaptersLoading] = useState(true);
   const [readChapterIds, setReadChapterIds] = useState<string[]>([]);
@@ -136,6 +137,7 @@ const NovelDetailContent: React.FC<Props> = ({ route, navigation }) => {
           ]);
           const initial = (catalog ?? (bundledNovels as Novel[])).find((n) => n.id === novelId);
           if (!isActive()) return;
+          setCachedTheme(theme);
           setCurrentTheme(theme);
           if (initial) {
             setNovel(initial);
@@ -148,6 +150,7 @@ const NovelDetailContent: React.FC<Props> = ({ route, navigation }) => {
           getAvailableChapterList(novelId, preferCache),
         ]);
         if (!isActive()) return;
+        setCachedTheme(theme);
         setCurrentTheme(theme);
         setNovel(novelList.find((n) => n.id === novelId) ?? null);
         setChapters(chapterList);
@@ -403,9 +406,14 @@ const NovelDetailContent: React.FC<Props> = ({ route, navigation }) => {
           backLabel="กลับชั้นหนังสือ"
         />
       ) : (
-        <ScrollView
+        <FlatList
+          data={activeTab === 'chapters' ? orderedChapters : []}
+          keyExtractor={(item) => item.id}
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
+          initialNumToRender={16}
+          maxToRenderPerBatch={16}
+          windowSize={7}
           refreshControl={
             <RefreshControl
               testID="chapter-refresh"
@@ -418,163 +426,166 @@ const NovelDetailContent: React.FC<Props> = ({ route, navigation }) => {
               colors={[themeColors.primary]}
             />
           }
-        >
-          <NovelDetailHero
-            novel={novel}
-            themeColors={themeColors}
-            downloadedCount={downloadedCount}
-            totalChapters={chapters.length}
-            chaptersLoading={chaptersLoading}
-            readingProgress={readingProgress}
-            resumeChapter={resumeChapter}
-            firstChapter={firstChapter}
-            onStartOrResume={() => {
-              const target = resumeChapter ?? firstChapter;
-              if (target) {
-                navigation.navigate('Reader', { novelId: novel.id, chapterId: target.id });
-              }
-            }}
-            onOpenOfflineStorage={() => {
-              void refreshStorageStats();
-              setShowSettingsModal(true);
-            }}
-            onOpenTranslationSource={() => {
-              void openTranslationSource();
-            }}
-          />
-
-          <View
-            style={[
-              styles.tabSwitcher,
-              { backgroundColor: themeColors.surfaceSubtle },
-            ]}
-          >
-            <TouchableOpacity
-              style={[
-                styles.tabButton,
-                activeTab === 'chapters' && { backgroundColor: themeColors.surfaceElevated },
-              ]}
-              accessibilityRole="tab"
-              accessibilityLabel="สารบัญ"
-              accessibilityState={{ selected: activeTab === 'chapters' }}
-              onPress={() => setActiveTab('chapters')}
-              activeOpacity={0.8}
-            >
-              <BookOpen
-                size={16}
-                color={activeTab === 'chapters' ? themeColors.primary : themeColors.textMuted}
-              />
-              <Text
-                style={[
-                  styles.tabText,
-                  { color: activeTab === 'chapters' ? themeColors.primary : themeColors.textMuted },
-                  activeTab === 'chapters' && styles.tabTextActive,
-                ]}
-              >
-                สารบัญ ({chapters.length})
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[
-                styles.tabButton,
-                activeTab === 'gallery' && { backgroundColor: themeColors.surfaceElevated },
-              ]}
-              accessibilityRole="tab"
-              accessibilityLabel="ภาพและตัวละคร"
-              accessibilityState={{ selected: activeTab === 'gallery' }}
-              onPress={() => setActiveTab('gallery')}
-              activeOpacity={0.8}
-            >
-              <Images
-                size={16}
-                color={activeTab === 'gallery' ? themeColors.primary : themeColors.textMuted}
-              />
-              <Text
-                style={[
-                  styles.tabText,
-                  { color: activeTab === 'gallery' ? themeColors.primary : themeColors.textMuted },
-                  activeTab === 'gallery' && styles.tabTextActive,
-                ]}
-              >
-                ภาพ & ตัวละคร ({illustrations.length + characters.length})
-              </Text>
-            </TouchableOpacity>
-          </View>
-
-          {activeTab === 'chapters' && (
-            <View>
-              {chapters.length > 1 && (
-                <View style={styles.chaptersToolbar}>
-                  <Text style={[styles.chaptersCountText, { color: themeColors.textMuted }]}>
-                    ทั้งหมด {chapters.length} ตอน
-                  </Text>
-                  <TouchableOpacity
-                    accessibilityRole="button"
-                    accessibilityLabel="สลับลำดับตอน"
-                    onPress={() => setChapterSort((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
-                    style={[styles.sortOrderBtn, { backgroundColor: themeColors.surfaceSubtle }]}
-                  >
-                    <ArrowDownUp size={13} color={themeColors.primary} />
-                    <Text style={[styles.sortOrderText, { color: themeColors.primary }]}>
-                      {chapterSort === 'asc' ? 'ตอนแรก → ล่าสุด' : 'ล่าสุด → ตอนแรก'}
-                    </Text>
-                  </TouchableOpacity>
-                </View>
-              )}
-              {historyError && (
-                <ScreenState
-                  colors={themeColors}
-                  message="ยังโหลดประวัติการอ่านไม่ได้"
-                  onRetry={() => {
-                    void loadReadHistory(() => mounted.current);
-                  }}
-                />
-              )}
-              {chaptersLoading ? (
-                <View style={{ paddingVertical: 24 }}>
-                  <ActivityIndicator color={themeColors.primary} />
-                </View>
-              ) : (
-                chapters.length === 0 && (
-                  <ScreenState
-                    colors={themeColors}
-                    message="ยังไม่มีตอนให้อ่าน"
-                    onRetry={retry}
-                  />
-                )
-              )}
-              {orderedChapters.map((ch) => (
-                <ChapterRow
-                  key={ch.id}
-                  chapter={ch}
-                  offlineStatus={downloadedMap[ch.id] ?? 'missing'}
-                  isDownloading={downloadingId === ch.id}
-                  isRead={readChapterIds.includes(ch.id)}
-                  disableActions={job !== null}
-                  themeColors={themeColors}
-                  onPress={() =>
-                    navigation.navigate('Reader', { novelId: novel.id, chapterId: ch.id })
+          ListHeaderComponent={
+            <>
+              <NovelDetailHero
+                novel={novel}
+                themeColors={themeColors}
+                downloadedCount={downloadedCount}
+                totalChapters={chapters.length}
+                chaptersLoading={chaptersLoading}
+                readingProgress={readingProgress}
+                resumeChapter={resumeChapter}
+                firstChapter={firstChapter}
+                onStartOrResume={() => {
+                  const target = resumeChapter ?? firstChapter;
+                  if (target) {
+                    navigation.navigate('Reader', { novelId: novel.id, chapterId: target.id });
                   }
-                  onDownload={() => {
-                    void handleDownloadChapter(ch.id);
-                  }}
-                />
-              ))}
-            </View>
-          )}
+                }}
+                onOpenOfflineStorage={() => {
+                  void refreshStorageStats();
+                  setShowSettingsModal(true);
+                }}
+                onOpenTranslationSource={() => {
+                  void openTranslationSource();
+                }}
+              />
 
-          {activeTab === 'gallery' && (
-            <NovelGalleryTab
-              novelId={novelId}
-              characters={characters}
-              characterVersion={characterVersion}
-              illustrations={illustrations}
+              <View
+                style={[
+                  styles.tabSwitcher,
+                  { backgroundColor: themeColors.surfaceSubtle },
+                ]}
+              >
+                <TouchableOpacity
+                  style={[
+                    styles.tabButton,
+                    activeTab === 'chapters' && { backgroundColor: themeColors.surfaceElevated },
+                  ]}
+                  accessibilityRole="tab"
+                  accessibilityLabel="สารบัญ"
+                  accessibilityState={{ selected: activeTab === 'chapters' }}
+                  onPress={() => setActiveTab('chapters')}
+                  activeOpacity={0.8}
+                >
+                  <BookOpen
+                    size={16}
+                    color={activeTab === 'chapters' ? themeColors.primary : themeColors.textMuted}
+                  />
+                  <Text
+                    style={[
+                      styles.tabText,
+                      { color: activeTab === 'chapters' ? themeColors.primary : themeColors.textMuted },
+                      activeTab === 'chapters' && styles.tabTextActive,
+                    ]}
+                  >
+                    สารบัญ ({chapters.length})
+                  </Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={[
+                    styles.tabButton,
+                    activeTab === 'gallery' && { backgroundColor: themeColors.surfaceElevated },
+                  ]}
+                  accessibilityRole="tab"
+                  accessibilityLabel="ภาพและตัวละคร"
+                  accessibilityState={{ selected: activeTab === 'gallery' }}
+                  onPress={() => setActiveTab('gallery')}
+                  activeOpacity={0.8}
+                >
+                  <Images
+                    size={16}
+                    color={activeTab === 'gallery' ? themeColors.primary : themeColors.textMuted}
+                  />
+                  <Text
+                    style={[
+                      styles.tabText,
+                      { color: activeTab === 'gallery' ? themeColors.primary : themeColors.textMuted },
+                      activeTab === 'gallery' && styles.tabTextActive,
+                    ]}
+                  >
+                    ภาพ & ตัวละคร ({illustrations.length + characters.length})
+                  </Text>
+                </TouchableOpacity>
+              </View>
+
+              {activeTab === 'chapters' && (
+                <>
+                  {chapters.length > 1 && (
+                    <View style={styles.chaptersToolbar}>
+                      <Text style={[styles.chaptersCountText, { color: themeColors.textMuted }]}>
+                        ทั้งหมด {chapters.length} ตอน
+                      </Text>
+                      <TouchableOpacity
+                        accessibilityRole="button"
+                        accessibilityLabel="สลับลำดับตอน"
+                        onPress={() => setChapterSort((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
+                        style={[styles.sortOrderBtn, { backgroundColor: themeColors.surfaceSubtle }]}
+                      >
+                        <ArrowDownUp size={13} color={themeColors.primary} />
+                        <Text style={[styles.sortOrderText, { color: themeColors.primary }]}>
+                          {chapterSort === 'asc' ? 'ตอนแรก → ล่าสุด' : 'ล่าสุด → ตอนแรก'}
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
+                  )}
+                  {historyError && (
+                    <ScreenState
+                      colors={themeColors}
+                      message="ยังโหลดประวัติการอ่านไม่ได้"
+                      onRetry={() => {
+                        void loadReadHistory(() => mounted.current);
+                      }}
+                    />
+                  )}
+                  {chaptersLoading ? (
+                    <View style={{ paddingVertical: 24 }}>
+                      <ActivityIndicator color={themeColors.primary} />
+                    </View>
+                  ) : (
+                    chapters.length === 0 && (
+                      <ScreenState
+                        colors={themeColors}
+                        message="ยังไม่มีตอนให้อ่าน"
+                        onRetry={retry}
+                      />
+                    )
+                  )}
+                </>
+              )}
+            </>
+          }
+          renderItem={({ item: ch }) => (
+            <ChapterRow
+              chapter={ch}
+              offlineStatus={downloadedMap[ch.id] ?? 'missing'}
+              isDownloading={downloadingId === ch.id}
+              isRead={readChapterIds.includes(ch.id)}
+              disableActions={job !== null}
               themeColors={themeColors}
-              onOpenLightbox={openLightbox}
+              onPress={() =>
+                navigation.navigate('Reader', { novelId: novel.id, chapterId: ch.id })
+              }
+              onDownload={() => {
+                void handleDownloadChapter(ch.id);
+              }}
             />
           )}
-        </ScrollView>
+          ListFooterComponent={
+            activeTab === 'gallery' ? (
+              <NovelGalleryTab
+                novelId={novelId}
+                characters={characters}
+                characterVersion={characterVersion}
+                illustrations={illustrations}
+                themeColors={themeColors}
+                onOpenLightbox={openLightbox}
+              />
+            ) : undefined
+          }
+        />
       )}
 
       <ImageLightboxModal

@@ -126,7 +126,7 @@ const ChapterCommentsContent: React.FC<Props> = ({ novelId, chapterId, theme }) 
   const displayedComments = expanded || comments.length <= 4 ? comments : comments.slice(0, 4);
 
   return (
-    <View style={[styles.container, { backgroundColor: themeColors.card, borderColor: themeColors.cardBorder }]}>
+    <View style={[styles.container, { backgroundColor: themeColors.surfaceElevated, borderColor: themeColors.border }]}>
       {/* Header */}
       <View style={styles.header}>
         <View style={styles.headerLeft}>
@@ -135,7 +135,7 @@ const ChapterCommentsContent: React.FC<Props> = ({ novelId, chapterId, theme }) 
           </View>
           <Text style={[styles.title, { color: themeColors.text }]}>ความคิดเห็นของเพื่อนร่วมอ่าน</Text>
         </View>
-        <View style={[styles.badge, { backgroundColor: themeColors.cardBorder }]}>
+        <View style={[styles.badge, { backgroundColor: themeColors.surfaceSubtle }]}>
           <Text style={[styles.badgeText, { color: themeColors.textMuted }]}>{comments.length} ข้อความ</Text>
         </View>
       </View>
@@ -145,7 +145,7 @@ const ChapterCommentsContent: React.FC<Props> = ({ novelId, chapterId, theme }) 
       </Text>
 
       {/* Comment Input Box */}
-      <View style={[styles.inputBox, { backgroundColor: themeColors.background, borderColor: themeColors.cardBorder }]}>
+      <View style={[styles.inputBox, { backgroundColor: themeColors.surfaceSubtle, borderColor: themeColors.border }]}>
         <View style={[styles.avatarMini, { backgroundColor: themeColors.primary }]}>
           <Text style={styles.avatarInitial}>คุณ</Text>
         </View>
@@ -162,10 +162,11 @@ const ChapterCommentsContent: React.FC<Props> = ({ novelId, chapterId, theme }) 
         <TouchableOpacity
           style={[
             styles.sendBtn,
-            { backgroundColor: inputVal.trim() ? themeColors.primary : themeColors.cardBorder },
+            { backgroundColor: inputVal.trim() ? themeColors.primary : themeColors.border },
           ]}
           accessibilityRole="button"
           accessibilityLabel="บันทึกความคิดเห็น"
+          hitSlop={6}
           disabled={!inputVal.trim() || submitting || loading}
           onPress={handleSendComment}
           activeOpacity={0.7}
@@ -173,7 +174,7 @@ const ChapterCommentsContent: React.FC<Props> = ({ novelId, chapterId, theme }) 
           {submitting ? (
             <ActivityIndicator size="small" color="#fff" />
           ) : (
-            <Send size={15} color="#fff" />
+            <Send size={16} color="#fff" />
           )}
         </TouchableOpacity>
       </View>
@@ -196,8 +197,8 @@ const ChapterCommentsContent: React.FC<Props> = ({ novelId, chapterId, theme }) 
                 style={[
                   styles.commentCard,
                   {
-                    backgroundColor: item.isUser ? themeColors.primaryBg : themeColors.background,
-                    borderColor: item.isUser ? themeColors.primary : themeColors.cardBorder,
+                    backgroundColor: item.isUser ? themeColors.primaryBg : themeColors.surfaceSubtle,
+                    borderColor: item.isUser ? themeColors.primary : themeColors.border,
                   },
                 ]}
               >
@@ -238,7 +239,7 @@ const ChapterCommentsContent: React.FC<Props> = ({ novelId, chapterId, theme }) 
                   <TouchableOpacity
                     style={[
                       styles.likeBtn,
-                      isLiked && { backgroundColor: '#fee2e2' },
+                      isLiked && { backgroundColor: 'rgba(239, 68, 68, 0.16)' },
                     ]}
                     onPress={() => handleLike(item.id)}
                     activeOpacity={0.7}
@@ -270,8 +271,8 @@ const ChapterCommentsContent: React.FC<Props> = ({ novelId, chapterId, theme }) 
                           style={[
                             styles.replyCard,
                             {
-                              backgroundColor: themeColors.card,
-                              borderColor: themeColors.cardBorder,
+                              backgroundColor: themeColors.surfaceElevated,
+                              borderColor: themeColors.border,
                             },
                           ]}
                         >
@@ -303,7 +304,7 @@ const ChapterCommentsContent: React.FC<Props> = ({ novelId, chapterId, theme }) 
                             <TouchableOpacity
                               style={[
                                 styles.likeBtn,
-                                isReplyLiked && { backgroundColor: '#fee2e2' },
+                                isReplyLiked && { backgroundColor: 'rgba(239, 68, 68, 0.16)' },
                               ]}
                               onPress={() => handleLike(reply.id)}
                               activeOpacity={0.7}
@@ -429,9 +430,9 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   sendBtn: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     justifyContent: 'center',
     alignItems: 'center',
   },

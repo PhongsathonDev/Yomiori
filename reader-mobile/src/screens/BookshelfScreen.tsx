@@ -16,6 +16,7 @@ import {
   getShelfSort, saveShelfSort, selectShelfNovels, selectContinueNovel,
 } from '../services/bookshelf';
 import { themes } from '../theme/colors';
+import { getCachedTheme, setCachedTheme } from '../theme/themeCache';
 import bundledNovels from '../data/novels.json';
 import { ScreenState } from '../components/ScreenState';
 import { BookCover } from '../components/BookCover';
@@ -28,7 +29,7 @@ const tabs: { value: ShelfTab; label: string }[] = [
 export const BookshelfScreen: React.FC<Props> = ({ navigation }) => {
   const [novels, setNovels] = useState<Novel[]>(bundledNovels as Novel[]);
   const novelsRef = useRef(novels);
-  const [currentTheme, setCurrentTheme] = useState<ReaderTheme>('light');
+  const [currentTheme, setCurrentTheme] = useState<ReaderTheme>(() => getCachedTheme());
   const [progress, setProgress] = useState<Record<string, ReadingProgress | null>>({});
   const [chapters, setChapters] = useState<Record<string, ChapterListItem[]>>({});
   const [statuses, setStatuses] = useState<ShelfStatuses>({});
@@ -79,7 +80,7 @@ export const BookshelfScreen: React.FC<Props> = ({ navigation }) => {
     };
     // Personal state and the local catalog do not wait for the remote catalog.
     void loadPersonal(novelsRef.current);
-    void getSavedTheme().then(theme => { if (isActive()) setCurrentTheme(theme); });
+    void getSavedTheme().then(theme => { setCachedTheme(theme); if (isActive()) setCurrentTheme(theme); });
     try {
       const cached = await fetchNovels(true);
       if (!isActive()) return;
@@ -158,6 +159,7 @@ export const BookshelfScreen: React.FC<Props> = ({ navigation }) => {
 
   const toggleTheme = async () => {
     const next = currentTheme === 'light' ? 'sepia' : currentTheme === 'sepia' ? 'dark' : 'light';
+    setCachedTheme(next);
     setCurrentTheme(next);
     try { await saveTheme(next); }
     catch { if (mounted.current) Alert.alert('บันทึกธีมไม่ได้', 'กรุณาลองอีกครั้ง'); }
@@ -361,7 +363,7 @@ export const BookshelfScreen: React.FC<Props> = ({ navigation }) => {
                   <BookCover uri={novel.coverUrl} style={[styles.cover, isEmptyNovel && styles.coverDimmed]} />
                   <View style={[styles.coverBadge, { backgroundColor: isCompleted ? colors.primary : 'rgba(18, 16, 15, 0.76)' }]}>
                     <Text numberOfLines={1} style={styles.coverBadgeText}>
-                      {chCount === undefined ? 'กำลังโหลด' : isEmptyNovel ? '0 ตอน' : `${chCount} ตอน`}
+                      {chCount === undefined ? 'กำลังโหลด' : isEmptyNovel ? 'เร็วๆ นี้' : `${chCount} ตอน`}
                     </Text>
                   </View>
                 </View>

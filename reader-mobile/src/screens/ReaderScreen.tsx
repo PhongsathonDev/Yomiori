@@ -37,6 +37,7 @@ import {
   getReadingProgress,
 } from '../services/storage';
 import { themes } from '../theme/colors';
+import { getCachedTheme, setCachedTheme } from '../theme/themeCache';
 import { chapterDisplayTitle } from '../utils/chapterTitle';
 import { getReadChapterIds, markChapterRead } from '../services/chapterReadHistory';
 import { readerStyles as styles } from '../theme/readerStyles';
@@ -95,7 +96,7 @@ const ReaderContent: React.FC<Props> = ({ route, navigation }) => {
   const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(null);
 
   // Settings & Immersion
-  const [currentTheme, setCurrentTheme] = useState<ReaderTheme>('light');
+  const [currentTheme, setCurrentTheme] = useState<ReaderTheme>(() => getCachedTheme());
   const [fontSize, setFontSize] = useState(isTablet ? 19 : 17);
   const [defaultFontSize] = useState(isTablet ? 19 : 17);
   const [fontFamily, setFontFamily] = useState<FontOption>('Sarabun');
@@ -179,11 +180,14 @@ const ReaderContent: React.FC<Props> = ({ route, navigation }) => {
     const appState = AppState.addEventListener('change', state => {
       if (state !== 'active') writer.flush();
     });
+    // Apply saved theme immediately so Dark/Sepia never flashes light while a chapter fetches.
+    void getSavedTheme().then(theme => { setCachedTheme(theme); if (active) setCurrentTheme(theme); }).catch(() => undefined);
     void Promise.all([
       getSavedTheme(), getSavedFontSize(defaultFontSize), getSavedFontFamily(),
       getSavedLineHeight(), getChapterForReading(novelId, chapterId), getReadingProgress(novelId),
     ]).then(([theme, size, family, lineHeight, result, progress]) => {
       if (!active) return;
+      setCachedTheme(theme);
       setCurrentTheme(theme);
       setFontSize(size);
       setFontFamily(family);
@@ -285,6 +289,7 @@ const ReaderContent: React.FC<Props> = ({ route, navigation }) => {
   }, []);
 
   const handleToggleTheme = async (nextTheme: ReaderTheme) => {
+    setCachedTheme(nextTheme);
     setCurrentTheme(nextTheme);
     await saveTheme(nextTheme).catch(() => setProgressWarning(true));
   };

@@ -7,8 +7,9 @@ import {
   TouchableOpacity,
   Image,
   ScrollView,
-  TouchableWithoutFeedback,
+  Pressable,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { X, Sparkles, User } from 'lucide-react-native';
 import { Character, ReaderTheme } from '../types';
 import { themes } from '../theme/colors';
@@ -56,99 +57,108 @@ export const CharacterDetailModal: React.FC<Props> = ({
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <TouchableWithoutFeedback onPress={onClose}>
-        <View style={styles.overlay}>
-          <TouchableWithoutFeedback>
-            <View
-              style={[
-                styles.modalCard,
-                {
-                  backgroundColor: themeColors.card,
-                  borderColor: themeColors.cardBorder,
-                },
-              ]}
-            >
-              {/* Close Button */}
-              <TouchableOpacity style={styles.closeBtn} onPress={onClose}>
-                <X size={20} color={themeColors.textMuted} />
-              </TouchableOpacity>
+      <View style={styles.overlay}>
+        <Pressable
+          accessible={false}
+          onPress={onClose}
+          style={[StyleSheet.absoluteFill, { backgroundColor: themeColors.overlay }]}
+        />
+        <SafeAreaView
+          edges={['bottom']}
+          accessibilityViewIsModal
+          style={[
+            styles.sheet,
+            {
+              backgroundColor: themeColors.surfaceSheet,
+              borderColor: themeColors.border,
+            },
+          ]}
+        >
+          <View style={[styles.sheetHandle, { backgroundColor: themeColors.sheetHandle }]} />
+          <TouchableOpacity
+            accessibilityRole="button"
+            accessibilityLabel="ปิดข้อมูลตัวละคร"
+            style={styles.closeBtn}
+            onPress={onClose}
+          >
+            <X size={20} color={themeColors.textMuted} />
+          </TouchableOpacity>
 
-              <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
-                {/* Big Avatar */}
-                <View style={styles.avatarWrapper}>
-                  {avatarSource ? (
-                    <Image
-                      source={avatarSource}
-                      style={[styles.bigAvatar, { borderColor: charColor }]}
-                      resizeMode="cover"
-                    />
-                  ) : (
+          <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
+            <View style={styles.avatarWrapper}>
+              {avatarSource ? (
+                <Image
+                  source={avatarSource}
+                  style={[styles.bigAvatar, { borderColor: charColor }]}
+                  resizeMode="cover"
+                />
+              ) : (
+                <View
+                  style={[
+                    styles.bigAvatarPlaceholder,
+                    { borderColor: charColor, backgroundColor: `${charColor}18` },
+                  ]}
+                >
+                  <User size={44} color={charColor} />
+                </View>
+              )}
+              <View style={[styles.colorBadge, { backgroundColor: charColor, borderColor: themeColors.surfaceSheet }]} />
+            </View>
+
+            <Text style={[styles.charName, { color: themeColors.text }]}>
+              {character.name}
+            </Text>
+
+            {character.role ? (
+              <View style={[styles.roleBadge, { backgroundColor: `${charColor}18` }]}>
+                <Sparkles size={12} color={charColor} />
+                <Text style={[styles.roleText, { color: charColor }]}>
+                  {character.role}
+                </Text>
+              </View>
+            ) : null}
+
+            {character.aliases && character.aliases.length > 0 ? (
+              <View style={styles.aliasContainer}>
+                <Text style={[styles.aliasLabel, { color: themeColors.textMuted }]}>
+                  ชื่อเรียกอื่น / สรรพนาม
+                </Text>
+                <View style={styles.aliasChips}>
+                  {character.aliases.map((alias, idx) => (
                     <View
+                      key={idx}
                       style={[
-                        styles.bigAvatarPlaceholder,
-                        { borderColor: charColor, backgroundColor: `${charColor}15` },
+                        styles.aliasChip,
+                        { backgroundColor: themeColors.primaryBg },
                       ]}
                     >
-                      <User size={48} color={charColor} />
+                      <Text style={[styles.aliasText, { color: themeColors.primary }]}>
+                        {alias}
+                      </Text>
                     </View>
-                  )}
-                  <View style={[styles.colorBadge, { backgroundColor: charColor }]} />
+                  ))}
                 </View>
+              </View>
+            ) : null}
 
-                {/* Character Name & Role */}
-                <Text style={[styles.charName, { color: themeColors.text }]}>
-                  {character.name}
+            {character.description ? (
+              <View
+                style={[
+                  styles.descCard,
+                  { backgroundColor: themeColors.surfaceSubtle, borderColor: themeColors.border },
+                ]}
+              >
+                <Text style={[styles.descTitle, { color: themeColors.text }]}>
+                  ข้อมูลและบุคลิกตัวละคร
                 </Text>
-
-                {character.role ? (
-                  <View style={[styles.roleBadge, { backgroundColor: `${charColor}18` }]}>
-                    <Sparkles size={12} color={charColor} />
-                    <Text style={[styles.roleText, { color: charColor }]}>
-                      {character.role}
-                    </Text>
-                  </View>
-                ) : null}
-
-                {/* Aliases */}
-                {character.aliases && character.aliases.length > 0 ? (
-                  <View style={styles.aliasContainer}>
-                    <Text style={[styles.aliasLabel, { color: themeColors.textMuted }]}>
-                      ชื่อเรียกอื่น / สรรพนาม:
-                    </Text>
-                    <View style={styles.aliasChips}>
-                      {character.aliases.map((alias, idx) => (
-                        <View
-                          key={idx}
-                          style={[
-                            styles.aliasChip,
-                            { backgroundColor: themeColors.primaryBg },
-                          ]}
-                        >
-                          <Text style={[styles.aliasText, { color: themeColors.primary }]}>
-                            {alias}
-                          </Text>
-                        </View>
-                      ))}
-                    </View>
-                  </View>
-                ) : null}
-
-                {/* Description */}
-                {character.description ? (
-                  <View style={[styles.descCard, { backgroundColor: themeColors.background, borderColor: themeColors.border }]}>
-                    <Text style={[styles.descTitle, { color: themeColors.text }]}>
-                      ข้อมูลและบุคลิกตัวละคร
-                    </Text>
-                    <Text style={[styles.descBody, { color: themeColors.narrationText }]}>
-                      {character.description}
-                    </Text>
-                  </View>
-                ) : null}
-              </ScrollView>
-            </View>
-          </TouchableWithoutFeedback>
-        </View>
-      </TouchableWithoutFeedback>
+                <Text style={[styles.descBody, { color: themeColors.narrationText }]}>
+                  {character.description}
+                </Text>
+              </View>
+            ) : null}
+          </ScrollView>
+        </SafeAreaView>
+      </View>
     </Modal>
   );
 };
@@ -156,51 +166,59 @@ export const CharacterDetailModal: React.FC<Props> = ({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.6)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 24,
+    justifyContent: 'flex-end',
   },
-  modalCard: {
+  sheet: {
     width: '100%',
-    maxWidth: 480,
+    maxWidth: 560,
     maxHeight: '80%',
-    borderRadius: 20,
-    borderWidth: 1,
-    padding: 20,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.2,
-    shadowRadius: 16,
-    elevation: 10,
+    alignSelf: 'center',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    borderTopWidth: 1,
+    borderLeftWidth: 1,
+    borderRightWidth: 1,
+    paddingTop: 10,
+    paddingHorizontal: 20,
+    paddingBottom: 16,
+  },
+  sheetHandle: {
+    width: 36,
+    height: 4,
+    borderRadius: 2,
+    alignSelf: 'center',
+    marginBottom: 4,
   },
   closeBtn: {
     position: 'absolute',
-    top: 14,
-    right: 14,
+    top: 12,
+    right: 12,
     zIndex: 10,
-    padding: 6,
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   content: {
     alignItems: 'center',
-    paddingTop: 8,
-    paddingBottom: 10,
+    paddingTop: 12,
+    paddingBottom: 12,
   },
   avatarWrapper: {
     position: 'relative',
     marginBottom: 12,
   },
   bigAvatar: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
-    borderWidth: 3,
+    width: 92,
+    height: 92,
+    borderRadius: 46,
+    borderWidth: 2.5,
   },
   bigAvatarPlaceholder: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
-    borderWidth: 3,
+    width: 92,
+    height: 92,
+    borderRadius: 46,
+    borderWidth: 2.5,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -211,11 +229,10 @@ const styles = StyleSheet.create({
     width: 20,
     height: 20,
     borderRadius: 10,
-    borderWidth: 2,
-    borderColor: '#ffffff',
+    borderWidth: 2.5,
   },
   charName: {
-    fontSize: 20,
+    fontSize: 19,
     fontWeight: '800',
     textAlign: 'center',
     marginBottom: 6,
@@ -238,7 +255,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   aliasLabel: {
-    fontSize: 11,
+    fontSize: 11.5,
     fontWeight: '600',
     marginBottom: 6,
   },
@@ -248,27 +265,27 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   aliasChip: {
-    paddingHorizontal: 8,
+    paddingHorizontal: 10,
     paddingVertical: 4,
-    borderRadius: 6,
+    borderRadius: 8,
   },
   aliasText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
   },
   descCard: {
     width: '100%',
     padding: 14,
-    borderRadius: 12,
+    borderRadius: 14,
     borderWidth: 1,
   },
   descTitle: {
-    fontSize: 12,
+    fontSize: 12.5,
     fontWeight: '700',
-    marginBottom: 4,
+    marginBottom: 5,
   },
   descBody: {
-    fontSize: 13,
-    lineHeight: 20,
+    fontSize: 13.5,
+    lineHeight: 21,
   },
 });

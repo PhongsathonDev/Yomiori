@@ -1,15 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Modal,
   View,
   Text,
   StyleSheet,
   TouchableOpacity,
+  Pressable,
   ScrollView,
-  Dimensions,
+  useWindowDimensions,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
+import { X } from 'lucide-react-native';
 import { OfflineImage } from './OfflineImage';
 
 interface ImageLightboxModalProps {
@@ -21,8 +23,6 @@ interface ImageLightboxModalProps {
   onClose: () => void;
 }
 
-const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
-
 export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
   visible,
   imageUrl,
@@ -32,6 +32,8 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
   onClose,
 }) => {
   const insets = useSafeAreaInsets();
+  const { width: screenWidth, height: screenHeight } = useWindowDimensions();
+  const [showOverlay, setShowOverlay] = useState(true);
 
   if (!visible || !imageUrl) return null;
 
@@ -47,21 +49,24 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
         <StatusBar style="light" />
 
         {/* Top Header / Close Button */}
-        <View style={[styles.header, { top: Math.max(16, insets.top + 8) }]}>
-          <TouchableOpacity
-            style={styles.closeButton}
-            onPress={onClose}
-            accessibilityLabel="ปิดภาพขยาย"
-            hitSlop={{ top: 16, bottom: 16, left: 16, right: 16 }}
-            activeOpacity={0.8}
-          >
-            <Text style={styles.closeIcon}>✕</Text>
-          </TouchableOpacity>
-        </View>
+        {showOverlay && (
+          <View style={[styles.header, { top: Math.max(16, insets.top + 8) }]}>
+            <TouchableOpacity
+              style={styles.closeButton}
+              onPress={onClose}
+              accessibilityRole="button"
+              accessibilityLabel="ปิดภาพขยาย"
+              hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+              activeOpacity={0.8}
+            >
+              <X size={20} color="#ffffff" />
+            </TouchableOpacity>
+          </View>
+        )}
 
         {/* Zoomable Image Container */}
         <ScrollView
-          style={styles.scrollView}
+          style={{ flex: 1, width: screenWidth }}
           contentContainerStyle={styles.scrollContent}
           centerContent={true}
           minimumZoomScale={1}
@@ -70,20 +75,23 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
           showsVerticalScrollIndicator={false}
           bouncesZoom={true}
         >
-          <View style={styles.imageWrapper}>
+          <Pressable
+            onPress={() => setShowOverlay((prev) => !prev)}
+            style={{ width: screenWidth, height: screenHeight, justifyContent: 'center', alignItems: 'center' }}
+          >
             <OfflineImage
               novelId={novelId}
               src={imageUrl}
               accessibilityLabel={caption || title || 'ภาพประกอบนิยาย'}
               color="#ffffff"
-              style={styles.image}
+              style={{ width: screenWidth * 0.96, height: screenHeight * 0.82 }}
               resizeMode="contain"
             />
-          </View>
+          </Pressable>
         </ScrollView>
 
         {/* Bottom Editorial Caption */}
-        {(title || caption) && (
+        {showOverlay && (title || caption) && (
           <View style={[styles.captionContainer, { bottom: Math.max(24, insets.bottom + 16) }]}>
             {title ? <Text style={styles.captionTitle}>{title}</Text> : null}
             {caption ? <Text style={styles.captionText}>{caption}</Text> : null}
@@ -97,7 +105,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.94)',
+    backgroundColor: 'rgba(0, 0, 0, 0.95)',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -109,48 +117,28 @@ const styles = StyleSheet.create({
   closeButton: {
     width: 44,
     height: 44,
-    borderRadius: 20,
-    backgroundColor: 'rgba(255, 255, 255, 0.18)',
+    borderRadius: 22,
+    backgroundColor: 'rgba(255, 255, 255, 0.16)',
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.25)',
-  },
-  closeIcon: {
-    color: '#ffffff',
-    fontSize: 18,
-    fontWeight: '600',
-    lineHeight: 20,
-  },
-  scrollView: {
-    flex: 1,
-    width: SCREEN_WIDTH,
+    borderColor: 'rgba(255, 255, 255, 0.24)',
   },
   scrollContent: {
     flexGrow: 1,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  imageWrapper: {
-    width: SCREEN_WIDTH,
-    height: SCREEN_HEIGHT,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  image: {
-    width: SCREEN_WIDTH * 0.95,
-    height: SCREEN_HEIGHT * 0.78,
-  },
   captionContainer: {
     position: 'absolute',
     left: 20,
     right: 20,
-    backgroundColor: 'rgba(18, 18, 20, 0.85)',
+    backgroundColor: 'rgba(18, 18, 22, 0.88)',
     paddingVertical: 14,
     paddingHorizontal: 18,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: 'rgba(255, 255, 255, 0.12)',
     alignItems: 'center',
     zIndex: 90,
   },
