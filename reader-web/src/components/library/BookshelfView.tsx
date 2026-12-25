@@ -1,17 +1,17 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import type { Novel } from '../../types';
+import type { ReadingProgressMap } from '../../services/storage';
 import { getAssetUrl } from '../../utils/assets';
-import { Play, Layers, PlusCircle, BookMarked, Sparkles, Edit3 } from 'lucide-react';
-import { getChapterDialogueCount, type ChapterLike } from './helpers';
+import { Edit3 } from 'lucide-react';
+import { cleanChapterTitle, type ChapterLike } from './helpers';
 
 interface BookshelfViewProps {
   novels: Novel[];
-  currentNovel: Novel;
   chapters: ChapterLike[];
   lastReadNovel: Novel;
   lastReadChapter?: ChapterLike;
+  readingProgress?: ReadingProgressMap;
   canEdit: boolean;
-  onSelectNovel: (novel: Novel) => void;
   onOpenNovelDetail: (novel: Novel) => void;
   onSelectChapter: (chapterId: string, novelId?: string) => void;
   onEditNovel?: (novel: Novel) => void;
@@ -19,77 +19,116 @@ interface BookshelfViewProps {
 
 export const BookshelfView: React.FC<BookshelfViewProps> = ({
   novels,
-  currentNovel,
   chapters,
   lastReadNovel,
   lastReadChapter,
+  readingProgress,
   canEdit,
-  onSelectNovel,
   onOpenNovelDetail,
   onSelectChapter,
   onEditNovel,
 }) => {
   const [selectedTag, setSelectedTag] = useState<string>('all');
 
-  const allTags = Array.from(new Set(novels.flatMap((n) => n.tags)));
+  const allTags = useMemo(
+    () => Array.from(new Set(novels.flatMap((n) => n.tags))).sort((a, b) => a.localeCompare(b)),
+    [novels]
+  );
+
   const filteredNovels =
     selectedTag === 'all' ? novels : novels.filter((n) => n.tags.includes(selectedTag));
 
+  const chaptersByNovel = useMemo(() => {
+    const map = new Map<string, ChapterLike[]>();
+    for (const ch of chapters) {
+      const list = map.get(ch.novelId);
+      if (list) list.push(ch);
+      else map.set(ch.novelId, [ch]);
+    }
+    return map;
+  }, [chapters]);
+
+  const heroNovelChapters = chaptersByNovel.get(lastReadNovel.id) || [];
+  const heroRecord = readingProgress?.[lastReadNovel.id];
+  const isResume = Boolean(heroRecord && lastReadChapter && heroRecord.chapterId === lastReadChapter.id);
+  const heroPercent =
+    isResume && heroRecord
+      ? Math.max(0, Math.min(100, Math.round(heroRecord.scrollPercent ?? 0)))
+      : 0;
+
   return (
-    <div className="page-container animate-fade-in">
+    <main id="main" className="animate-fade-in">
       {lastReadChapter && (
-        <div className="glass-panel continue-banner">
-          <div className="continue-banner-info">
-            <img
-              src={getAssetUrl(lastReadNovel.coverUrl)}
-              alt={lastReadNovel.title}
-              className="continue-banner-cover"
-            />
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
-                <span className="chapter-badge-last-read">
-                  <Sparkles size={12} />
-                  อ่านค้างไว้ล่าสุด
-                </span>
-                <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                  {lastReadNovel.title.split('ผม')[0].split('แอบ')[0]}
-                </span>
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="wrap">
+            <div className="hero-inner">
+              <div className="hero-book">
+                <img
+                  className="hero-cover"
+                  src={getAssetUrl(lastReadNovel.coverUrl)}
+                  alt={`ปก ${lastReadNovel.title}`}
+                />
               </div>
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1.35, marginBottom: '4px' }}>
-                {lastReadChapter.title}
-              </h3>
-              <div style={{ fontSize: '0.78rem', color: 'var(--text-faint)' }}>
-                ตอนที่ {lastReadChapter.chapterNumber} • {getChapterDialogueCount(lastReadChapter)} บรรทัดบทสนทนา
+
+              <div className="hero-copy">
+                <p className="hero-kicker">{isResume ? 'อ่านค้างไว้' : 'เริ่มอ่านเรื่องนี้'}</p>
+                <h1 className="hero-title" id="hero-title">
+                  {cleanChapterTitle(lastReadChapter.title)}
+                </h1>
+                <p className="hero-novel">{lastReadNovel.title}</p>
+                <div className="hero-meta">
+                  <span>
+                    ตอนที่ {lastReadChapter.chapterNumber} จาก {heroNovelChapters.length}
+                  </span>
+                  {isResume && heroPercent > 0 && <span>อ่านไปแล้ว {heroPercent}%</span>}
+                </div>
+
+                {isResume && heroPercent > 0 && (
+                  <div className="hero-progress" role="img" aria-label={`ความคืบหน้า ${heroPercent}%`}>
+                    <span className="progress-track">
+                      <span className="progress-fill" style={{ width: `${heroPercent}%` }} />
+                    </span>
+                    <span className="progress-label">{heroPercent}%</span>
+                  </div>
+                )}
+
+                <div className="hero-actions">
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => onSelectChapter(lastReadChapter.id, lastReadChapter.novelId)}
+                  >
+                    {isResume ? 'อ่านต่อทันที' : 'เปิดตอนแรก'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-quiet"
+                    onClick={() => onOpenNovelDetail(lastReadNovel)}
+                  >
+                    ดูรายละเอียดเรื่อง
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-
-          <button
-            type="button"
-            className="btn-primary"
-            onClick={() => onSelectChapter(lastReadChapter.id, lastReadChapter.novelId)}
-          >
-            <Play size={15} fill="#fff" />
-            <span>อ่านต่อทันที</span>
-          </button>
-        </div>
+        </section>
       )}
 
-      <div className="shelf-header">
-        <div>
-          <h2 style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <BookMarked size={24} color="var(--accent-primary)" />
-            ชั้นวางหนังสือของฉัน (Bookshelf)
-          </h2>
-          <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '2px' }}>
-            รวมนิยายที่กำลังติดตามและแปลในระบบ ({novels.length} เรื่อง • พร้อมอ่าน {chapters.length} ตอน)
-          </p>
+      <div className="wrap">
+        <div className="shelf-head">
+          <div>
+            <h2>ชั้นวางของฉัน</h2>
+            <p className="shelf-count">
+              {novels.length} เรื่อง · {chapters.length} ตอนพร้อมอ่าน
+            </p>
+          </div>
         </div>
 
-        <div className="tag-filter-list">
+        <div className="filters" role="group" aria-label="กรองตามหมวด">
           <button
             type="button"
-            className={`tag-pill ${selectedTag === 'all' ? 'tag-pill--active' : ''}`}
+            className="filter"
+            aria-pressed={selectedTag === 'all'}
             onClick={() => setSelectedTag('all')}
           >
             ทั้งหมด ({novels.length})
@@ -98,198 +137,92 @@ export const BookshelfView: React.FC<BookshelfViewProps> = ({
             <button
               key={tag}
               type="button"
-              className={`tag-pill ${selectedTag === tag ? 'tag-pill--active' : ''}`}
+              className="filter"
+              aria-pressed={selectedTag === tag}
               onClick={() => setSelectedTag(tag)}
             >
               {tag}
             </button>
           ))}
         </div>
-      </div>
 
-      <div className="novel-grid">
-        {filteredNovels.map((novel) => {
-          const novelChs = chapters.filter((c) => c.novelId === novel.id);
-          const isSelected = novel.id === currentNovel.id;
+        <div className="shelf-grid">
+          {filteredNovels.map((novel) => {
+            const novelChs = chaptersByNovel.get(novel.id) || [];
+            const record = readingProgress?.[novel.id];
+            const saved = record && novelChs.find((ch) => ch.id === record.chapterId);
+            const flag =
+              novelChs.length === 0
+                ? 'รอแปลง'
+                : saved
+                  ? `อ่านถึงตอนที่ ${saved.chapterNumber}`
+                  : 'พร้อมอ่าน';
+            const status =
+              novelChs.length === 0
+                ? 'ยังไม่มีตอนที่แปลงเข้าสู่ระบบ'
+                : saved && record
+                  ? `อ่านไปแล้ว ${Math.round(record.scrollPercent)}%`
+                  : `ทั้งหมด ${novelChs.length} ตอน`;
 
-          return (
-            <div
-              key={novel.id}
-              className={`novel-card ${isSelected ? 'novel-card--selected' : ''}`}
-              onClick={() => onOpenNovelDetail(novel)}
-            >
-              <div className="novel-card-cover-wrap">
-                <img
-                  src={getAssetUrl(novel.coverUrl)}
-                  alt={novel.title}
-                  className="novel-card-cover"
-                  loading="lazy"
-                />
-                <div
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    background: 'linear-gradient(to top, rgba(15, 15, 23, 0.95) 0%, rgba(15, 15, 23, 0.2) 50%, transparent 100%)',
-                  }}
-                />
-
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '10px',
-                    left: '10px',
-                    right: '10px',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                  }}
-                >
-                  <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-                    <span
-                      style={{
-                        backgroundColor: 'rgba(24, 24, 22, 0.75)',
-                        backdropFilter: 'blur(4px)',
-                        color: '#ede9e3',
-                        fontSize: '0.7rem',
-                        fontWeight: 600,
-                        padding: '2px 8px',
-                        borderRadius: 'var(--radius-xs)',
-                        border: '1px solid rgba(255, 255, 255, 0.12)',
-                      }}
-                    >
-                      WN {novel.totalOriginalChapters} ตอน
-                    </span>
-                    <span
-                      style={{
-                        backgroundColor: '#50785c',
-                        color: '#fff',
-                        fontSize: '0.7rem',
-                        fontWeight: 600,
-                        padding: '2px 8px',
-                        borderRadius: 'var(--radius-xs)',
-                      }}
-                    >
-                      พร้อมอ่าน {novelChs.length} ตอน
-                    </span>
-                  </div>
-
-                  {canEdit && (
+            return (
+              <div key={novel.id} className="book-cover-wrap-outer">
+                <div className="book-cover-wrap">
+                  {canEdit && onEditNovel && (
                     <button
                       type="button"
-                      className="novel-card-edit-btn"
+                      className="book-edit-btn"
                       onClick={(e) => {
                         e.stopPropagation();
-                        onEditNovel?.(novel);
+                        onEditNovel(novel);
                       }}
                       title="แก้ไขข้อมูลเรื่อง"
                       aria-label={`แก้ไขข้อมูล ${novel.title}`}
                     >
-                      <Edit3 size={13} />
+                      <Edit3 size={14} />
                     </button>
                   )}
-                </div>
-
-                <div style={{ position: 'absolute', bottom: '12px', left: '14px', right: '14px' }}>
-                  <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap', marginBottom: '6px' }}>
-                    {novel.tags.slice(0, 2).map((t) => (
-                      <span
-                        key={t}
-                        style={{
-                          fontSize: '0.65rem',
-                          fontWeight: 600,
-                          padding: '1px 6px',
-                          borderRadius: 'var(--radius-xs)',
-                          backgroundColor: 'rgba(24, 24, 22, 0.75)',
-                          color: '#ede9e3',
-                          border: '1px solid rgba(255, 255, 255, 0.1)',
-                        }}
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                  <h3
-                    style={{
-                      fontSize: '0.98rem',
-                      fontWeight: 700,
-                      lineHeight: 1.35,
-                      color: '#fff',
-                      display: '-webkit-box',
-                      WebkitLineClamp: 2,
-                      WebkitBoxOrient: 'vertical',
-                      overflow: 'hidden',
-                      textShadow: '0 1px 4px rgba(0,0,0,0.8)',
-                    }}
-                  >
-                    {novel.title}
-                  </h3>
-                </div>
-              </div>
-
-              <div className="novel-card-body">
-                <div>
-                  <div style={{ fontSize: '0.76rem', color: 'var(--text-faint)', marginBottom: '8px' }}>
-                    แต่งโดย: <strong style={{ color: 'var(--text-muted)' }}>{novel.author}</strong>
-                  </div>
-                  <p
-                    style={{
-                      fontSize: '0.8rem',
-                      lineHeight: 1.55,
-                      color: 'var(--text-muted)',
-                      display: '-webkit-box',
-                      WebkitLineClamp: 2,
-                      WebkitBoxOrient: 'vertical',
-                      overflow: 'hidden',
-                      marginBottom: '1rem',
-                    }}
-                  >
-                    {novel.synopsis}
-                  </p>
-                </div>
-
-                <div className="novel-card-actions">
                   <button
                     type="button"
-                    className="novel-card-btn-secondary"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onOpenNovelDetail(novel);
-                    }}
+                    className="book"
+                    style={{ width: '100%' }}
+                    onClick={() => onOpenNovelDetail(novel)}
                   >
-                    <Layers size={14} />
-                    <span>สารบัญ & ข้อมูล</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    className="novel-card-btn-primary"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onSelectNovel(novel);
-                      if (novelChs.length > 0) {
-                        onSelectChapter(novelChs[0].id, novel.id);
-                      }
-                    }}
-                  >
-                    <Play size={13} fill="#fff" />
-                    <span>เปิดอ่าน</span>
+                    <div className="book-cover">
+                      <img
+                        src={getAssetUrl(novel.coverUrl)}
+                        alt={`ปก ${novel.title}`}
+                        loading="lazy"
+                      />
+                      <span className="book-flag">{flag}</span>
+                    </div>
                   </button>
                 </div>
+                <button
+                  type="button"
+                  className="book"
+                  style={{ width: '100%' }}
+                  onClick={() => onOpenNovelDetail(novel)}
+                >
+                  <h3 className="book-title">{novel.title}</h3>
+                  <p className="book-author">{novel.author}</p>
+                  <p className="book-status">{status}</p>
+                </button>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
 
-        <div className="novel-add-card">
-          <div className="novel-add-icon">
-            <PlusCircle size={28} />
-          </div>
-          <div style={{ fontWeight: 800, fontSize: '1.05rem', marginBottom: '6px' }}>+ เพิ่มนิยายเรื่องใหม่</div>
-          <p style={{ fontSize: '0.8rem', color: 'var(--text-faint)', maxWidth: '220px', lineHeight: 1.5 }}>
-            วางไฟล์เนื้อหาในโฟลเดอร์ <code style={{ color: 'var(--accent-primary)' }}>{'novels_source/<novel-id>/'}</code> เพื่อแปลงเข้าสู่ระบบ
-          </p>
+          {filteredNovels.length === 0 && (
+            <p className="empty-shelf">ไม่พบเรื่องในหมวดนี้ ลองเลือกหมวดอื่น</p>
+          )}
         </div>
+
+        <footer className="site-foot">
+          <span>Yomiori 読織 · คลังไลท์โนเวลพร้อมระบุผู้พูดและภาพประกอบ</span>
+          <span>
+            {novels.length} เรื่อง · {chapters.length} ตอนพร้อมอ่าน
+          </span>
+        </footer>
       </div>
-    </div>
+    </main>
   );
 };

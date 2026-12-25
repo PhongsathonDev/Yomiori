@@ -17,23 +17,22 @@ export const IllustrationBlockView: React.FC<IllustrationBlockViewProps> = ({
   const imgUrl = getAssetUrl(`data/novels/${novelId}/illustrations/${cleanSrc}`);
 
   return (
-    <div className="illustration-block">
-      <button
-        type="button"
-        className="illustration-block-btn"
-        onClick={() => onOpenLightbox?.(imgUrl, block.caption)}
-        aria-label={block.caption ? `ขยายภาพ: ${block.caption}` : 'ขยายภาพประกอบ'}
-      >
-        <img
-          src={imgUrl}
-          alt={block.alt || block.caption || 'ภาพประกอบ'}
-          className="illustration-block-img"
-          loading="lazy"
-        />
-      </button>
-      {block.caption && (
-        <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>{block.caption}</span>
-      )}
-    </div>
+    <figure className="illustration">
+      <div className="illustration-frame">
+        <button
+          type="button"
+          className="illustration-frame-btn"
+          onClick={() => onOpenLightbox?.(imgUrl, block.caption)}
+          aria-label={block.caption ? `ขยายภาพ: ${block.caption}` : 'ขยายภาพประกอบ'}
+        >
+          <img
+            src={imgUrl}
+            alt={block.alt || block.caption || 'ภาพประกอบ'}
+            loading="lazy"
+          />
+        </button>
+      </div>
+      {block.caption && <figcaption>{block.caption}</figcaption>}
+    </figure>
   );
 };

@@ -67,8 +67,13 @@ export function saveTheme(theme: ReaderTheme): void {
 }
 
 export function loadFontFamily(): ReaderFontFamily {
-  const saved = getStoredString(KEYS.fontFamily, 'prompt');
-  return saved === 'sarabun' || saved === 'sans' || saved === 'prompt' ? saved : 'prompt';
+  const saved = getStoredString(KEYS.fontFamily, 'serif');
+  if (saved === 'serif' || saved === 'looped' || saved === 'plex') return saved;
+  // Migrate legacy v1 font preferences
+  if (saved === 'sarabun') return 'serif';
+  if (saved === 'prompt') return 'looped';
+  if (saved === 'sans') return 'plex';
+  return 'serif';
 }
 
 export function saveFontFamily(fontFamily: ReaderFontFamily): void {
@@ -85,8 +90,8 @@ export function saveFontSize(fontSize: number): void {
 }
 
 export function loadLineHeight(): number {
-  const n = Number(getStoredString(KEYS.lineHeight, '1.85'));
-  return Number.isFinite(n) && n >= 1.2 && n <= 2.8 ? n : 1.85;
+  const n = Number(getStoredString(KEYS.lineHeight, '1.9'));
+  return Number.isFinite(n) && n >= 1.6 && n <= 2.2 ? n : 1.9;
 }
 
 export function saveLineHeight(lineHeight: number): void {
@@ -94,13 +99,13 @@ export function saveLineHeight(lineHeight: number): void {
 }
 
 export function loadAvatarStyle(): AvatarStyle {
-  const saved = getStoredString(KEYS.avatarStyle, 'vn_card');
-  if (saved === 'avatar_with_badge') return 'vn_card';
-  if (saved === 'badge_only') return 'washi_paper';
-  if (saved === 'vn_card' || saved === 'washi_paper' || saved === 'chat_bubble' || saved === 'minimal_quote') {
-    return saved;
-  }
-  return 'vn_card';
+  const saved = getStoredString(KEYS.avatarStyle, 'avatar');
+  if (saved === 'avatar' || saved === 'badge' || saved === 'plain') return saved;
+  // Migrate legacy v1 dialogue styles
+  if (saved === 'vn_card' || saved === 'avatar_with_badge' || saved === 'chat_bubble') return 'avatar';
+  if (saved === 'washi_paper' || saved === 'badge_only') return 'badge';
+  if (saved === 'minimal_quote') return 'plain';
+  return 'avatar';
 }
 
 export function saveAvatarStyle(style: AvatarStyle): void {

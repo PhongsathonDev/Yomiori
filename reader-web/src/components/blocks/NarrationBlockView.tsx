@@ -13,30 +13,14 @@ export const NarrationBlockView: React.FC<NarrationBlockViewProps> = ({
   canEdit,
   onOpenQuickFix,
 }) => (
-  <div className="narration-block-wrapper" style={{ position: 'relative' }}>
-    <p className="narration-block">{block.text}</p>
+  <div className="prose-block-wrap">
+    <p className="narration">{block.text}</p>
     {canEdit && (
       <button
         type="button"
         onClick={() => onOpenQuickFix(block)}
-        className="quick-fix-btn"
+        className="quick-fix-btn quick-fix-btn--narration"
         title="แก้ไข: ระบุว่าบรรทัดนี้เป็นบทพูด"
-        style={{
-          position: 'absolute',
-          right: '-10px',
-          top: '0px',
-          background: 'var(--bg-surface-elevated)',
-          border: '1px solid var(--border-medium)',
-          borderRadius: 'var(--radius-full)',
-          padding: '4px 8px',
-          cursor: 'pointer',
-          fontSize: '0.72rem',
-          color: 'var(--text-faint)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '4px',
-          boxShadow: 'var(--shadow-card)',
-        }}
       >
         <Edit3 size={12} />
         <span>แก้เป็นบทพูด</span>

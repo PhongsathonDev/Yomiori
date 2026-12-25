@@ -11,7 +11,7 @@ import type {
 import { ReaderHeader } from './ReaderHeader';
 import { BlockItem } from './BlockItem';
 import { ChapterCommentsSection } from './ChapterCommentsSection';
-import { ChevronLeft, ChevronRight, Sparkles, ArrowLeft } from 'lucide-react';
+import { cleanChapterTitle, formatChapterNumber } from './library/helpers';
 
 export interface ReaderViewProps {
   currentNovel: Novel;
@@ -24,6 +24,8 @@ export interface ReaderViewProps {
   canEdit: boolean;
   hasPrev: boolean;
   hasNext: boolean;
+  prevChapter?: Chapter | ChapterSummary | null;
+  nextChapter?: Chapter | ChapterSummary | null;
   onPrevChapter: () => void;
   onNextChapter: () => void;
   onOpenToc: () => void;
@@ -46,12 +48,12 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
   currentChapter,
   currentNovelChapters,
   characters,
-  fontSize,
-  lineHeight,
   avatarStyle,
   canEdit,
   hasPrev,
   hasNext,
+  prevChapter,
+  nextChapter,
   onPrevChapter,
   onNextChapter,
   onOpenToc,
@@ -68,19 +70,26 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
   onOpenCharacterDetail,
   onOpenLightbox,
 }) => {
+  const japaneseNo =
+    currentChapter.chapterNumber === 0 ? '序' : `第${currentChapter.chapterNumber}話`;
+  const roundedPercent = Math.max(0, Math.min(100, Math.round(readingProgress)));
+
   return (
-    <div>
-      <div className="reading-progress-track">
-        <div className="reading-progress-bar" style={{ width: `${readingProgress}%` }} />
+    <div className="reader-page">
+      <div
+        className="reading-progress"
+        role="progressbar"
+        aria-label="ความคืบหน้าการอ่าน"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={roundedPercent}
+      >
+        <span style={{ width: `${readingProgress}%` }} />
       </div>
 
       <ReaderHeader
         currentChapter={currentChapter}
         totalChapters={currentNovelChapters.length}
-        onPrevChapter={onPrevChapter}
-        onNextChapter={onNextChapter}
-        hasPrev={hasPrev}
-        hasNext={hasNext}
         onOpenToc={onOpenToc}
         onOpenRoster={onOpenRoster}
         onOpenSettings={onOpenSettings}
@@ -92,72 +101,19 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
         isAdminUnlocked={isAdminUnlocked}
       />
 
-      <main className="reader-main">
-        <div
-          className="animate-fade-in"
-          style={{
-            backgroundColor: 'var(--bg-surface)',
-            border: '1px solid var(--border-medium)',
-            borderRadius: 'var(--radius-md)',
-            boxShadow: 'var(--shadow-card)',
-            padding: '2.25rem 2rem',
-            marginBottom: '2.75rem',
-            textAlign: 'center',
-            position: 'relative',
-          }}
-        >
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', marginBottom: '1rem' }}>
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-                fontSize: '0.78rem',
-                fontWeight: 600,
-                letterSpacing: '0.04em',
-                color: 'var(--accent-primary)',
-                backgroundColor: 'var(--accent-subtle)',
-                border: '1px solid var(--border-subtle)',
-                padding: '3px 12px',
-                borderRadius: 'var(--radius-xs)',
-              }}
-            >
-              <Sparkles size={12} />
-              ตอนที่ {currentChapter.chapterNumber}
+      <main id="main" className="reading animate-fade-in">
+        <header className="opener">
+          <div className="opener-no">
+            <span className="jp" aria-hidden="true">
+              {japaneseNo}
             </span>
+            <span className="th">ตอนที่ {currentChapter.chapterNumber}</span>
           </div>
+          <h1>{cleanChapterTitle(currentChapter.title)}</h1>
+          <p className="opener-novel">{currentNovel.title || currentChapter.novelTitle}</p>
+        </header>
 
-          <h1
-            style={{
-              fontSize: '1.65rem',
-              fontWeight: 700,
-              color: 'var(--text-main)',
-              lineHeight: 1.45,
-              marginBottom: '0.75rem',
-              letterSpacing: '-0.01em',
-            }}
-          >
-            {currentChapter.title}
-          </h1>
-
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '12px',
-              marginTop: '0.75rem',
-            }}
-          >
-            <div style={{ width: '28px', height: '1px', backgroundColor: 'var(--border-medium)' }} />
-            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 500 }}>
-              {currentNovel.title || currentChapter.novelTitle}
-            </p>
-            <div style={{ width: '28px', height: '1px', backgroundColor: 'var(--border-medium)' }} />
-          </div>
-        </div>
-
-        <div style={{ fontSize: `${fontSize}px`, lineHeight }}>
+        <article className="prose" data-novel={currentNovel.id} data-chapter={currentChapter.id}>
           {currentChapter.blocks.map((block) => (
             <BlockItem
               key={block.id}
@@ -171,46 +127,81 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
               onOpenLightbox={onOpenLightbox}
             />
           ))}
-        </div>
+        </article>
+
+        <section className="chapter-end" aria-label="ท้ายตอน">
+          <p className="end-label">จบตอนที่ {currentChapter.chapterNumber}</p>
+
+          {hasNext ? (
+            <button
+              type="button"
+              className="next-chapter"
+              style={{
+                width: '100%',
+                background: 'transparent',
+                border: 0,
+                borderBottom: '1px solid var(--line-soft)',
+                textAlign: 'left',
+                cursor: 'pointer',
+              }}
+              onClick={onNextChapter}
+            >
+              <span className="next-copy">
+                <span className="next-kicker" style={{ display: 'block' }}>
+                  ตอนถัดไป
+                </span>
+                <span className="next-title" style={{ display: 'block' }}>
+                  {nextChapter ? cleanChapterTitle(nextChapter.title) : 'อ่านตอนถัดไป'}
+                </span>
+              </span>
+              <span className="next-no">
+                {nextChapter ? formatChapterNumber(nextChapter.chapterNumber) : '→'}
+              </span>
+            </button>
+          ) : (
+            <div className="next-chapter">
+              <span className="next-copy">
+                <span className="next-kicker" style={{ display: 'block' }}>
+                  จบเล่มที่พร้อมอ่าน
+                </span>
+                <span className="next-title" style={{ display: 'block' }}>
+                  ยังไม่มีตอนถัดไปในระบบ
+                </span>
+              </span>
+            </div>
+          )}
+
+          <div className="reader-links">
+            {hasPrev ? (
+              <a
+                href="#prev"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onPrevChapter();
+                }}
+              >
+                ← ตอนก่อนหน้า{prevChapter ? `: ${cleanChapterTitle(prevChapter.title)}` : ''}
+              </a>
+            ) : (
+              <span />
+            )}
+            <a
+              href="#toc"
+              onClick={(e) => {
+                e.preventDefault();
+                onBackToLibrary();
+              }}
+            >
+              กลับสารบัญเรื่อง
+            </a>
+          </div>
+        </section>
 
         <ChapterCommentsSection
           key={`${currentNovel.id}-${currentChapter.id}`}
           novelId={currentNovel.id}
           chapterId={currentChapter.id}
         />
-
-        <div
-          style={{
-            marginTop: '3.5rem',
-            paddingTop: '2rem',
-            borderTop: '1px solid var(--border-subtle)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '0.75rem',
-            flexWrap: 'wrap',
-          }}
-        >
-          <button type="button" className="reader-nav-btn" onClick={onPrevChapter} disabled={!hasPrev}>
-            <ChevronLeft size={18} />
-            <span>ตอนก่อนหน้า</span>
-          </button>
-
-          <button type="button" className="reader-nav-btn" onClick={onBackToLibrary}>
-            <ArrowLeft size={16} />
-            <span>กลับหน้าเรื่อง</span>
-          </button>
-
-          <button
-            type="button"
-            className="reader-nav-btn reader-nav-btn--primary"
-            onClick={onNextChapter}
-            disabled={!hasNext}
-          >
-            <span>ตอนถัดไป</span>
-            <ChevronRight size={18} />
-          </button>
-        </div>
       </main>
     </div>
   );

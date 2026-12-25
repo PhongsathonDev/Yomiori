@@ -39,6 +39,14 @@ const LEGACY_NOVEL_CHARACTER_IDS: Record<string, string[]> = {
   ],
 };
 
+export function cleanChapterTitle(title: string): string {
+  return String(title || '').replace(/^Ch\.\s*\d+\s*[—–-]\s*/i, '');
+}
+
+export function formatChapterNumber(chapterNumber: number): string {
+  return String(chapterNumber).padStart(2, '0');
+}
+
 /** Fallback character scoping used when callers pass an unfiltered character list (e.g. SSR tests). */
 export function filterCharactersForNovel(novelId: string, characters: Character[]): Character[] {
   const allowed = LEGACY_NOVEL_CHARACTER_IDS[novelId];

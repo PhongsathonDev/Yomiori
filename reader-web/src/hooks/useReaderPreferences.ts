@@ -13,6 +13,12 @@ import {
   saveTheme,
 } from '../services/storage';
 
+export const READER_FONT_STACKS: Record<ReaderFontFamily, string> = {
+  serif: "'Noto Serif Thai', 'Noto Serif', serif",
+  looped: "'IBM Plex Sans Thai Looped', 'IBM Plex Sans Thai', sans-serif",
+  plex: "'IBM Plex Sans Thai', 'IBM Plex Sans Thai Looped', sans-serif",
+};
+
 export function useReaderPreferences() {
   const [theme, setTheme] = useState<ReaderTheme>(loadTheme);
   const [fontFamily, setFontFamily] = useState<ReaderFontFamily>(loadFontFamily);
@@ -22,19 +28,37 @@ export function useReaderPreferences() {
 
   useEffect(() => {
     saveTheme(theme);
+    if (typeof document !== 'undefined') {
+      document.documentElement.dataset.theme = theme;
+    }
   }, [theme]);
 
   useEffect(() => {
     saveFontFamily(fontFamily);
+    if (typeof document !== 'undefined') {
+      document.documentElement.style.setProperty('--reader-font', READER_FONT_STACKS[fontFamily]);
+    }
   }, [fontFamily]);
 
   useEffect(() => {
     saveFontSize(fontSize);
+    if (typeof document !== 'undefined') {
+      document.documentElement.style.setProperty('--reader-size', `${fontSize}px`);
+    }
   }, [fontSize]);
 
   useEffect(() => {
     saveLineHeight(lineHeight);
+    if (typeof document !== 'undefined') {
+      document.documentElement.style.setProperty('--reader-leading', String(lineHeight));
+    }
   }, [lineHeight]);
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.dataset.dialogue = avatarStyle;
+    }
+  }, [avatarStyle]);
 
   const setAvatarStyle = useCallback((style: AvatarStyle) => {
     setAvatarStyleState(style);
@@ -43,9 +67,9 @@ export function useReaderPreferences() {
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => {
-      if (prev === 'dark') return 'light';
       if (prev === 'light') return 'sepia';
-      return 'dark';
+      if (prev === 'sepia') return 'dark';
+      return 'light';
     });
   }, []);
 

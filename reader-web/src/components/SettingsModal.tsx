@@ -1,7 +1,30 @@
 import React from 'react';
 import type { ReaderTheme, ReaderFontFamily, AvatarStyle } from '../types';
-import { Settings, X, Moon, Sun, Coffee } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useModalA11y } from '../hooks/useModalA11y';
+import { READER_FONT_STACKS } from '../hooks/useReaderPreferences';
+
+const THEMES: Array<{ id: ReaderTheme; name: string; hint: string; colors: [string, string, string] }> = [
+  { id: 'light', name: 'กระดาษวาชิ', hint: 'Muji Light · กระดาษไม่ฟอกสี', colors: ['#f4efe4', '#24211c', '#a8452f'] },
+  { id: 'dark', name: 'ซูมิเข้ม', hint: 'Dark Sumi · ถ่านและหินชนวน', colors: ['#141311', '#eae3d5', '#d97960'] },
+  { id: 'sepia', name: 'ฮิโนกิอุ่น', hint: 'Warm Hinoki · ซีดาร์และชาอุ่น', colors: ['#ede2cf', '#2a2117', '#8c5426'] },
+];
+
+const FONTS: Array<{ id: ReaderFontFamily; label: string }> = [
+  { id: 'serif', label: 'นวนิยาย (Serif)' },
+  { id: 'looped', label: 'อ่านสบาย (Looped)' },
+  { id: 'plex', label: 'เรียบ (Plex)' },
+];
+
+const DIALOGUES: Array<{ id: AvatarStyle; name: string; hint: string }> = [
+  { id: 'avatar', name: 'ทาบสีและรูปตัวละคร', hint: 'เห็นสีประจำตัวและรูปย่อ' },
+  { id: 'badge', name: 'แถบสีอย่างเดียว', hint: 'ไม่ใช้รูป ประหยัดพื้นที่' },
+  { id: 'plain', name: 'ไร้กรอบ', hint: 'ชื่อผู้พูดบาง ๆ เน้นเนื้อหา' },
+];
+
+const PREVIEW_TEXT =
+  'นักเรียนหญิงสูงโปร่งคนหนึ่งยืนรอสัญญาณไฟจราจรอยู่บนทางไปโรงเรียน มองแค่นั้นก็ยังถือเป็นภาพชินตาที่เห็นได้ทั่วไป';
+const PREVIEW_SPEECH = '“เรื่องจริงเหรอเนี่ยที่สะพายคันธนูมาโรงเรียนตอนเช้า...!”';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -36,269 +59,154 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.7)',
-        backdropFilter: 'blur(8px)',
-        zIndex: 250,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '1.5rem',
-      }}
-      onClick={onClose}
-    >
-      <div
-        className="animate-slide-up"
+    <div className="overlay" onClick={onClose}>
+      <aside
+        className="sheet"
         {...dialogProps}
-        aria-label="ตั้งค่าการอ่าน"
-        style={{
-          backgroundColor: 'var(--bg-surface)',
-          border: '1px solid var(--border-medium)',
-          borderRadius: 'var(--radius-lg)',
-          width: '100%',
-          maxWidth: '520px',
-          boxShadow: 'var(--shadow-elevated)',
-          overflow: 'hidden',
-        }}
+        aria-labelledby="settings-title"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '1.25rem 1.75rem',
-            borderBottom: '1px solid var(--border-subtle)',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <div
-              style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: 'var(--radius-sm)',
-                backgroundColor: 'var(--accent-primary)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#fff',
-              }}
-            >
-              <Settings size={18} />
-            </div>
-            <div>
-              <h2 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)' }}>
-                ตั้งค่าการอ่าน (Reader Settings)
-              </h2>
-              <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                ปรับธีม ขนาดตัวอักษร และรูปแบบการแสดงผล
-              </p>
-            </div>
+        <header className="sheet-head">
+          <div>
+            <h2 id="settings-title">ตั้งค่าการอ่าน</h2>
+            <p>มีผลทันทีกับทุกหน้าและบันทึกในเบราว์เซอร์นี้</p>
           </div>
           <button
+            type="button"
+            className="icon-btn"
             onClick={onClose}
-            style={{
-              background: 'transparent',
-              border: 'none',
-              color: 'var(--text-muted)',
-              cursor: 'pointer',
-              padding: '6px',
-            }}
+            aria-label="ปิดการตั้งค่า"
           >
-            <X size={20} />
+            <X size={18} strokeWidth={1.6} />
           </button>
-        </div>
+        </header>
 
-        {/* Settings Body */}
-        <div style={{ padding: '1.5rem 1.75rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-          {/* Theme Selection */}
-          <div>
-            <label style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '0.5rem' }}>
-              ธีมสีหน้าจอ
-            </label>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem' }}>
-              <button
-                onClick={() => setTheme('light')}
-                style={{
-                  padding: '0.75rem 0.5rem',
-                  borderRadius: 'var(--radius-sm)',
-                  backgroundColor: '#f7f5f0',
-                  border: `2px solid ${theme === 'light' ? 'var(--accent-primary)' : '#eae5dc'}`,
-                  color: '#2b2825',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: '6px',
-                  fontSize: '0.82rem',
-                  fontWeight: 600,
-                  transition: 'all var(--transition-fast)',
-                }}
-              >
-                <Sun size={18} color="#b84a39" />
-                Muji Washi
-              </button>
-
-              <button
-                onClick={() => setTheme('dark')}
-                style={{
-                  padding: '0.75rem 0.5rem',
-                  borderRadius: 'var(--radius-sm)',
-                  backgroundColor: '#181816',
-                  border: `2px solid ${theme === 'dark' ? 'var(--accent-primary)' : 'rgba(255,255,255,0.1)'}`,
-                  color: '#ede9e3',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: '6px',
-                  fontSize: '0.82rem',
-                  fontWeight: 600,
-                  transition: 'all var(--transition-fast)',
-                }}
-              >
-                <Moon size={18} color="var(--accent-primary)" />
-                Muji Sumi
-              </button>
-
-              <button
-                onClick={() => setTheme('sepia')}
-                style={{
-                  padding: '0.75rem 0.5rem',
-                  borderRadius: 'var(--radius-sm)',
-                  backgroundColor: '#f2ede2',
-                  border: `2px solid ${theme === 'sepia' ? 'var(--accent-primary)' : '#ded7cb'}`,
-                  color: '#2b2219',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: '6px',
-                  fontSize: '0.82rem',
-                  fontWeight: 600,
-                  transition: 'all var(--transition-fast)',
-                }}
-              >
-                <Coffee size={18} color="#a16c3b" />
-                Muji Hinoki
-              </button>
-            </div>
-          </div>
-
-          {/* Font Family Selection */}
-          <div>
-            <label style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '0.5rem' }}>
-              รูปแบบตัวอักษร (Japanese Zen Typography)
-            </label>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem' }}>
-              {[
-                { id: 'prompt', label: 'Muji Sans (IBM)', fontClass: 'font-prompt' },
-                { id: 'sarabun', label: 'Book Serif (วรรณกรรม)', fontClass: 'font-sarabun' },
-                { id: 'sans', label: 'Clean Latin', fontClass: 'font-sans' },
-              ].map((f) => (
+        <div className="sheet-body">
+          <div className="setting-group">
+            <span className="setting-label">ธีมสี</span>
+            <div className="option-list" role="group" aria-label="ธีมสี">
+              {THEMES.map((item) => (
                 <button
-                  key={f.id}
-                  onClick={() => setFontFamily(f.id as ReaderFontFamily)}
-                  style={{
-                    padding: '0.65rem',
-                    borderRadius: 'var(--radius-md)',
-                    border: `1.5px solid ${fontFamily === f.id ? 'var(--accent-primary)' : 'var(--border-subtle)'}`,
-                    backgroundColor: fontFamily === f.id ? 'var(--bg-surface-elevated)' : 'transparent',
-                    color: 'var(--text-main)',
-                    cursor: 'pointer',
-                    fontSize: '0.82rem',
-                    fontWeight: 600,
-                  }}
-                  className={f.fontClass}
+                  key={item.id}
+                  type="button"
+                  className="option-row"
+                  aria-pressed={theme === item.id}
+                  onClick={() => setTheme(item.id)}
                 >
-                  {f.label}
+                  <span className="swatches" aria-hidden="true">
+                    {item.colors.map((color) => (
+                      <span key={color} className="swatch" style={{ background: color }} />
+                    ))}
+                  </span>
+                  <span className="option-copy">
+                    <span className="option-name">{item.name}</span>
+                    <span className="option-hint">{item.hint}</span>
+                  </span>
+                  <span className="option-check" aria-hidden="true" />
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Font Size & Line Height */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-            <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-                <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-muted)' }}>ขนาดตัวอักษร</span>
-                <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--accent-primary)' }}>{fontSize}px</span>
-              </div>
-              <input
-                type="range"
-                min="15"
-                max="26"
-                step="1"
-                value={fontSize}
-                onChange={(e) => setFontSize(Number(e.target.value))}
-                style={{ width: '100%', accentColor: 'var(--accent-primary)', cursor: 'pointer' }}
-              />
-            </div>
-
-            <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-                <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-muted)' }}>ระยะบรรทัด</span>
-                <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--accent-primary)' }}>{lineHeight}x</span>
-              </div>
-              <input
-                type="range"
-                min="1.5"
-                max="2.2"
-                step="0.1"
-                value={lineHeight}
-                onChange={(e) => setLineHeight(Number(e.target.value))}
-                style={{ width: '100%', accentColor: 'var(--accent-primary)', cursor: 'pointer' }}
-              />
+          <div className="setting-group">
+            <span className="setting-label">ตัวอักษรเนื้อเรื่อง</span>
+            <div className="option-list" role="group" aria-label="ตัวอักษรเนื้อเรื่อง">
+              {FONTS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="option-row"
+                  aria-pressed={fontFamily === item.id}
+                  onClick={() => setFontFamily(item.id)}
+                >
+                  <span className="option-copy">
+                    <span className="option-name">{item.label}</span>
+                    <span
+                      className="option-sample"
+                      style={{ fontFamily: READER_FONT_STACKS[item.id] }}
+                    >
+                      อีกนิดก็ถึงบ้านแล้ว
+                    </span>
+                  </span>
+                  <span className="option-check" aria-hidden="true" />
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Avatar Display Style */}
-          <div>
-            <label style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '0.5rem' }}>
-              รูปแบบการแสดงบทสนทนา (Dialogue Style)
-            </label>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-              <button
-                onClick={() => setAvatarStyle('avatar_with_badge')}
-                style={{
-                  padding: '0.75rem 1rem',
-                  borderRadius: 'var(--radius-md)',
-                  border: `1.5px solid ${avatarStyle === 'avatar_with_badge' ? 'var(--accent-primary)' : 'var(--border-subtle)'}`,
-                  backgroundColor: avatarStyle === 'avatar_with_badge' ? 'var(--bg-surface-elevated)' : 'transparent',
-                  color: 'var(--text-main)',
-                  cursor: 'pointer',
-                  textAlign: 'left',
-                  fontSize: '0.82rem',
-                }}
-              >
-                <div style={{ fontWeight: 600, marginBottom: '2px' }}>✨ รูป Avatar + แถบสี</div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-faint)' }}>มีรูปหน้าตัวละครและสีประจำตัว</div>
-              </button>
+          <div className="setting-group">
+            <div className="range-head">
+              <span className="setting-label" style={{ margin: 0 }}>
+                ขนาดตัวอักษร
+              </span>
+              <span className="range-value">{fontSize}px</span>
+            </div>
+            <input
+              type="range"
+              min={15}
+              max={26}
+              step={1}
+              value={fontSize}
+              onChange={(e) => setFontSize(Number(e.target.value))}
+              aria-label="ขนาดตัวอักษร"
+            />
+          </div>
 
-              <button
-                onClick={() => setAvatarStyle('badge_only')}
-                style={{
-                  padding: '0.75rem 1rem',
-                  borderRadius: 'var(--radius-md)',
-                  border: `1.5px solid ${avatarStyle === 'badge_only' ? 'var(--accent-primary)' : 'var(--border-subtle)'}`,
-                  backgroundColor: avatarStyle === 'badge_only' ? 'var(--bg-surface-elevated)' : 'transparent',
-                  color: 'var(--text-main)',
-                  cursor: 'pointer',
-                  textAlign: 'left',
-                  fontSize: '0.82rem',
-                }}
-              >
-                <div style={{ fontWeight: 600, marginBottom: '2px' }}>🏷️ แถบสีชื่อกะทัดรัด</div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-faint)' }}>เรียบง่าย ไม่กินพื้นที่จอ</div>
-              </button>
+          <div className="setting-group">
+            <div className="range-head">
+              <span className="setting-label" style={{ margin: 0 }}>
+                ระยะบรรทัด
+              </span>
+              <span className="range-value">{lineHeight.toFixed(1)}x</span>
+            </div>
+            <input
+              type="range"
+              min={1.6}
+              max={2.2}
+              step={0.1}
+              value={lineHeight}
+              onChange={(e) => setLineHeight(Number(e.target.value))}
+              aria-label="ระยะบรรทัด"
+            />
+          </div>
+
+          <div className="setting-group">
+            <span className="setting-label">รูปแบบบทสนทนา</span>
+            <div className="option-list" role="group" aria-label="รูปแบบบทสนทนา">
+              {DIALOGUES.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="option-row"
+                  aria-pressed={avatarStyle === item.id}
+                  onClick={() => setAvatarStyle(item.id)}
+                >
+                  <span className="option-copy">
+                    <span className="option-name">{item.name}</span>
+                    <span className="option-hint">{item.hint}</span>
+                  </span>
+                  <span className="option-check" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="settings-preview" aria-label="ตัวอย่างการอ่าน">
+            <p className="preview-label">ตัวอย่าง</p>
+            <p className="preview-text">{PREVIEW_TEXT}</p>
+            <div className="speech" style={{ ['--char' as string]: '#7c658a', margin: '12px 0 0' }}>
+              <div className="speech-who">
+                <span className="dot" aria-hidden="true" />
+                <span>นักเรียนหญิง B</span>
+                <span className="speech-role">นักเรียนที่เดินผ่าน</span>
+              </div>
+              <p className="speech-text">{PREVIEW_SPEECH}</p>
             </div>
           </div>
         </div>
-      </div>
+
+        <p className="settings-foot">บันทึกไว้ในเบราว์เซอร์นี้เท่านั้น · Yomiori 読織</p>
+      </aside>
     </div>
   );
 };

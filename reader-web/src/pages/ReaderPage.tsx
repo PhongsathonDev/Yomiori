@@ -251,6 +251,9 @@ export const ReaderPage: React.FC<ReaderPageProps> = ({
     }
   };
 
+  const prevChapter = hasPrev ? novelChapters[chapterIndex - 1] : null;
+  const nextChapter = hasNext ? novelChapters[chapterIndex + 1] : null;
+
   return (
     <ReaderView
       currentNovel={novel}
@@ -263,6 +266,8 @@ export const ReaderPage: React.FC<ReaderPageProps> = ({
       canEdit={canEdit}
       hasPrev={hasPrev}
       hasNext={hasNext}
+      prevChapter={prevChapter}
+      nextChapter={nextChapter}
       onPrevChapter={handlePrev}
       onNextChapter={handleNext}
       onOpenToc={() => onOpenToc(novel)}

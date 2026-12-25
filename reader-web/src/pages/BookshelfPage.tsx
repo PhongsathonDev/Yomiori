@@ -70,6 +70,7 @@ export const BookshelfPage: React.FC<BookshelfPageProps> = ({
       chapters={chapters}
       characters={characters}
       novelCharacters={characters}
+      readingProgress={readingProgress}
       lastReadChapterId={heroChapterId}
       theme={theme}
       onToggleTheme={onToggleTheme}

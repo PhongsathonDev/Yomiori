@@ -1,23 +1,9 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import type { Character, IllustrationItem, Novel } from '../../types';
+import type { NovelReadingProgress } from '../../services/storage';
 import { getAssetUrl } from '../../utils/assets';
-import {
-  BookOpen,
-  Users,
-  Play,
-  ChevronRight,
-  Layers,
-  Search,
-  ArrowLeft,
-  Sparkles,
-  Edit3,
-  Clock,
-  MessageSquare,
-  ArrowUpDown,
-  Check,
-  Images,
-} from 'lucide-react';
-import { getChapterCharCount, getChapterDialogueCount, type ChapterLike } from './helpers';
+import { ChevronLeft, Search, Edit3, Check } from 'lucide-react';
+import { cleanChapterTitle, formatChapterNumber, type ChapterLike } from './helpers';
 import type { LightboxImage } from '../ImageLightboxModal';
 
 interface NovelDetailViewProps {
@@ -25,6 +11,7 @@ interface NovelDetailViewProps {
   novelChapters: ChapterLike[];
   novelCharacters: Character[];
   illustrations?: IllustrationItem[];
+  readingProgress?: NovelReadingProgress;
   readChapterIds?: string[];
   firstStoryChapter?: ChapterLike;
   lastReadChapter?: ChapterLike;
@@ -43,6 +30,7 @@ export const NovelDetailView: React.FC<NovelDetailViewProps> = ({
   novelChapters,
   novelCharacters,
   illustrations = [],
+  readingProgress,
   readChapterIds = [],
   firstStoryChapter,
   lastReadChapter,
@@ -58,409 +46,303 @@ export const NovelDetailView: React.FC<NovelDetailViewProps> = ({
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const filteredChapters = novelChapters
-    .filter(
-      (ch) =>
-        ch.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        String(ch.chapterNumber).includes(searchQuery)
-    )
-    .sort((a, b) => (sortOrder === 'asc' ? a.chapterNumber - b.chapterNumber : b.chapterNumber - a.chapterNumber));
+  const activeSavedChapter =
+    readingProgress && novelChapters.find((ch) => ch.id === readingProgress.chapterId);
+  const isResume = Boolean(activeSavedChapter);
+  const primaryChapter = activeSavedChapter || firstStoryChapter || lastReadChapter;
+
+  const filteredChapters = useMemo(() => {
+    const needle = searchQuery.trim().toLowerCase();
+    const sorted = [...novelChapters].sort((a, b) =>
+      sortOrder === 'asc' ? a.chapterNumber - b.chapterNumber : b.chapterNumber - a.chapterNumber
+    );
+    if (!needle) return sorted;
+    return sorted.filter((ch) => {
+      const clean = cleanChapterTitle(ch.title).toLowerCase();
+      return (
+        clean.includes(needle) ||
+        ch.title.toLowerCase().includes(needle) ||
+        String(ch.chapterNumber).includes(needle)
+      );
+    });
+  }, [novelChapters, searchQuery, sortOrder]);
+
+  const handleScrollToContents = () => {
+    const contents = document.getElementById('contents');
+    if (contents) contents.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
-    <div className="page-container animate-fade-in">
-      <div style={{ marginBottom: '1.25rem', display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px', fontSize: '0.86rem' }}>
-        <button
-          type="button"
-          className="back-breadcrumb-btn"
-          onClick={onBackToShelf}
-          title="กลับไปที่ชั้นวางนิยาย"
-        >
-          <ArrowLeft size={14} />
-          <span>กลับชั้นวางนิยาย</span>
-        </button>
-        <span style={{ color: 'var(--text-faint)', userSelect: 'none' }}>/</span>
-        <span style={{ color: 'var(--text-muted)', fontSize: '0.86rem', fontWeight: 500 }}>
-          {currentNovel.title}
-        </span>
-      </div>
+    <main id="main" className="wrap animate-fade-in">
+      <a
+        className="backlink"
+        href="#/"
+        onClick={(e) => {
+          e.preventDefault();
+          onBackToShelf();
+        }}
+      >
+        <ChevronLeft size={16} strokeWidth={1.7} />
+        <span>กลับชั้นวาง</span>
+      </a>
 
-      <div className="glass-panel novel-showcase">
-        <div className="novel-showcase-layout">
-          <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <img
-              src={getAssetUrl(currentNovel.coverUrl)}
-              alt={currentNovel.title}
-              className="novel-showcase-cover"
-            />
+      <article className="spread">
+        <div className="spread-cover">
+          <img src={getAssetUrl(currentNovel.coverUrl)} alt={`ปก ${currentNovel.title}`} />
+        </div>
+
+        <div className="meta-block">
+          <div className="tags">
+            {currentNovel.tags.map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
           </div>
 
-          <div style={{ flex: 1, minWidth: '260px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '0.85rem' }}>
-              {currentNovel.tags.map((tag) => (
-                <span
-                  key={tag}
-                  style={{
-                    fontSize: '0.72rem',
-                    fontWeight: 600,
-                    padding: '2px 8px',
-                    borderRadius: 'var(--radius-xs)',
-                    backgroundColor: 'var(--accent-subtle)',
-                    color: 'var(--accent-primary)',
-                    border: '1px solid var(--border-subtle)',
-                  }}
+          <h1 className="meta-title">{currentNovel.title}</h1>
+          {currentNovel.originalTitle && (
+            <p className="meta-original">{currentNovel.originalTitle}</p>
+          )}
+          <p className="meta-byline">
+            โดย {currentNovel.author}
+            {currentNovel.artist ? ` · ภาพประกอบ ${currentNovel.artist}` : ''}
+          </p>
+
+          <div className="meta-actions">
+            {novelChapters.length > 0 && primaryChapter ? (
+              <>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => onSelectChapter(primaryChapter.id, currentNovel.id)}
                 >
-                  {tag}
-                </span>
-              ))}
-            </div>
+                  {isResume
+                    ? `อ่านต่อตอนที่ ${primaryChapter.chapterNumber}`
+                    : `เริ่มอ่านตอนที่ ${firstStoryChapter?.chapterNumber ?? primaryChapter.chapterNumber}`}
+                </button>
 
-            <h1 style={{ fontSize: '1.5rem', fontWeight: 800, lineHeight: 1.4, marginBottom: '0.4rem', color: 'var(--text-main)' }}>
-              {currentNovel.title}
-            </h1>
+                {isResume && firstStoryChapter && primaryChapter.id !== firstStoryChapter.id && (
+                  <button
+                    type="button"
+                    className="btn btn-ghost"
+                    onClick={() => onSelectChapter(firstStoryChapter.id, currentNovel.id)}
+                  >
+                    เริ่มอ่านตอนที่ 1
+                  </button>
+                )}
 
-            {currentNovel.originalTitle && (
-              <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.9rem', fontStyle: 'italic' }}>
-                {currentNovel.originalTitle}
-              </div>
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  onClick={handleScrollToContents}
+                >
+                  ดูสารบัญ {novelChapters.length} ตอน
+                </button>
+              </>
+            ) : (
+              <span className="btn btn-ghost" aria-disabled="true">
+                กำลังรอแปลงตอนเข้าสู่ระบบ
+              </span>
             )}
 
-            <div style={{ display: 'flex', gap: '1.5rem', fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '1rem', flexWrap: 'wrap' }}>
-              <div>
-                <span style={{ color: 'var(--text-faint)' }}>ผู้แต่ง: </span>
-                <strong style={{ color: 'var(--text-main)' }}>{currentNovel.author}</strong>
+            {canEdit && onEditNovel && (
+              <button
+                type="button"
+                className="btn-quiet"
+                onClick={() => onEditNovel(currentNovel)}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+              >
+                <Edit3 size={14} />
+                <span>แก้ไขข้อมูลเรื่อง</span>
+              </button>
+            )}
+          </div>
+        </div>
+      </article>
+
+      <section className="detail-info" aria-labelledby="synopsis-title">
+        <div className="detail-synopsis">
+          <h2 id="synopsis-title">เรื่องย่อ</h2>
+          <p className="synopsis">{currentNovel.synopsis}</p>
+        </div>
+
+        <div className="detail-facts">
+          <h2>ข้อมูลหนังสือ</h2>
+          <dl className="colophon">
+            <div className="colophon-row">
+              <dt>ผู้แต่ง</dt>
+              <dd>{currentNovel.author}</dd>
+            </div>
+            {currentNovel.artist && (
+              <div className="colophon-row">
+                <dt>ภาพประกอบ</dt>
+                <dd>{currentNovel.artist}</dd>
               </div>
-              {currentNovel.artist && (
-                <div>
-                  <span style={{ color: 'var(--text-faint)' }}>ภาพประกอบ: </span>
-                  <strong style={{ color: 'var(--text-main)' }}>{currentNovel.artist}</strong>
-                </div>
-              )}
-              {currentNovel.translator && (
-                <div>
-                  <span style={{ color: 'var(--text-faint)' }}>ผู้แปล: </span>
-                  <strong style={{ color: 'var(--text-main)' }}>{currentNovel.translator}</strong>
-                </div>
-              )}
-              {currentNovel.translationSource && (
-                <div>
-                  <span style={{ color: 'var(--text-faint)' }}>แหล่งแปลไทย: </span>
+            )}
+            {currentNovel.translator && (
+              <div className="colophon-row">
+                <dt>ผู้แปล</dt>
+                <dd>{currentNovel.translator}</dd>
+              </div>
+            )}
+            {currentNovel.translationSource && (
+              <div className="colophon-row">
+                <dt>แหล่งแปลไทย</dt>
+                <dd>
                   <a
                     href={currentNovel.translationSource.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`เปิดแหล่งแปลไทย ${currentNovel.translationSource.name} (แท็บใหม่)`}
-                    style={{ color: 'var(--accent-primary)', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '3px' }}
                   >
                     {currentNovel.translationSource.name}
                   </a>
-                </div>
-              )}
-            </div>
-
-            <p style={{ fontSize: '0.88rem', lineHeight: 1.7, color: 'var(--text-muted)', marginBottom: '1.5rem', textAlign: 'justify' }}>
-              {currentNovel.synopsis}
-            </p>
-
-            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
-              {novelChapters.length > 0 && lastReadChapter ? (
-                <>
-                  <button
-                    type="button"
-                    className="btn-primary"
-                    onClick={() => onSelectChapter(lastReadChapter.id, currentNovel.id)}
-                  >
-                    <Play size={16} fill="#fff" />
-                    <span>อ่านต่อ {lastReadChapter.title.split('—')[0]}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    className="btn-secondary"
-                    onClick={() => firstStoryChapter && onSelectChapter(firstStoryChapter.id, currentNovel.id)}
-                  >
-                    <BookOpen size={16} />
-                    <span>เริ่มอ่านตอนที่ 1</span>
-                  </button>
-                </>
-              ) : (
-                <div style={{ padding: '0.75rem 1.25rem', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--bg-surface)', border: '1px solid var(--border-subtle)', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-                  กำลังรอแปลงตอนเข้าสู่ระบบ
-                </div>
-              )}
-
-              {canEdit && (
-                <button
-                  type="button"
-                  className="btn-outline-accent"
-                  onClick={() => onEditNovel?.(currentNovel)}
-                >
-                  <Edit3 size={15} />
-                  <span>แก้ไขข้อมูลเรื่อง</span>
-                </button>
-              )}
-
-              <div style={{ fontSize: '0.82rem', color: 'var(--text-faint)', marginLeft: 'auto' }}>
-                พร้อมอ่านแล้ว {novelChapters.length} ตอน / ทั้งหมด {currentNovel.totalOriginalChapters} ตอน
+                </dd>
               </div>
+            )}
+            <div className="colophon-row">
+              <dt>ตอนในระบบ</dt>
+              <dd>
+                {novelChapters.length} ตอน จากต้นฉบับ {currentNovel.totalOriginalChapters} ตอน
+              </dd>
             </div>
-          </div>
+          </dl>
         </div>
-      </div>
+      </section>
 
       {novelCharacters.length > 0 && (
-        <div style={{ marginTop: '2.5rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-            <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Users size={18} color="var(--accent-primary)" />
-              ตัวละครในเรื่องนี้ ({novelCharacters.length} ตัวละครหลัก)
-            </h3>
-            <button
-              type="button"
-              onClick={onOpenRoster}
-              style={{
-                background: 'transparent',
-                border: 'none',
-                color: 'var(--accent-primary)',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
-              }}
-            >
-              <span>ดูสมุดรายชื่อตัวละครทั้งหมด</span>
-              <ChevronRight size={14} />
+        <section className="cast-block" aria-labelledby="cast-title">
+          <div className="block-head">
+            <h2 id="cast-title">ตัวละครในเรื่อง</h2>
+            <button type="button" className="btn-quiet" onClick={onOpenRoster}>
+              ดูรายชื่อทั้งหมด ({novelCharacters.length})
             </button>
           </div>
-
-          <div className="novel-character-grid">
+          <div className="cast-row">
             {novelCharacters.map((char) => (
-              <div
+              <button
                 key={char.id}
-                className="novel-character-card"
-                onClick={() => (onOpenCharacterDetail ? onOpenCharacterDetail(char) : onOpenRoster())}
+                type="button"
+                className="cast"
+                style={{ ['--char' as string]: char.color || '#8a6a47' }}
                 title={`คลิกเพื่อดูข้อมูลและรูปตัวละคร ${char.name}`}
-                style={{
-                  borderColor: `${char.color}30`,
-                  ['--char-color' as string]: char.color,
-                }}
+                onClick={() => (onOpenCharacterDetail ? onOpenCharacterDetail(char) : onOpenRoster())}
               >
                 {char.avatarUrl ? (
-                  <img
-                    src={getAssetUrl(char.avatarUrl)}
-                    alt={char.name}
-                    style={{
-                      width: '52px',
-                      height: '52px',
-                      borderRadius: '50%',
-                      objectFit: 'cover',
-                      border: `2px solid ${char.color}`,
-                      boxShadow: `0 3px 10px ${char.color}35`,
-                      flexShrink: 0,
-                    }}
-                  />
+                  <img src={getAssetUrl(char.avatarUrl)} alt={char.name} loading="lazy" />
                 ) : (
-                  <div
-                    style={{
-                      width: '52px',
-                      height: '52px',
-                      borderRadius: '50%',
-                      backgroundColor: `${char.color}25`,
-                      border: `2px solid ${char.color}`,
-                      color: char.color,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      fontWeight: 700,
-                      fontSize: '1.2rem',
-                      flexShrink: 0,
-                    }}
-                  >
+                  <span className="cast-initial" aria-hidden="true">
                     {char.name.charAt(0)}
-                  </div>
+                  </span>
                 )}
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-main)' }}>{char.name}</div>
-                  <div style={{ fontSize: '0.75rem', color: char.color, fontWeight: 500, marginTop: '2px' }}>{char.role}</div>
-                </div>
-              </div>
+                <span className="cast-name">{char.name}</span>
+                <span className="cast-role">{char.role}</span>
+              </button>
             ))}
           </div>
-        </div>
+        </section>
       )}
 
       {illustrations.length > 0 && (
-        <div style={{ marginTop: '2.5rem' }}>
-          <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '1rem' }}>
-            <Images size={18} color="var(--accent-primary)" />
-            ภาพประกอบนิยายทางการ ({illustrations.length})
-          </h3>
-          <div className="illustrations-grid">
+        <section className="cast-block" aria-labelledby="gallery-title">
+          <div className="block-head">
+            <h2 id="gallery-title">ภาพจากเรื่อง</h2>
+            <span className="block-note">{illustrations.length} ภาพ · คลิกเพื่อขยาย</span>
+          </div>
+          <div className="gallery-grid">
             {illustrations.map((item) => {
               const url = getAssetUrl(`data/novels/${currentNovel.id}/illustrations/${item.filename}`);
               return (
                 <button
                   key={item.id}
                   type="button"
-                  className="illustration-gallery-card"
+                  className="gallery-card"
                   onClick={() => onOpenLightbox?.({ url, title: item.title, caption: item.caption })}
                 >
-                  <img src={url} alt={item.title} className="illustration-gallery-thumb" loading="lazy" />
-                  <div style={{ padding: '0.65rem 0.75rem' }}>
-                    <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-main)' }}>{item.title}</div>
-                    {item.caption && (
-                      <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '2px' }}>{item.caption}</div>
-                    )}
+                  <div className="gallery-card-frame">
+                    <img src={url} alt={item.title} loading="lazy" />
                   </div>
+                  <p className="gallery-caption">{item.title}</p>
                 </button>
               );
             })}
           </div>
-        </div>
+        </section>
       )}
 
-      <div style={{ marginTop: '2.5rem' }}>
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            marginBottom: '1.25rem',
-            flexWrap: 'wrap',
-            gap: '1rem',
-          }}
-        >
-          <div>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Layers size={20} color="var(--accent-primary)" />
-              สารบัญตอน ({novelChapters.length} ตอนพร้อมอ่าน)
-            </h3>
-            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>เลือกตอนที่ต้องการเพื่อเริ่มอ่าน</p>
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              className="btn-secondary"
-              style={{ padding: '0.55rem 0.95rem', fontSize: '0.82rem' }}
-              onClick={() => setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
-              title={sortOrder === 'asc' ? 'สลับเป็นตอนล่าสุดก่อน' : 'สลับเป็นตอนแรกก่อน'}
-            >
-              <ArrowUpDown size={14} style={{ color: 'var(--accent-primary)' }} />
-              <span>{sortOrder === 'asc' ? 'ตอนแรกก่อน (แรก → ล่าสุด)' : 'ตอนล่าสุดก่อน (ล่าสุด → แรก)'}</span>
-            </button>
-
-            <div style={{ position: 'relative', minWidth: '220px' }}>
-              <Search
-                size={16}
-                style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-faint)' }}
-              />
-              <input
-                type="text"
-                placeholder="ค้นหาชื่อตอน หรือเลขตอน..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '0.55rem 1rem 0.55rem 2.2rem',
-                  borderRadius: 'var(--radius-md)',
-                  border: '1px solid var(--border-medium)',
-                  backgroundColor: 'var(--bg-surface)',
-                  color: 'var(--text-main)',
-                  fontSize: '0.85rem',
-                  outline: 'none',
-                }}
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="chapter-grid">
-          {filteredChapters.map((ch) => {
-            const isLastRead = ch.id === lastReadChapterId;
-            const isRead = readChapterIds.includes(ch.id);
-            const dialogueCount = getChapterDialogueCount(ch);
-            const totalLength = getChapterCharCount(ch);
-            const estMinutes = Math.max(1, Math.round(totalLength / 450));
-
-            return (
-              <div
-                key={ch.id}
-                className={`chapter-card ${isLastRead ? 'chapter-card--last-read' : ''}`}
-                onClick={() => onSelectChapter(ch.id, currentNovel.id)}
+      <section className="contents-block" id="contents" aria-labelledby="contents-title">
+        <div className="block-head">
+          <h2 id="contents-title">
+            สารบัญ <span className="block-note">{novelChapters.length} ตอน</span>
+          </h2>
+          {novelChapters.length > 0 && (
+            <div className="toc-tools">
+              <label className="search-field">
+                <span className="sr-only">ค้นหาตอน</span>
+                <Search size={15} strokeWidth={1.7} />
+                <input
+                  type="search"
+                  placeholder="ค้นหาตอน"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  autoComplete="off"
+                />
+              </label>
+              <button
+                type="button"
+                className="sort-btn"
+                onClick={() => setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
+                aria-label="สลับลำดับตอน"
               >
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
-                    <span
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        fontSize: '0.75rem',
-                        fontWeight: 700,
-                        color: 'var(--accent-primary)',
-                        backgroundColor: 'var(--accent-subtle)',
-                        padding: '3px 9px',
-                        borderRadius: 'var(--radius-xs)',
-                        letterSpacing: '0.02em',
-                      }}
-                    >
-                      ตอนที่ {ch.chapterNumber}
-                    </span>
-
-                    <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-                      {isRead && (
-                        <span className="chapter-badge-read">
-                          <Check size={11} /> อ่านแล้ว
-                        </span>
-                      )}
-                      {isLastRead && (
-                        <span className="chapter-badge-last-read">
-                          <Sparkles size={11} /> อ่านค้างไว้
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1.45, marginTop: '0.65rem', marginBottom: '0.5rem' }}>
-                    {ch.title}
-                  </h4>
-                </div>
-
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    marginTop: '1.25rem',
-                    paddingTop: '0.85rem',
-                    borderTop: '1px solid var(--border-subtle)',
-                    fontSize: '0.78rem',
-                    color: 'var(--text-muted)',
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                      <Clock size={13} style={{ color: 'var(--text-faint)' }} />
-                      ~{estMinutes} นาที
-                    </span>
-                    <span style={{ color: 'var(--border-medium)' }}>•</span>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                      <MessageSquare size={13} style={{ color: 'var(--text-faint)' }} />
-                      บทสนทนา {dialogueCount} บรรทัด
-                    </span>
-                  </div>
-
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '3px', color: 'var(--accent-primary)', fontWeight: 600, fontSize: '0.82rem' }}>
-                    <span>อ่าน</span>
-                    <ChevronRight size={14} />
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+                {sortOrder === 'asc' ? 'ตอนแรกสุดก่อน' : 'ตอนล่าสุดก่อน'}
+              </button>
+            </div>
+          )}
         </div>
-      </div>
-    </div>
+
+        {novelChapters.length === 0 ? (
+          <p className="contents-empty">กำลังรอแปลงตอนเข้าสู่ระบบ</p>
+        ) : filteredChapters.length === 0 ? (
+          <p className="contents-empty">ไม่พบตอนที่ตรงกับ “{searchQuery}”</p>
+        ) : (
+          <div className="toc-list">
+            {filteredChapters.map((ch) => {
+              const isCurrent = (activeSavedChapter?.id ?? lastReadChapterId) === ch.id;
+              const isRead = readChapterIds.includes(ch.id);
+
+              return (
+                <button
+                  key={ch.id}
+                  type="button"
+                  className="chapter-row"
+                  aria-current={isCurrent ? 'page' : undefined}
+                  onClick={() => onSelectChapter(ch.id, currentNovel.id)}
+                >
+                  <span className="chapter-no">{formatChapterNumber(ch.chapterNumber)}</span>
+                  <span>
+                    <span className="chapter-title">{cleanChapterTitle(ch.title)}</span>
+                    {(isCurrent || isRead) && (
+                      <span className="chapter-row-meta">
+                        {isCurrent && <span className="flag-current">อ่านล่าสุด</span>}
+                        {isRead && (
+                          <span className="flag-read">
+                            <Check size={11} /> อ่านแล้ว
+                          </span>
+                        )}
+                      </span>
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      <footer className="site-foot">
+        <span>Yomiori 読織 · {currentNovel.title}</span>
+        <span>
+          พร้อมอ่าน {novelChapters.length} จาก {currentNovel.totalOriginalChapters} ตอน
+        </span>
+      </footer>
+    </main>
   );
 };

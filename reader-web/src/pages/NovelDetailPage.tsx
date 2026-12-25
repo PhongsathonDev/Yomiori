@@ -90,6 +90,7 @@ export const NovelDetailPage: React.FC<NovelDetailPageProps> = ({
       characters={novelCharacters}
       novelCharacters={novelCharacters}
       illustrations={novelIllustrations}
+      readingProgress={readingProgress}
       readChapterIds={readChapterIds}
       lastReadChapterId={lastReadChapterId}
       theme={theme}

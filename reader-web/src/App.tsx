@@ -189,7 +189,7 @@ export function App() {
     !!lightboxImage;
 
   return (
-    <div className={`app-shell theme-${prefs.theme} font-${prefs.fontFamily}`}>
+    <div className="app-shell">
       <Routes>
         <Route
           path="/"
@@ -311,6 +311,7 @@ export function App() {
 
       <TableOfContentsModal
         chapters={activeTocChapters}
+        novelTitle={activeNovelForModals.title}
         currentChapterId={currentChapterId}
         readChapterIds={activeReadChapterIds}
         isOpen={isTocOpen}

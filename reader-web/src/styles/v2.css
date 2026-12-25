@@ -46,6 +46,34 @@ html[data-theme='light'] {
   --shadow-lg: 0 30px 50px -26px rgba(52, 42, 30, 0.6);
   --scrim: rgba(36, 33, 28, 0.38);
   --code: #eae2d2;
+
+  /* Compatibility aliases for secondary/DEV modals and comments */
+  --bg-app: var(--paper);
+  --bg-main: var(--paper);
+  --bg-surface: var(--surface);
+  --bg-surface-elevated: var(--surface-raised);
+  --bg-surface-hover: var(--paper-deep);
+  --bg-glass: color-mix(in srgb, var(--paper) 94%, transparent);
+  --border-subtle: var(--line-soft);
+  --border-medium: var(--line);
+  --border-active: var(--accent);
+  --text-main: var(--ink);
+  --text-muted: var(--muted);
+  --text-faint: var(--faint);
+  --narration-text: var(--ink-soft);
+  --dialogue-text: var(--ink);
+  --accent-primary: var(--accent);
+  --accent-subtle: var(--accent-soft);
+  --accent-light: var(--accent-soft);
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-full: 9999px;
+  --shadow-card: var(--shadow);
+  --shadow-elevated: var(--shadow-lg);
+  --transition-fast: 150ms ease;
+  --transition-normal: 200ms var(--ease);
 }
 
 /* Dark Sumi — charcoal ash, natural slate, warm paper text */
@@ -70,6 +98,34 @@ html[data-theme='dark'] {
   --shadow-lg: 0 32px 54px -24px rgba(0, 0, 0, 0.85);
   --scrim: rgba(0, 0, 0, 0.62);
   --code: #24211d;
+
+  /* Compatibility aliases for secondary/DEV modals and comments */
+  --bg-app: var(--paper);
+  --bg-main: var(--paper);
+  --bg-surface: var(--surface);
+  --bg-surface-elevated: var(--surface-raised);
+  --bg-surface-hover: var(--paper-deep);
+  --bg-glass: color-mix(in srgb, var(--paper) 94%, transparent);
+  --border-subtle: var(--line-soft);
+  --border-medium: var(--line);
+  --border-active: var(--accent);
+  --text-main: var(--ink);
+  --text-muted: var(--muted);
+  --text-faint: var(--faint);
+  --narration-text: var(--ink-soft);
+  --dialogue-text: var(--ink);
+  --accent-primary: var(--accent);
+  --accent-subtle: var(--accent-soft);
+  --accent-light: var(--accent-soft);
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-full: 9999px;
+  --shadow-card: var(--shadow);
+  --shadow-elevated: var(--shadow-lg);
+  --transition-fast: 150ms ease;
+  --transition-normal: 200ms var(--ease);
 }
 
 /* Warm Hinoki — muted cedar and herbal tea paper */
@@ -94,6 +150,34 @@ html[data-theme='sepia'] {
   --shadow-lg: 0 30px 50px -26px rgba(76, 54, 30, 0.55);
   --scrim: rgba(42, 33, 23, 0.4);
   --code: #e8dcc8;
+
+  /* Compatibility aliases for secondary/DEV modals and comments */
+  --bg-app: var(--paper);
+  --bg-main: var(--paper);
+  --bg-surface: var(--surface);
+  --bg-surface-elevated: var(--surface-raised);
+  --bg-surface-hover: var(--paper-deep);
+  --bg-glass: color-mix(in srgb, var(--paper) 94%, transparent);
+  --border-subtle: var(--line-soft);
+  --border-medium: var(--line);
+  --border-active: var(--accent);
+  --text-main: var(--ink);
+  --text-muted: var(--muted);
+  --text-faint: var(--faint);
+  --narration-text: var(--ink-soft);
+  --dialogue-text: var(--ink);
+  --accent-primary: var(--accent);
+  --accent-subtle: var(--accent-soft);
+  --accent-light: var(--accent-soft);
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-full: 9999px;
+  --shadow-card: var(--shadow);
+  --shadow-elevated: var(--shadow-lg);
+  --transition-fast: 150ms ease;
+  --transition-normal: 200ms var(--ease);
 }
 
 /* --------------------------------------------------------------------------

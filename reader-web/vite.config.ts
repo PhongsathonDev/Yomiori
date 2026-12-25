@@ -106,6 +106,11 @@ function buildNovelChapterSummaries(novelsDir: string, novelId: string): DevChap
 }
 
 function localEditorPlugin(): Plugin {
+  let cachedCatalogSummary: Record<string, { totalAvailable: number; chapters: DevChapterSummary[] }> | null = null;
+  const invalidateCatalogCache = () => {
+    cachedCatalogSummary = null;
+  };
+
   return {
     name: 'vite-plugin-local-editor',
     configureServer(server) {
@@ -127,18 +132,21 @@ function localEditorPlugin(): Plugin {
             const novelsDir = path.join(dataDir, 'novels');
 
             if (relPath === 'catalog-summary.json') {
-              const summary: Record<string, { totalAvailable: number; chapters: DevChapterSummary[] }> = {};
-              if (fs.existsSync(novelsDir)) {
-                for (const entry of fs.readdirSync(novelsDir, { withFileTypes: true })) {
-                  if (!entry.isDirectory() || !isSafeId(entry.name)) continue;
-                  const chapters = buildNovelChapterSummaries(novelsDir, entry.name);
-                  summary[entry.name] = {
-                    totalAvailable: chapters.length,
-                    chapters,
-                  };
+              if (!cachedCatalogSummary) {
+                const summary: Record<string, { totalAvailable: number; chapters: DevChapterSummary[] }> = {};
+                if (fs.existsSync(novelsDir)) {
+                  for (const entry of fs.readdirSync(novelsDir, { withFileTypes: true })) {
+                    if (!entry.isDirectory() || !isSafeId(entry.name)) continue;
+                    const chapters = buildNovelChapterSummaries(novelsDir, entry.name);
+                    summary[entry.name] = {
+                      totalAvailable: chapters.length,
+                      chapters,
+                    };
+                  }
                 }
+                cachedCatalogSummary = summary;
               }
-              return sendJson(200, summary);
+              return sendJson(200, cachedCatalogSummary);
             }
 
             const manifestMatch = relPath.match(/^novels\/([^/]+)\/manifest\.json$/);
@@ -261,6 +269,7 @@ function localEditorPlugin(): Plugin {
             }
 
             fs.writeFileSync(novelsPath, JSON.stringify(novels, null, 2) + '\n', 'utf-8');
+            invalidateCatalogCache();
             return sendJson(200, { success: true, novel: novels[idx >= 0 ? idx : novels.length - 1] });
           }
 
@@ -389,6 +398,7 @@ function localEditorPlugin(): Plugin {
             };
 
             fs.writeFileSync(targetFile, JSON.stringify(chapterData, null, 2) + '\n', 'utf-8');
+            invalidateCatalogCache();
             return sendJson(200, { success: true, updatedBlock: chapterData.blocks[blockIndex] });
           }
 
@@ -420,6 +430,7 @@ function localEditorPlugin(): Plugin {
             }
 
             fs.writeFileSync(targetFile, JSON.stringify(chapter, null, 2) + '\n', 'utf-8');
+            invalidateCatalogCache();
             return sendJson(200, { success: true, chapterId: chapter.id });
           }
 
