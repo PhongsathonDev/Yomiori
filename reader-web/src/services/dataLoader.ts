@@ -1,4 +1,4 @@
-import type { CatalogSummary, Chapter, Character, CommentItem } from '../types';
+import type { CatalogSummary, Chapter, Character, CommentItem, IllustrationItem } from '../types';
 import { getAssetUrl } from '../utils/assets';
 
 const CHAPTER_OVERRIDE_PREFIX = 'yomiori_chapter_override_';
@@ -7,6 +7,7 @@ let catalogSummaryPromise: Promise<CatalogSummary> | null = null;
 const charactersCache = new Map<string, Promise<Character[]>>();
 const chapterCache = new Map<string, Chapter>();
 const commentsCache = new Map<string, Promise<Record<string, { chapterId?: string; comments?: CommentItem[] }>>>();
+const illustrationsCache = new Map<string, Promise<IllustrationItem[]>>();
 
 function normalizeCharacter(c: Character): Character {
   return {
@@ -115,5 +116,22 @@ export function fetchNovelComments(
     .catch(() => ({}));
 
   commentsCache.set(novelId, promise);
+  return promise;
+}
+
+export function fetchNovelIllustrations(novelId: string): Promise<IllustrationItem[]> {
+  if (!novelId) return Promise.resolve([]);
+  const cached = illustrationsCache.get(novelId);
+  if (cached) return cached;
+
+  const promise = fetch(getAssetUrl(`data/novels/${novelId}/illustrations.json`))
+    .then((res) => {
+      if (!res.ok) return [];
+      return res.json() as Promise<IllustrationItem[]>;
+    })
+    .then((list) => (Array.isArray(list) ? list : []))
+    .catch(() => []);
+
+  illustrationsCache.set(novelId, promise);
   return promise;
 }

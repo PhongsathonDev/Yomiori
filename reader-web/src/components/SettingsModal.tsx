@@ -1,6 +1,7 @@
 import React from 'react';
 import type { ReaderTheme, ReaderFontFamily, AvatarStyle } from '../types';
 import { Settings, X, Moon, Sun, Coffee } from 'lucide-react';
+import { useModalA11y } from '../hooks/useModalA11y';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -31,6 +32,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   avatarStyle,
   setAvatarStyle,
 }) => {
+  const dialogProps = useModalA11y(isOpen, onClose);
   if (!isOpen) return null;
 
   return (
@@ -50,6 +52,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     >
       <div
         className="animate-slide-up"
+        {...dialogProps}
+        aria-label="ตั้งค่าการอ่าน"
         style={{
           backgroundColor: 'var(--bg-surface)',
           border: '1px solid var(--border-medium)',

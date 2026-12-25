@@ -1,12 +1,12 @@
 import React from 'react';
-import type { 
-  Novel, 
-  Chapter, 
+import type {
+  Novel,
+  Chapter,
   ChapterSummary,
-  Character, 
-  StoryBlock, 
-  ReaderTheme, 
-  AvatarStyle 
+  Character,
+  StoryBlock,
+  ReaderTheme,
+  AvatarStyle,
 } from '../types';
 import { ReaderHeader } from './ReaderHeader';
 import { BlockItem } from './BlockItem';
@@ -38,6 +38,7 @@ export interface ReaderViewProps {
   readingProgress: number;
   onOpenQuickFix: (block: StoryBlock) => void;
   onOpenCharacterDetail: (character: Character) => void;
+  onOpenLightbox?: (url: string, caption?: string) => void;
 }
 
 export const ReaderView: React.FC<ReaderViewProps> = ({
@@ -65,15 +66,14 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
   readingProgress,
   onOpenQuickFix,
   onOpenCharacterDetail,
+  onOpenLightbox,
 }) => {
   return (
     <div>
-      {/* Top Reading Progress Bar */}
       <div className="reading-progress-track">
         <div className="reading-progress-bar" style={{ width: `${readingProgress}%` }} />
       </div>
 
-      {/* Main Glass Header */}
       <ReaderHeader
         currentChapter={currentChapter}
         totalChapters={currentNovelChapters.length}
@@ -92,15 +92,7 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
         isAdminUnlocked={isAdminUnlocked}
       />
 
-      {/* Main Reading Container */}
-      <main
-        style={{
-          maxWidth: '760px',
-          margin: '0 auto',
-          padding: '2.5rem 1.5rem 6rem 1.5rem',
-        }}
-      >
-        {/* Chapter Header Banner (Muji Book Style) */}
+      <main className="reader-main">
         <div
           className="animate-fade-in"
           style={{
@@ -114,7 +106,6 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
             position: 'relative',
           }}
         >
-          {/* Chapter Badge */}
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', marginBottom: '1rem' }}>
             <span
               style={{
@@ -136,7 +127,6 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
             </span>
           </div>
 
-          {/* Title */}
           <h1
             style={{
               fontSize: '1.65rem',
@@ -150,7 +140,6 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
             {currentChapter.title}
           </h1>
 
-          {/* Novel Subtitle & Divider */}
           <div
             style={{
               display: 'flex',
@@ -168,13 +157,7 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
           </div>
         </div>
 
-        {/* Story Content Blocks */}
-        <div
-          style={{
-            fontSize: `${fontSize}px`,
-            lineHeight: lineHeight,
-          }}
-        >
+        <div style={{ fontSize: `${fontSize}px`, lineHeight }}>
           {currentChapter.blocks.map((block) => (
             <BlockItem
               key={block.id}
@@ -185,18 +168,17 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
               canEdit={canEdit}
               onOpenQuickFix={onOpenQuickFix}
               onOpenCharacterDetail={onOpenCharacterDetail}
+              onOpenLightbox={onOpenLightbox}
             />
           ))}
         </div>
 
-        {/* Co-Reading Community Comments Section */}
         <ChapterCommentsSection
           key={`${currentNovel.id}-${currentChapter.id}`}
           novelId={currentNovel.id}
           chapterId={currentChapter.id}
         />
 
-        {/* Bottom Chapter Navigation Bar */}
         <div
           style={{
             marginTop: '3.5rem',
@@ -205,79 +187,25 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: '1rem',
+            gap: '0.75rem',
+            flexWrap: 'wrap',
           }}
         >
-          <button
-            onClick={onPrevChapter}
-            disabled={!hasPrev}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '0.75rem 1.25rem',
-              borderRadius: 'var(--radius-md)',
-              border: '1px solid var(--border-medium)',
-              backgroundColor: 'var(--bg-surface)',
-              color: hasPrev ? 'var(--text-main)' : 'var(--text-faint)',
-              cursor: hasPrev ? 'pointer' : 'not-allowed',
-              opacity: hasPrev ? 1 : 0.4,
-              fontWeight: 600,
-              fontSize: '0.9rem',
-              transition: 'all var(--transition-fast)',
-            }}
-          >
+          <button type="button" className="reader-nav-btn" onClick={onPrevChapter} disabled={!hasPrev}>
             <ChevronLeft size={18} />
             <span>ตอนก่อนหน้า</span>
           </button>
 
-          <button
-            onClick={onBackToLibrary}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '0.75rem 1rem',
-              borderRadius: 'var(--radius-md)',
-              border: '1px solid var(--border-subtle)',
-              backgroundColor: 'transparent',
-              color: 'var(--text-muted)',
-              cursor: 'pointer',
-              fontWeight: 500,
-              fontSize: '0.88rem',
-              transition: 'all var(--transition-fast)',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = 'var(--accent-primary)';
-              e.currentTarget.style.borderColor = 'var(--border-medium)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = 'var(--text-muted)';
-              e.currentTarget.style.borderColor = 'var(--border-subtle)';
-            }}
-          >
+          <button type="button" className="reader-nav-btn" onClick={onBackToLibrary}>
             <ArrowLeft size={16} />
             <span>กลับหน้าเรื่อง</span>
           </button>
 
           <button
+            type="button"
+            className="reader-nav-btn reader-nav-btn--primary"
             onClick={onNextChapter}
             disabled={!hasNext}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '0.75rem 1.25rem',
-              borderRadius: 'var(--radius-md)',
-              border: '1px solid var(--border-medium)',
-              backgroundColor: hasNext ? 'var(--accent-primary)' : 'var(--bg-surface)',
-              color: hasNext ? '#fff' : 'var(--text-faint)',
-              cursor: hasNext ? 'pointer' : 'not-allowed',
-              opacity: hasNext ? 1 : 0.4,
-              fontWeight: 600,
-              fontSize: '0.9rem',
-              transition: 'all var(--transition-fast)',
-            }}
           >
             <span>ตอนถัดไป</span>
             <ChevronRight size={18} />

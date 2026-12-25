@@ -3,6 +3,7 @@ import type { Character } from '../types';
 import { X, Camera, Upload, Link, Check, AlertCircle, Sparkles, User, Edit2 } from 'lucide-react';
 import { getAssetUrl } from '../utils/assets';
 import { uploadCharacterImage, saveCharacters, isDevEnvironment } from '../services/localApi';
+import { useModalA11y } from '../hooks/useModalA11y';
 
 interface CharacterDetailModalProps {
   isOpen: boolean;
@@ -38,6 +39,7 @@ const CharacterDetailModalContent: React.FC<{
   novelId: string;
   onCharacterUpdated?: (updatedChar: Character) => void;
 }> = ({ onClose, character, novelId, onCharacterUpdated }) => {
+  const dialogProps = useModalA11y(true, onClose);
   const [isEditingImage, setIsEditingImage] = useState(false);
   const [isEditingInfo, setIsEditingInfo] = useState(false);
   const [activeTab, setActiveTab] = useState<'upload' | 'url'>('upload');
@@ -177,6 +179,8 @@ const CharacterDetailModalContent: React.FC<{
     >
       <div
         className="animate-slide-up"
+        {...dialogProps}
+        aria-label={`ข้อมูลตัวละคร ${character.name}`}
         style={{
           backgroundColor: 'var(--bg-surface)',
           border: '1px solid var(--border-medium)',

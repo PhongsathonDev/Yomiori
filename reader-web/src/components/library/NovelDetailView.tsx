@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import type { Character, Novel } from '../../types';
+import type { Character, IllustrationItem, Novel } from '../../types';
 import { getAssetUrl } from '../../utils/assets';
 import {
   BookOpen,
@@ -14,13 +14,18 @@ import {
   Clock,
   MessageSquare,
   ArrowUpDown,
+  Check,
+  Images,
 } from 'lucide-react';
 import { getChapterCharCount, getChapterDialogueCount, type ChapterLike } from './helpers';
+import type { LightboxImage } from '../ImageLightboxModal';
 
 interface NovelDetailViewProps {
   currentNovel: Novel;
   novelChapters: ChapterLike[];
   novelCharacters: Character[];
+  illustrations?: IllustrationItem[];
+  readChapterIds?: string[];
   firstStoryChapter?: ChapterLike;
   lastReadChapter?: ChapterLike;
   lastReadChapterId: string;
@@ -30,12 +35,15 @@ interface NovelDetailViewProps {
   onOpenRoster: () => void;
   onOpenCharacterDetail?: (character: Character) => void;
   onEditNovel?: (novel: Novel) => void;
+  onOpenLightbox?: (image: LightboxImage) => void;
 }
 
 export const NovelDetailView: React.FC<NovelDetailViewProps> = ({
   currentNovel,
   novelChapters,
   novelCharacters,
+  illustrations = [],
+  readChapterIds = [],
   firstStoryChapter,
   lastReadChapter,
   lastReadChapterId,
@@ -45,6 +53,7 @@ export const NovelDetailView: React.FC<NovelDetailViewProps> = ({
   onOpenRoster,
   onOpenCharacterDetail,
   onEditNovel,
+  onOpenLightbox,
 }) => {
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
   const [searchQuery, setSearchQuery] = useState('');
@@ -58,41 +67,12 @@ export const NovelDetailView: React.FC<NovelDetailViewProps> = ({
     .sort((a, b) => (sortOrder === 'asc' ? a.chapterNumber - b.chapterNumber : b.chapterNumber - a.chapterNumber));
 
   return (
-    <div
-      className="animate-fade-in"
-      style={{
-        maxWidth: '1160px',
-        margin: '2rem auto 0 auto',
-        padding: '0 1.5rem',
-      }}
-    >
-      {/* Breadcrumb Navigation */}
+    <div className="page-container animate-fade-in">
       <div style={{ marginBottom: '1.25rem', display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px', fontSize: '0.86rem' }}>
         <button
+          type="button"
+          className="back-breadcrumb-btn"
           onClick={onBackToShelf}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '5px',
-            background: 'transparent',
-            border: 'none',
-            padding: '2px 4px',
-            marginLeft: '-4px',
-            borderRadius: 'var(--radius-sm)',
-            color: 'var(--text-muted)',
-            fontSize: '0.86rem',
-            fontWeight: 500,
-            cursor: 'pointer',
-            transition: 'all var(--transition-fast)',
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.color = 'var(--accent-primary)';
-            e.currentTarget.style.textDecoration = 'underline';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.color = 'var(--text-muted)';
-            e.currentTarget.style.textDecoration = 'none';
-          }}
           title="กลับไปที่ชั้นวางนิยาย"
         >
           <ArrowLeft size={14} />
@@ -104,48 +84,17 @@ export const NovelDetailView: React.FC<NovelDetailViewProps> = ({
         </span>
       </div>
 
-      {/* MAIN NOVEL SHOWCASE */}
-      <div
-        className="glass-panel"
-        style={{
-          position: 'relative',
-          borderRadius: 'var(--radius-lg)',
-          overflow: 'hidden',
-          padding: '2.5rem',
-          border: '1px solid var(--border-medium)',
-          boxShadow: 'var(--shadow-elevated)',
-        }}
-      >
-        <div
-          style={{
-            position: 'relative',
-            zIndex: 1,
-            display: 'flex',
-            flexDirection: 'row',
-            gap: '2.5rem',
-            alignItems: 'stretch',
-            flexWrap: 'wrap',
-          }}
-        >
-          {/* Novel Cover */}
-          <div style={{ flexShrink: 0, position: 'relative', display: 'flex', alignItems: 'center' }}>
+      <div className="glass-panel novel-showcase">
+        <div className="novel-showcase-layout">
+          <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <img
               src={getAssetUrl(currentNovel.coverUrl)}
               alt={currentNovel.title}
-              style={{
-                width: '210px',
-                height: '300px',
-                borderRadius: 'var(--radius-sm)',
-                objectFit: 'cover',
-                boxShadow: 'var(--shadow-elevated)',
-                border: '1px solid var(--border-medium)',
-              }}
+              className="novel-showcase-cover"
             />
           </div>
 
-          {/* Novel Meta Details */}
-          <div style={{ flex: 1, minWidth: '320px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-            {/* Tags */}
+          <div style={{ flex: 1, minWidth: '260px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
             <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '0.85rem' }}>
               {currentNovel.tags.map((tag) => (
                 <span
@@ -175,7 +124,6 @@ export const NovelDetailView: React.FC<NovelDetailViewProps> = ({
               </div>
             )}
 
-            {/* Credits */}
             <div style={{ display: 'flex', gap: '1.5rem', fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '1rem', flexWrap: 'wrap' }}>
               <div>
                 <span style={{ color: 'var(--text-faint)' }}>ผู้แต่ง: </span>
@@ -209,57 +157,26 @@ export const NovelDetailView: React.FC<NovelDetailViewProps> = ({
               )}
             </div>
 
-            {/* Synopsis */}
             <p style={{ fontSize: '0.88rem', lineHeight: 1.7, color: 'var(--text-muted)', marginBottom: '1.5rem', textAlign: 'justify' }}>
               {currentNovel.synopsis}
             </p>
 
-            {/* Action Buttons */}
             <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
               {novelChapters.length > 0 && lastReadChapter ? (
                 <>
                   <button
+                    type="button"
+                    className="btn-primary"
                     onClick={() => onSelectChapter(lastReadChapter.id, currentNovel.id)}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      padding: '0.75rem 1.6rem',
-                      borderRadius: 'var(--radius-sm)',
-                      backgroundColor: 'var(--accent-primary)',
-                      color: '#fff',
-                      border: 'none',
-                      fontWeight: 600,
-                      fontSize: '0.92rem',
-                      cursor: 'pointer',
-                      boxShadow: 'var(--shadow-card)',
-                      transition: 'all var(--transition-fast)',
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.9')}
-                    onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
                   >
                     <Play size={16} fill="#fff" />
                     <span>อ่านต่อ {lastReadChapter.title.split('—')[0]}</span>
                   </button>
 
                   <button
+                    type="button"
+                    className="btn-secondary"
                     onClick={() => firstStoryChapter && onSelectChapter(firstStoryChapter.id, currentNovel.id)}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      padding: '0.75rem 1.4rem',
-                      borderRadius: 'var(--radius-sm)',
-                      backgroundColor: 'var(--bg-surface)',
-                      border: '1px solid var(--border-medium)',
-                      color: 'var(--text-main)',
-                      fontWeight: 600,
-                      fontSize: '0.88rem',
-                      cursor: 'pointer',
-                      transition: 'all var(--transition-fast)',
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-surface-hover)')}
-                    onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-surface)')}
                   >
                     <BookOpen size={16} />
                     <span>เริ่มอ่านตอนที่ 1</span>
@@ -273,29 +190,9 @@ export const NovelDetailView: React.FC<NovelDetailViewProps> = ({
 
               {canEdit && (
                 <button
+                  type="button"
+                  className="btn-outline-accent"
                   onClick={() => onEditNovel?.(currentNovel)}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    padding: '0.75rem 1.3rem',
-                    borderRadius: 'var(--radius-sm)',
-                    backgroundColor: 'var(--bg-surface)',
-                    border: '1px solid var(--accent-primary)',
-                    color: 'var(--accent-primary)',
-                    fontWeight: 600,
-                    fontSize: '0.88rem',
-                    cursor: 'pointer',
-                    transition: 'all var(--transition-fast)',
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = 'var(--accent-primary)';
-                    e.currentTarget.style.color = '#ffffff';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = 'var(--bg-surface)';
-                    e.currentTarget.style.color = 'var(--accent-primary)';
-                  }}
                 >
                   <Edit3 size={15} />
                   <span>แก้ไขข้อมูลเรื่อง</span>
@@ -310,15 +207,15 @@ export const NovelDetailView: React.FC<NovelDetailViewProps> = ({
         </div>
       </div>
 
-      {/* NOVEL CHARACTERS HIGHLIGHT */}
       {novelCharacters.length > 0 && (
         <div style={{ marginTop: '2.5rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
             <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Users size={18} color="var(--accent-primary)" />
               ตัวละครในเรื่องนี้ ({novelCharacters.length} ตัวละครหลัก)
             </h3>
             <button
+              type="button"
               onClick={onOpenRoster}
               style={{
                 background: 'transparent',
@@ -337,31 +234,16 @@ export const NovelDetailView: React.FC<NovelDetailViewProps> = ({
             </button>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1rem' }}>
+          <div className="novel-character-grid">
             {novelCharacters.map((char) => (
               <div
                 key={char.id}
+                className="novel-character-card"
                 onClick={() => (onOpenCharacterDetail ? onOpenCharacterDetail(char) : onOpenRoster())}
                 title={`คลิกเพื่อดูข้อมูลและรูปตัวละคร ${char.name}`}
                 style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '1rem',
-                  padding: '1rem 1.25rem',
-                  borderRadius: 'var(--radius-md)',
-                  backgroundColor: 'var(--bg-surface)',
-                  border: `1.5px solid ${char.color}30`,
-                  boxShadow: 'var(--shadow-card)',
-                  cursor: 'pointer',
-                  transition: 'all var(--transition-fast)',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                  e.currentTarget.style.borderColor = char.color;
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.borderColor = `${char.color}30`;
+                  borderColor: `${char.color}30`,
+                  ['--char-color' as string]: char.color,
                 }}
               >
                 {char.avatarUrl ? (
@@ -375,6 +257,7 @@ export const NovelDetailView: React.FC<NovelDetailViewProps> = ({
                       objectFit: 'cover',
                       border: `2px solid ${char.color}`,
                       boxShadow: `0 3px 10px ${char.color}35`,
+                      flexShrink: 0,
                     }}
                   />
                 ) : (
@@ -391,6 +274,7 @@ export const NovelDetailView: React.FC<NovelDetailViewProps> = ({
                       justifyContent: 'center',
                       fontWeight: 700,
                       fontSize: '1.2rem',
+                      flexShrink: 0,
                     }}
                   >
                     {char.name.charAt(0)}
@@ -406,7 +290,36 @@ export const NovelDetailView: React.FC<NovelDetailViewProps> = ({
         </div>
       )}
 
-      {/* CHAPTERS DIRECTORY */}
+      {illustrations.length > 0 && (
+        <div style={{ marginTop: '2.5rem' }}>
+          <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '1rem' }}>
+            <Images size={18} color="var(--accent-primary)" />
+            ภาพประกอบนิยายทางการ ({illustrations.length})
+          </h3>
+          <div className="illustrations-grid">
+            {illustrations.map((item) => {
+              const url = getAssetUrl(`data/novels/${currentNovel.id}/illustrations/${item.filename}`);
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="illustration-gallery-card"
+                  onClick={() => onOpenLightbox?.({ url, title: item.title, caption: item.caption })}
+                >
+                  <img src={url} alt={item.title} className="illustration-gallery-thumb" loading="lazy" />
+                  <div style={{ padding: '0.65rem 0.75rem' }}>
+                    <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-main)' }}>{item.title}</div>
+                    {item.caption && (
+                      <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '2px' }}>{item.caption}</div>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       <div style={{ marginTop: '2.5rem' }}>
         <div
           style={{
@@ -426,28 +339,13 @@ export const NovelDetailView: React.FC<NovelDetailViewProps> = ({
             <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>เลือกตอนที่ต้องการเพื่อเริ่มอ่าน</p>
           </div>
 
-          {/* Controls: Sort Order + Search Box */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
             <button
+              type="button"
+              className="btn-secondary"
+              style={{ padding: '0.55rem 0.95rem', fontSize: '0.82rem' }}
               onClick={() => setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
               title={sortOrder === 'asc' ? 'สลับเป็นตอนล่าสุดก่อน' : 'สลับเป็นตอนแรกก่อน'}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '0.55rem 0.95rem',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid var(--border-medium)',
-                backgroundColor: 'var(--bg-surface)',
-                color: 'var(--text-main)',
-                fontSize: '0.82rem',
-                fontWeight: 600,
-                cursor: 'pointer',
-                transition: 'all var(--transition-fast)',
-                boxShadow: 'var(--shadow-card)',
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-surface-hover)')}
-              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-surface)')}
             >
               <ArrowUpDown size={14} style={{ color: 'var(--accent-primary)' }} />
               <span>{sortOrder === 'asc' ? 'ตอนแรกก่อน (แรก → ล่าสุด)' : 'ตอนล่าสุดก่อน (ล่าสุด → แรก)'}</span>
@@ -478,10 +376,10 @@ export const NovelDetailView: React.FC<NovelDetailViewProps> = ({
           </div>
         </div>
 
-        {/* Chapters Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1rem' }}>
+        <div className="chapter-grid">
           {filteredChapters.map((ch) => {
             const isLastRead = ch.id === lastReadChapterId;
+            const isRead = readChapterIds.includes(ch.id);
             const dialogueCount = getChapterDialogueCount(ch);
             const totalLength = getChapterCharCount(ch);
             const estMinutes = Math.max(1, Math.round(totalLength / 450));
@@ -489,34 +387,11 @@ export const NovelDetailView: React.FC<NovelDetailViewProps> = ({
             return (
               <div
                 key={ch.id}
+                className={`chapter-card ${isLastRead ? 'chapter-card--last-read' : ''}`}
                 onClick={() => onSelectChapter(ch.id, currentNovel.id)}
-                style={{
-                  padding: '1.25rem',
-                  borderRadius: 'var(--radius-md)',
-                  backgroundColor: 'var(--bg-surface)',
-                  border: `1.5px solid ${isLastRead ? 'var(--accent-primary)' : 'var(--border-subtle)'}`,
-                  boxShadow: 'var(--shadow-card)',
-                  cursor: 'pointer',
-                  transition: 'all var(--transition-fast)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  position: 'relative',
-                  overflow: 'hidden',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-3px)';
-                  e.currentTarget.style.boxShadow = 'var(--shadow-elevated)';
-                  e.currentTarget.style.borderColor = 'var(--accent-primary)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = 'var(--shadow-card)';
-                  e.currentTarget.style.borderColor = isLastRead ? 'var(--accent-primary)' : 'var(--border-subtle)';
-                }}
               >
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
                     <span
                       style={{
                         display: 'inline-flex',
@@ -533,36 +408,21 @@ export const NovelDetailView: React.FC<NovelDetailViewProps> = ({
                       ตอนที่ {ch.chapterNumber}
                     </span>
 
-                    {isLastRead && (
-                      <span
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '4px',
-                          fontSize: '0.72rem',
-                          fontWeight: 600,
-                          padding: '2px 8px',
-                          borderRadius: 'var(--radius-xs)',
-                          backgroundColor: 'rgba(236, 72, 153, 0.12)',
-                          color: 'var(--accent-primary)',
-                          border: '1px solid rgba(236, 72, 153, 0.3)',
-                        }}
-                      >
-                        <Sparkles size={11} /> อ่านค้างไว้
-                      </span>
-                    )}
+                    <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                      {isRead && (
+                        <span className="chapter-badge-read">
+                          <Check size={11} /> อ่านแล้ว
+                        </span>
+                      )}
+                      {isLastRead && (
+                        <span className="chapter-badge-last-read">
+                          <Sparkles size={11} /> อ่านค้างไว้
+                        </span>
+                      )}
+                    </div>
                   </div>
 
-                  <h4
-                    style={{
-                      fontSize: '1rem',
-                      fontWeight: 700,
-                      color: 'var(--text-main)',
-                      lineHeight: 1.45,
-                      marginTop: '0.65rem',
-                      marginBottom: '0.5rem',
-                    }}
-                  >
+                  <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1.45, marginTop: '0.65rem', marginBottom: '0.5rem' }}>
                     {ch.title}
                   </h4>
                 </div>

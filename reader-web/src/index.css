@@ -1,7 +1,12 @@
 /* ==========================================================================
-   NovelCraft Reader — Japan Muji Minimalist Design System
+   Yomiori Reader — Japan Muji Minimalist Design System
    Aesthetic: Clean unbleached washi, cedar wood, sumi charcoal, organic borders
    ========================================================================== */
+
+@import './styles/layout.css';
+@import './styles/library.css';
+@import './styles/reader.css';
+@import './styles/modals.css';
 
 :root {
   --font-muji-sans: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;

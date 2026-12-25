@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Novel } from '../types';
 import { X, Save, BookOpen, AlertCircle, CheckCircle } from 'lucide-react';
 import { saveNovel } from '../services/localApi';
+import { useModalA11y } from '../hooks/useModalA11y';
 
 interface EditNovelModalProps {
   isOpen: boolean;
@@ -25,6 +26,7 @@ function EditNovelModalContent({
   novel: Novel;
   onSaved: (updatedNovel: Novel) => void;
 }) {
+  const dialogProps = useModalA11y(true, onClose);
   const [formData, setFormData] = useState<Partial<Novel>>(novel);
   const [tagInput, setTagInput] = useState(novel.tags ? novel.tags.join(', ') : '');
   const [isSaving, setIsSaving] = useState(false);
@@ -78,6 +80,8 @@ function EditNovelModalContent({
     >
       <div
         className="glass-panel"
+        {...dialogProps}
+        aria-label="แก้ไขข้อมูลนิยาย"
         style={{
           width: '100%',
           maxWidth: '680px',

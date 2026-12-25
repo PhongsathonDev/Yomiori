@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { X, Lock, Unlock, ShieldCheck, AlertCircle } from 'lucide-react';
+import { useModalA11y } from '../hooks/useModalA11y';
 
 interface AdminAuthModalProps {
   isOpen: boolean;
@@ -19,6 +20,7 @@ export function AdminAuthModal({
   const [pin, setPin] = useState('');
   const [error, setError] = useState(false);
 
+  const dialogProps = useModalA11y(isOpen, onClose);
   if (!isOpen) return null;
 
   const handleVerify = (e: React.FormEvent) => {
@@ -51,6 +53,8 @@ export function AdminAuthModal({
     >
       <div
         className="glass-panel"
+        {...dialogProps}
+        aria-label="ปลดล็อกโหมดแก้ไข"
         style={{
           width: '100%',
           maxWidth: '420px',

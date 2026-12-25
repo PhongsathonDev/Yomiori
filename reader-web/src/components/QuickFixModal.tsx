@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import type { Character, StoryBlock } from '../types';
 import { UserCheck, BookOpen, X, Check, Save } from 'lucide-react';
 import { getAssetUrl } from '../utils/assets';
+import { useModalA11y } from '../hooks/useModalA11y';
 
 interface QuickFixModalProps {
   block: StoryBlock | null;
@@ -27,6 +28,7 @@ const QuickFixModalContent: React.FC<Omit<QuickFixModalProps, 'block'> & { block
   onConvertToNarration,
   onSaveBlock,
 }) => {
+  const dialogProps = useModalA11y(true, onClose);
   const initialText = 'text' in block ? block.text : '';
   const initialSpeakerId = block.type === 'dialogue' ? block.speakerId : '';
   const initialSpeakerName = block.type === 'dialogue' ? block.speakerName : '';
@@ -63,6 +65,8 @@ const QuickFixModalContent: React.FC<Omit<QuickFixModalProps, 'block'> & { block
     >
       <div
         className="animate-slide-up"
+        {...dialogProps}
+        aria-label="แก้ไขบทสนทนา"
         style={{
           backgroundColor: 'var(--bg-surface)',
           border: '1px solid var(--border-medium)',

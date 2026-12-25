@@ -1,11 +1,13 @@
 import React from 'react';
 import type { Chapter, ChapterSummary } from '../types';
-import { BookOpen, X, ChevronRight, CheckCircle2 } from 'lucide-react';
+import { BookOpen, X, ChevronRight, CheckCircle2, Check } from 'lucide-react';
 import { getChapterDialogueCount } from './library/helpers';
+import { useModalA11y } from '../hooks/useModalA11y';
 
 interface TableOfContentsModalProps {
   chapters: Array<Chapter | ChapterSummary>;
   currentChapterId: string;
+  readChapterIds?: string[];
   isOpen: boolean;
   onClose: () => void;
   onSelectChapter: (chapterId: string) => void;
@@ -14,44 +16,22 @@ interface TableOfContentsModalProps {
 export const TableOfContentsModal: React.FC<TableOfContentsModalProps> = ({
   chapters,
   currentChapterId,
+  readChapterIds = [],
   isOpen,
   onClose,
   onSelectChapter,
 }) => {
+  const dialogProps = useModalA11y(isOpen, onClose);
   if (!isOpen) return null;
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.7)',
-        backdropFilter: 'blur(8px)',
-        zIndex: 250,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '1.5rem',
-      }}
-      onClick={onClose}
-    >
+    <div className="modal-overlay" onClick={onClose}>
       <div
-        className="animate-slide-up"
-        style={{
-          backgroundColor: 'var(--bg-surface)',
-          border: '1px solid var(--border-medium)',
-          borderRadius: 'var(--radius-lg)',
-          width: '100%',
-          maxWidth: '560px',
-          maxHeight: '80vh',
-          display: 'flex',
-          flexDirection: 'column',
-          boxShadow: 'var(--shadow-elevated)',
-          overflow: 'hidden',
-        }}
+        className="modal-content animate-slide-up"
+        {...dialogProps}
+        aria-label="สารบัญรายชื่อตอน"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
         <div
           style={{
             display: 'flex',
@@ -86,53 +66,33 @@ export const TableOfContentsModal: React.FC<TableOfContentsModalProps> = ({
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            style={{
-              background: 'transparent',
-              border: 'none',
-              color: 'var(--text-muted)',
-              cursor: 'pointer',
-              padding: '6px',
-            }}
+            aria-label="ปิดสารบัญ"
+            style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '6px' }}
           >
             <X size={20} />
           </button>
         </div>
 
-        {/* Chapter List */}
         <div style={{ padding: '1rem 1.5rem', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           {chapters.map((ch) => {
             const isCurrent = ch.id === currentChapterId;
+            const isRead = readChapterIds.includes(ch.id);
             const dialogueCount = getChapterDialogueCount(ch);
             const blockCount = 'blocks' in ch ? ch.blocks.length : null;
 
             return (
               <button
                 key={ch.id}
+                type="button"
+                className={`toc-item-btn ${isCurrent ? 'toc-item-btn--current' : ''}`}
                 onClick={() => {
                   onSelectChapter(ch.id);
                   onClose();
                 }}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  padding: '1rem 1.25rem',
-                  borderRadius: 'var(--radius-md)',
-                  border: `1.5px solid ${isCurrent ? 'var(--accent-primary)' : 'var(--border-subtle)'}`,
-                  backgroundColor: isCurrent ? 'var(--bg-surface-elevated)' : 'transparent',
-                  cursor: 'pointer',
-                  textAlign: 'left',
-                  transition: 'all var(--transition-fast)',
-                }}
-                onMouseEnter={(e) => {
-                  if (!isCurrent) e.currentTarget.style.backgroundColor = 'var(--bg-surface-hover)';
-                }}
-                onMouseLeave={(e) => {
-                  if (!isCurrent) e.currentTarget.style.backgroundColor = 'transparent';
-                }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
                   <div
                     style={{
                       width: '32px',
@@ -145,19 +105,24 @@ export const TableOfContentsModal: React.FC<TableOfContentsModalProps> = ({
                       justifyContent: 'center',
                       fontWeight: 700,
                       fontSize: '0.85rem',
+                      flexShrink: 0,
                     }}
                   >
                     {ch.chapterNumber}
                   </div>
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <h3
                       style={{
                         fontSize: '0.95rem',
                         fontWeight: isCurrent ? 700 : 500,
                         color: isCurrent ? 'var(--accent-primary)' : 'var(--text-main)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px',
                       }}
                     >
-                      {ch.title}
+                      <span>{ch.title}</span>
+                      {isRead && <Check size={14} color="#4a8c5c" aria-label="อ่านแล้ว" />}
                     </h3>
                     <div style={{ fontSize: '0.75rem', color: 'var(--text-faint)', marginTop: '2px' }}>
                       บทสนทนา {dialogueCount} บรรทัด{blockCount !== null ? ` · รวม ${blockCount} บล็อก` : ''}
@@ -165,7 +130,7 @@ export const TableOfContentsModal: React.FC<TableOfContentsModalProps> = ({
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: isCurrent ? 'var(--accent-primary)' : 'var(--text-faint)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: isCurrent ? 'var(--accent-primary)' : 'var(--text-faint)', flexShrink: 0 }}>
                   {isCurrent ? <CheckCircle2 size={18} /> : <ChevronRight size={18} />}
                 </div>
               </button>

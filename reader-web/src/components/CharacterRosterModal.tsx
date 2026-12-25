@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import type { Character } from '../types';
 import { Users, X, ChevronRight, Search, Sparkles } from 'lucide-react';
 import { getAssetUrl } from '../utils/assets';
+import { useModalA11y } from '../hooks/useModalA11y';
 
 interface CharacterRosterModalProps {
   characters: Character[];
@@ -38,6 +39,7 @@ export const CharacterRosterModal: React.FC<CharacterRosterModalProps> = ({
 
   const hasAvatarCount = useMemo(() => characters.filter((c) => Boolean(c.avatarUrl)).length, [characters]);
 
+  const dialogProps = useModalA11y(isOpen, onClose);
   if (!isOpen) return null;
 
   return (
@@ -58,6 +60,8 @@ export const CharacterRosterModal: React.FC<CharacterRosterModalProps> = ({
     >
       <div
         className="animate-slide-up"
+        {...dialogProps}
+        aria-label="รายชื่อตัวละคร"
         style={{
           backgroundColor: 'var(--bg-surface)',
           border: '1px solid var(--border-medium)',
