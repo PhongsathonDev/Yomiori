@@ -5,7 +5,8 @@
     return [...section.matchAll(/\]\((WF-\d+)\.md\)/g)].map(match => match[1]);
   }
   function parse(text, url = '') {
-    const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(text);
+    const normalized = text.replace(/\r\n/g, '\n');
+    const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(normalized);
     if (!match) throw Error('รูปแบบไฟล์งานไม่ถูกต้อง');
     const fields = Object.fromEntries([...match[1].matchAll(/^([a-z_]+):[ \t]*(.*)$/gm)].map(m => [m[1], m[2].trim()]));
     if (!/^WF-\d+$/.test(fields.id) || !fields.title || !['open', 'closed'].includes(fields.state)) throw Error('ข้อมูลรหัส ชื่อ หรือสถานะงานไม่ครบ');
