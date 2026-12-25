@@ -1,13 +1,21 @@
 {
-  "sourceSha256": "effed0a29089902a0197156a40479e73ec76d16b8eb92a956dc25ec9db1c1091",
+  "sourceSha256": "eed578905cb5f7d78e9da8e46c61fdbfd59a0986fac35f95b63b8dc4d14ae6ca",
   "tokens": [
     {
       "id": "p1-1",
       "segments": [
         {
           "start": 0,
-          "end": 125,
-          "type": "narration"
+          "end": 138,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p1-1",
+              "p2-1"
+            ],
+            "reason": "Top-of-chapter author note labeling non-canon fan continuation; not spoken dialogue."
+          }
         }
       ]
     },
@@ -16,7 +24,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 123,
+          "end": 125,
           "type": "narration"
         }
       ]
@@ -26,15 +34,25 @@
       "segments": [
         {
           "start": 0,
+          "end": 123,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p4-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 73,
           "type": "dialogue",
           "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
-              "p2-1",
               "p3-1",
-              "p4-1"
+              "p4-1",
+              "p5-1"
             ],
             "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
@@ -42,7 +60,7 @@
       ]
     },
     {
-      "id": "p4-1",
+      "id": "p5-1",
       "segments": [
         {
           "start": 0,
@@ -52,7 +70,7 @@
       ]
     },
     {
-      "id": "p5-1",
+      "id": "p6-1",
       "segments": [
         {
           "start": 0,
@@ -62,7 +80,7 @@
       ]
     },
     {
-      "id": "p6-1",
+      "id": "p7-1",
       "segments": [
         {
           "start": 0,
@@ -72,31 +90,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p5-1",
-              "p6-1",
-              "p7-1"
-            ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p7-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 33,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p6-1",
               "p7-1",
               "p8-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -106,9 +104,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 50,
+          "end": 33,
           "type": "dialogue",
-          "speakerId": "toya",
+          "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
@@ -116,7 +114,7 @@
               "p8-1",
               "p9-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -126,13 +124,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 50,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p8-1",
+              "p9-1",
+              "p10-1"
+            ],
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p10-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 192,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p10-1",
+      "id": "p11-1",
       "segments": [
         {
           "start": 0,
@@ -142,31 +160,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p9-1",
-              "p10-1",
-              "p11-1"
-            ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p11-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 60,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p10-1",
               "p11-1",
               "p12-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -176,9 +174,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 58,
+          "end": 60,
           "type": "dialogue",
-          "speakerId": "rino",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -186,7 +184,7 @@
               "p12-1",
               "p13-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -196,8 +194,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 97,
-          "type": "narration"
+          "end": 58,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p12-1",
+              "p13-1",
+              "p14-1"
+            ],
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+          }
         }
       ]
     },
@@ -206,7 +214,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 123,
+          "end": 97,
           "type": "narration"
         }
       ]
@@ -216,7 +224,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 121,
+          "end": 123,
           "type": "narration"
         }
       ]
@@ -226,18 +234,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 79,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p15-1",
-              "p16-1",
-              "p17-1"
-            ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
-          }
+          "end": 121,
+          "type": "narration"
         }
       ]
     },
@@ -246,9 +244,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 99,
+          "end": 79,
           "type": "dialogue",
-          "speakerId": "toya",
+          "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
@@ -256,7 +254,7 @@
               "p17-1",
               "p18-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -266,13 +264,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 99,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p17-1",
+              "p18-1",
+              "p19-1"
+            ],
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p19-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 182,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p19-1",
+      "id": "p20-1",
       "segments": [
         {
           "start": 0,
@@ -282,31 +300,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p18-1",
-              "p19-1",
-              "p20-1"
-            ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p20-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 64,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p19-1",
               "p20-1",
               "p21-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -316,9 +314,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 22,
+          "end": 64,
           "type": "dialogue",
-          "speakerId": "rino",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -326,7 +324,7 @@
               "p21-1",
               "p22-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -336,9 +334,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 51,
+          "end": 22,
           "type": "dialogue",
-          "speakerId": "toya",
+          "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
@@ -346,7 +344,7 @@
               "p22-1",
               "p23-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -356,13 +354,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 51,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p22-1",
+              "p23-1",
+              "p24-1"
+            ],
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p24-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 133,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p24-1",
+      "id": "p25-1",
       "segments": [
         {
           "start": 0,
@@ -372,31 +390,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p23-1",
-              "p24-1",
-              "p25-1"
-            ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p25-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 97,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p24-1",
               "p25-1",
               "p26-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -406,9 +404,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 67,
+          "end": 97,
           "type": "dialogue",
-          "speakerId": "rino",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -416,7 +414,7 @@
               "p26-1",
               "p27-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -426,13 +424,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 67,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p26-1",
+              "p27-1",
+              "p28-1"
+            ],
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p28-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 145,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p28-1",
+      "id": "p29-1",
       "segments": [
         {
           "start": 0,
@@ -442,31 +460,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p27-1",
-              "p28-1",
-              "p29-1"
-            ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p29-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 38,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p28-1",
               "p29-1",
               "p30-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -476,9 +474,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 53,
+          "end": 38,
           "type": "dialogue",
-          "speakerId": "rino",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -486,7 +484,7 @@
               "p30-1",
               "p31-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -496,8 +494,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 133,
-          "type": "narration"
+          "end": 53,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p30-1",
+              "p31-1",
+              "p32-1"
+            ],
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+          }
         }
       ]
     },
@@ -506,7 +514,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 52,
+          "end": 133,
           "type": "narration"
         }
       ]
@@ -516,18 +524,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 59,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p32-1",
-              "p33-1",
-              "p34-1"
-            ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
-          }
+          "end": 52,
+          "type": "narration"
         }
       ]
     },
@@ -536,9 +534,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 81,
+          "end": 59,
           "type": "dialogue",
-          "speakerId": "rino",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -546,7 +544,7 @@
               "p34-1",
               "p35-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -556,8 +554,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 154,
-          "type": "narration"
+          "end": 81,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p34-1",
+              "p35-1",
+              "p36-1"
+            ],
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+          }
         }
       ]
     },
@@ -566,7 +574,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 176,
+          "end": 154,
           "type": "narration"
         }
       ]
@@ -576,18 +584,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 61,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p36-1",
-              "p37-1",
-              "p38-1"
-            ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
-          }
+          "end": 176,
+          "type": "narration"
         }
       ]
     },
@@ -596,9 +594,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 83,
+          "end": 61,
           "type": "dialogue",
-          "speakerId": "rino",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -606,7 +604,7 @@
               "p38-1",
               "p39-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -616,8 +614,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 104,
-          "type": "narration"
+          "end": 83,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p38-1",
+              "p39-1",
+              "p40-1"
+            ],
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+          }
         }
       ]
     },
@@ -626,7 +634,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 143,
+          "end": 104,
           "type": "narration"
         }
       ]
@@ -636,18 +644,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 91,
-          "type": "dialogue",
-          "speakerId": "ayamori",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p40-1",
-              "p41-1",
-              "p42-1"
-            ],
-            "reason": "Dialogue by ayamori verified directly against surrounding narration and scene turns."
-          }
+          "end": 143,
+          "type": "narration"
         }
       ]
     },
@@ -656,9 +654,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 19,
+          "end": 91,
           "type": "dialogue",
-          "speakerId": "toya",
+          "speakerId": "ayamori",
           "review": {
             "confirmed": true,
             "context": [
@@ -666,7 +664,7 @@
               "p42-1",
               "p43-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by ayamori verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -676,13 +674,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 19,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p42-1",
+              "p43-1",
+              "p44-1"
+            ],
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p44-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 258,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p44-1",
+      "id": "p45-1",
       "segments": [
         {
           "start": 0,
@@ -692,31 +710,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p43-1",
-              "p44-1",
-              "p45-1"
-            ],
-            "reason": "Dialogue by urushibara verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p45-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 44,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p44-1",
               "p45-1",
               "p46-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by urushibara verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -726,9 +724,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 91,
+          "end": 44,
           "type": "dialogue",
-          "speakerId": "urushibara",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -736,7 +734,7 @@
               "p46-1",
               "p47-1"
             ],
-            "reason": "Dialogue by urushibara verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -746,13 +744,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 91,
+          "type": "dialogue",
+          "speakerId": "urushibara",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p46-1",
+              "p47-1",
+              "p48-1"
+            ],
+            "reason": "Dialogue by urushibara verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p48-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 138,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p48-1",
+      "id": "p49-1",
       "segments": [
         {
           "start": 0,
@@ -762,31 +780,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p47-1",
-              "p48-1",
-              "p49-1"
-            ],
-            "reason": "Dialogue by ayamori verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p49-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 26,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p48-1",
               "p49-1",
               "p50-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by ayamori verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -796,9 +794,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 123,
+          "end": 26,
           "type": "dialogue",
-          "speakerId": "ayamori",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -806,7 +804,7 @@
               "p50-1",
               "p51-1"
             ],
-            "reason": "Dialogue by ayamori verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -816,8 +814,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 74,
-          "type": "narration"
+          "end": 123,
+          "type": "dialogue",
+          "speakerId": "ayamori",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p50-1",
+              "p51-1",
+              "p52-1"
+            ],
+            "reason": "Dialogue by ayamori verified directly against surrounding narration and scene turns."
+          }
         }
       ]
     },
@@ -826,7 +834,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 86,
+          "end": 74,
           "type": "narration"
         }
       ]
@@ -836,18 +844,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 104,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p52-1",
-              "p53-1",
-              "p54-1"
-            ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
-          }
+          "end": 86,
+          "type": "narration"
         }
       ]
     },
@@ -856,9 +854,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 33,
+          "end": 104,
           "type": "dialogue",
-          "speakerId": "ayamori",
+          "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
@@ -866,7 +864,7 @@
               "p54-1",
               "p55-1"
             ],
-            "reason": "Dialogue by ayamori verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -876,13 +874,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 33,
+          "type": "dialogue",
+          "speakerId": "ayamori",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p54-1",
+              "p55-1",
+              "p56-1"
+            ],
+            "reason": "Dialogue by ayamori verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p56-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 78,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p56-1",
+      "id": "p57-1",
       "segments": [
         {
           "start": 0,
@@ -892,31 +910,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p55-1",
-              "p56-1",
-              "p57-1"
-            ],
-            "reason": "Dialogue by ayamori verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p57-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 49,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p56-1",
               "p57-1",
               "p58-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by ayamori verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -926,8 +924,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 71,
-          "type": "narration"
+          "end": 49,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p57-1",
+              "p58-1",
+              "p59-1"
+            ],
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+          }
         }
       ]
     },
@@ -936,7 +944,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 175,
+          "end": 71,
           "type": "narration"
         }
       ]
@@ -946,15 +954,25 @@
       "segments": [
         {
           "start": 0,
+          "end": 175,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p61-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 120,
           "type": "dialogue",
           "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
-              "p59-1",
               "p60-1",
-              "p61-1"
+              "p61-1",
+              "p62-1"
             ],
             "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
@@ -962,7 +980,7 @@
       ]
     },
     {
-      "id": "p61-1",
+      "id": "p62-1",
       "segments": [
         {
           "start": 0,
@@ -972,7 +990,7 @@
       ]
     },
     {
-      "id": "p62-1",
+      "id": "p63-1",
       "segments": [
         {
           "start": 0,
@@ -982,7 +1000,7 @@
       ]
     },
     {
-      "id": "p63-1",
+      "id": "p64-1",
       "segments": [
         {
           "start": 0,
@@ -992,9 +1010,9 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p62-1",
               "p63-1",
-              "p64-1"
+              "p64-1",
+              "p65-1"
             ],
             "reason": "Dialogue by ayamori verified directly against surrounding narration and scene turns."
           }
@@ -1002,7 +1020,7 @@
       ]
     },
     {
-      "id": "p64-1",
+      "id": "p65-1",
       "segments": [
         {
           "start": 0,
@@ -1012,7 +1030,7 @@
       ]
     },
     {
-      "id": "p65-1",
+      "id": "p66-1",
       "segments": [
         {
           "start": 0,
@@ -1022,31 +1040,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p64-1",
-              "p65-1",
-              "p66-1"
-            ],
-            "reason": "Dialogue by ayamori verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p66-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 61,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p65-1",
               "p66-1",
               "p67-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by ayamori verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -1056,13 +1054,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 61,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p66-1",
+              "p67-1",
+              "p68-1"
+            ],
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p68-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 92,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p68-1",
+      "id": "p69-1",
       "segments": [
         {
           "start": 0,
@@ -1072,9 +1090,9 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p67-1",
               "p68-1",
-              "p69-1"
+              "p69-1",
+              "p70-1"
             ],
             "reason": "Dialogue by ayamori verified directly against surrounding narration and scene turns."
           }
@@ -1082,7 +1100,7 @@
       ]
     },
     {
-      "id": "p69-1",
+      "id": "p70-1",
       "segments": [
         {
           "start": 0,
@@ -1092,7 +1110,7 @@
       ]
     },
     {
-      "id": "p70-1",
+      "id": "p71-1",
       "segments": [
         {
           "start": 0,
@@ -1102,31 +1120,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p69-1",
-              "p70-1",
-              "p71-1"
-            ],
-            "reason": "Dialogue by ayamori verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p71-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 55,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p70-1",
               "p71-1",
               "p72-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by ayamori verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -1136,9 +1134,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 89,
+          "end": 55,
           "type": "dialogue",
-          "speakerId": "ayamori",
+          "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
@@ -1146,7 +1144,7 @@
               "p72-1",
               "p73-1"
             ],
-            "reason": "Dialogue by ayamori verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -1156,9 +1154,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 91,
+          "end": 89,
           "type": "dialogue",
-          "speakerId": "urushibara",
+          "speakerId": "ayamori",
           "review": {
             "confirmed": true,
             "context": [
@@ -1166,7 +1164,7 @@
               "p73-1",
               "p74-1"
             ],
-            "reason": "Dialogue by urushibara verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by ayamori verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -1176,8 +1174,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 117,
-          "type": "narration"
+          "end": 91,
+          "type": "dialogue",
+          "speakerId": "urushibara",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p73-1",
+              "p74-1",
+              "p75-1"
+            ],
+            "reason": "Dialogue by urushibara verified directly against surrounding narration and scene turns."
+          }
         }
       ]
     },
@@ -1186,7 +1194,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 1,
+          "end": 117,
           "type": "narration"
         }
       ]
@@ -1196,15 +1204,25 @@
       "segments": [
         {
           "start": 0,
+          "end": 1,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p77-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 90,
           "type": "dialogue",
           "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
-              "p75-1",
               "p76-1",
-              "p77-1"
+              "p77-1",
+              "p78-1"
             ],
             "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
@@ -1212,7 +1230,7 @@
       ]
     },
     {
-      "id": "p77-1",
+      "id": "p78-1",
       "segments": [
         {
           "start": 0,
@@ -1222,7 +1240,7 @@
       ]
     },
     {
-      "id": "p78-1",
+      "id": "p79-1",
       "segments": [
         {
           "start": 0,
@@ -1232,9 +1250,9 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p77-1",
               "p78-1",
-              "p79-1"
+              "p79-1",
+              "p80-1"
             ],
             "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
@@ -1242,7 +1260,7 @@
       ]
     },
     {
-      "id": "p79-1",
+      "id": "p80-1",
       "segments": [
         {
           "start": 0,
@@ -1252,7 +1270,7 @@
       ]
     },
     {
-      "id": "p80-1",
+      "id": "p81-1",
       "segments": [
         {
           "start": 0,
@@ -1262,9 +1280,9 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p79-1",
               "p80-1",
-              "p81-1"
+              "p81-1",
+              "p82-1"
             ],
             "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
@@ -1272,7 +1290,7 @@
       ]
     },
     {
-      "id": "p81-1",
+      "id": "p82-1",
       "segments": [
         {
           "start": 0,
@@ -1282,7 +1300,7 @@
       ]
     },
     {
-      "id": "p82-1",
+      "id": "p83-1",
       "segments": [
         {
           "start": 0,
@@ -1292,9 +1310,9 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p81-1",
               "p82-1",
-              "p83-1"
+              "p83-1",
+              "p84-1"
             ],
             "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
@@ -1302,7 +1320,7 @@
       ]
     },
     {
-      "id": "p83-1",
+      "id": "p84-1",
       "segments": [
         {
           "start": 0,
@@ -1312,7 +1330,7 @@
       ]
     },
     {
-      "id": "p84-1",
+      "id": "p85-1",
       "segments": [
         {
           "start": 0,
@@ -1322,31 +1340,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p83-1",
-              "p84-1",
-              "p85-1"
-            ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p85-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 75,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p84-1",
               "p85-1",
               "p86-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -1356,9 +1354,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 49,
+          "end": 75,
           "type": "dialogue",
-          "speakerId": "rino",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -1366,7 +1364,7 @@
               "p86-1",
               "p87-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -1376,13 +1374,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 49,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p86-1",
+              "p87-1",
+              "p88-1"
+            ],
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p88-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 108,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p88-1",
+      "id": "p89-1",
       "segments": [
         {
           "start": 0,
@@ -1392,31 +1410,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p87-1",
-              "p88-1",
-              "p89-1"
-            ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p89-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 23,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p88-1",
               "p89-1",
               "p90-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -1426,9 +1424,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 80,
+          "end": 23,
           "type": "dialogue",
-          "speakerId": "toya",
+          "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
@@ -1436,7 +1434,7 @@
               "p90-1",
               "p91-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -1446,13 +1444,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 80,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p90-1",
+              "p91-1",
+              "p92-1"
+            ],
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p92-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 125,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p92-1",
+      "id": "p93-1",
       "segments": [
         {
           "start": 0,
@@ -1462,9 +1480,9 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p91-1",
               "p92-1",
-              "p93-1"
+              "p93-1",
+              "p94-1"
             ],
             "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
@@ -1472,7 +1490,7 @@
       ]
     },
     {
-      "id": "p93-1",
+      "id": "p94-1",
       "segments": [
         {
           "start": 0,
@@ -1482,7 +1500,7 @@
       ]
     },
     {
-      "id": "p94-1",
+      "id": "p95-1",
       "segments": [
         {
           "start": 0,
@@ -1492,31 +1510,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p93-1",
-              "p94-1",
-              "p95-1"
-            ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p95-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 199,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p94-1",
               "p95-1",
               "p96-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -1526,9 +1524,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 19,
+          "end": 199,
           "type": "dialogue",
-          "speakerId": "rino",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -1536,7 +1534,7 @@
               "p96-1",
               "p97-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -1546,13 +1544,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 19,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p96-1",
+              "p97-1",
+              "p98-1"
+            ],
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p98-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 48,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p98-1",
+      "id": "p99-1",
       "segments": [
         {
           "start": 0,
@@ -1562,31 +1580,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p97-1",
-              "p98-1",
-              "p99-1"
-            ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p99-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 93,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p98-1",
               "p99-1",
               "p100-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -1596,13 +1594,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 93,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p99-1",
+              "p100-1",
+              "p101-1"
+            ],
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p101-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 63,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p101-1",
+      "id": "p102-1",
       "segments": [
         {
           "start": 0,
@@ -1612,9 +1630,9 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p100-1",
               "p101-1",
-              "p102-1"
+              "p102-1",
+              "p103-1"
             ],
             "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
@@ -1622,7 +1640,7 @@
       ]
     },
     {
-      "id": "p102-1",
+      "id": "p103-1",
       "segments": [
         {
           "start": 0,
@@ -1632,7 +1650,7 @@
       ]
     },
     {
-      "id": "p103-1",
+      "id": "p104-1",
       "segments": [
         {
           "start": 0,
@@ -1642,31 +1660,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p102-1",
-              "p103-1",
-              "p104-1"
-            ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p104-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 32,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p103-1",
               "p104-1",
               "p105-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -1676,13 +1674,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 32,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p104-1",
+              "p105-1",
+              "p106-1"
+            ],
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p106-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 224,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p106-1",
+      "id": "p107-1",
       "segments": [
         {
           "start": 0,
@@ -1692,31 +1710,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p105-1",
-              "p106-1",
-              "p107-1"
-            ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p107-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 110,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p106-1",
               "p107-1",
               "p108-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -1726,8 +1724,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 195,
-          "type": "narration"
+          "end": 110,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p107-1",
+              "p108-1",
+              "p109-1"
+            ],
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+          }
         }
       ]
     },
@@ -1736,7 +1744,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 1,
+          "end": 195,
           "type": "narration"
         }
       ]
@@ -1746,7 +1754,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 44,
+          "end": 1,
           "type": "narration"
         }
       ]
@@ -1756,7 +1764,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 126,
+          "end": 44,
           "type": "narration"
         }
       ]
@@ -1766,7 +1774,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 10,
+          "end": 126,
           "type": "narration"
         }
       ]
@@ -1776,7 +1784,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 196,
+          "end": 10,
           "type": "narration"
         }
       ]
@@ -1786,18 +1794,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 49,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p113-1",
-              "p114-1",
-              "p115-1"
-            ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
-          }
+          "end": 196,
+          "type": "narration"
         }
       ]
     },
@@ -1806,9 +1804,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 82,
+          "end": 49,
           "type": "dialogue",
-          "speakerId": "toya",
+          "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
@@ -1816,7 +1814,7 @@
               "p115-1",
               "p116-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -1826,9 +1824,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 133,
+          "end": 82,
           "type": "dialogue",
-          "speakerId": "rino",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -1836,7 +1834,7 @@
               "p116-1",
               "p117-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -1846,13 +1844,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 133,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p116-1",
+              "p117-1",
+              "p118-1"
+            ],
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p118-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 158,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p118-1",
+      "id": "p119-1",
       "segments": [
         {
           "start": 0,
@@ -1862,31 +1880,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p117-1",
-              "p118-1",
-              "p119-1"
-            ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p119-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 69,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p118-1",
               "p119-1",
               "p120-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -1896,13 +1894,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 69,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p119-1",
+              "p120-1",
+              "p121-1"
+            ],
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p121-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 106,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p121-1",
+      "id": "p122-1",
       "segments": [
         {
           "start": 0,
@@ -1912,31 +1930,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p120-1",
-              "p121-1",
-              "p122-1"
-            ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p122-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 36,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p121-1",
               "p122-1",
               "p123-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -1946,13 +1944,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 36,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p122-1",
+              "p123-1",
+              "p124-1"
+            ],
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p124-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 174,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p124-1",
+      "id": "p125-1",
       "segments": [
         {
           "start": 0,
@@ -1962,31 +1980,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p123-1",
-              "p124-1",
-              "p125-1"
-            ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p125-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 50,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p124-1",
               "p125-1",
               "p126-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -1996,8 +1994,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 140,
-          "type": "narration"
+          "end": 50,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p125-1",
+              "p126-1",
+              "p127-1"
+            ],
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+          }
         }
       ]
     },
@@ -2006,7 +2014,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 86,
+          "end": 140,
           "type": "narration"
         }
       ]
@@ -2016,18 +2024,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 13,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p127-1",
-              "p128-1",
-              "p129-1"
-            ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
-          }
+          "end": 86,
+          "type": "narration"
         }
       ]
     },
@@ -2036,9 +2034,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 7,
+          "end": 13,
           "type": "dialogue",
-          "speakerId": "toya",
+          "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
@@ -2046,7 +2044,7 @@
               "p129-1",
               "p130-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -2056,9 +2054,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 44,
+          "end": 7,
           "type": "dialogue",
-          "speakerId": "rino",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -2066,7 +2064,7 @@
               "p130-1",
               "p131-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -2076,13 +2074,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 44,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p130-1",
+              "p131-1",
+              "p132-1"
+            ],
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p132-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 88,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p132-1",
+      "id": "p133-1",
       "segments": [
         {
           "start": 0,
@@ -2092,31 +2110,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p131-1",
-              "p132-1",
-              "p133-1"
-            ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p133-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 7,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p132-1",
               "p133-1",
               "p134-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -2126,9 +2124,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 52,
+          "end": 7,
           "type": "dialogue",
-          "speakerId": "rino",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -2136,7 +2134,7 @@
               "p134-1",
               "p135-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -2146,13 +2144,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 52,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p134-1",
+              "p135-1",
+              "p136-1"
+            ],
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p136-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 36,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p136-1",
+      "id": "p137-1",
       "segments": [
         {
           "start": 0,
@@ -2162,31 +2180,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p135-1",
-              "p136-1",
-              "p137-1"
-            ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p137-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 32,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p136-1",
               "p137-1",
               "p138-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -2196,13 +2194,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 32,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p137-1",
+              "p138-1",
+              "p139-1"
+            ],
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p139-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 175,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p139-1",
+      "id": "p140-1",
       "segments": [
         {
           "start": 0,
@@ -2212,9 +2230,9 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p138-1",
               "p139-1",
-              "p140-1"
+              "p140-1",
+              "p141-1"
             ],
             "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
@@ -2222,7 +2240,7 @@
       ]
     },
     {
-      "id": "p140-1",
+      "id": "p141-1",
       "segments": [
         {
           "start": 0,
@@ -2232,7 +2250,7 @@
       ]
     },
     {
-      "id": "p141-1",
+      "id": "p142-1",
       "segments": [
         {
           "start": 0,
@@ -2242,7 +2260,7 @@
       ]
     },
     {
-      "id": "p142-1",
+      "id": "p143-1",
       "segments": [
         {
           "start": 0,
@@ -2252,31 +2270,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p141-1",
-              "p142-1",
-              "p143-1"
-            ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p143-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 29,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p142-1",
               "p143-1",
               "p144-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -2286,13 +2284,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 29,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p143-1",
+              "p144-1",
+              "p145-1"
+            ],
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p145-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 119,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p145-1",
+      "id": "p146-1",
       "segments": [
         {
           "start": 0,
@@ -2302,31 +2320,11 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p144-1",
-              "p145-1",
-              "p146-1"
-            ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p146-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 39,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
               "p145-1",
               "p146-1",
               "p147-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
           }
         }
       ]
@@ -2336,13 +2334,33 @@
       "segments": [
         {
           "start": 0,
+          "end": 39,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p146-1",
+              "p147-1",
+              "p148-1"
+            ],
+            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p148-1",
+      "segments": [
+        {
+          "start": 0,
           "end": 105,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p148-1",
+      "id": "p149-1",
       "segments": [
         {
           "start": 0,
@@ -2352,7 +2370,7 @@
       ]
     },
     {
-      "id": "p149-1",
+      "id": "p150-1",
       "segments": [
         {
           "start": 0,
