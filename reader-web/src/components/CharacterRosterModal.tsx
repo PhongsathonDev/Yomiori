@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import type { Character } from '../types';
-import { Users, X, ChevronRight, Search, Sparkles } from 'lucide-react';
-import { getAssetUrl } from '../utils/assets';
+import { Users, X, Search, Sparkles } from 'lucide-react';
 import { useModalA11y } from '../hooks/useModalA11y';
+import { CharacterRosterCard } from './character-detail/CharacterRosterCard';
 
 interface CharacterRosterModalProps {
   characters: Character[];
@@ -76,16 +76,7 @@ export const CharacterRosterModal: React.FC<CharacterRosterModalProps> = ({
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Modal Header */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '1.25rem 1.5rem',
-            borderBottom: '1px solid var(--border-subtle)',
-          }}
-        >
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '1.25rem 1.5rem', borderBottom: '1px solid var(--border-subtle)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
             <div
               style={{
@@ -112,29 +103,11 @@ export const CharacterRosterModal: React.FC<CharacterRosterModalProps> = ({
               </p>
             </div>
           </div>
-          <button
-            onClick={onClose}
-            aria-label="ปิดหน้าต่าง"
-            style={{
-              background: 'transparent',
-              border: 'none',
-              color: 'var(--text-muted)',
-              cursor: 'pointer',
-              padding: '6px',
-              borderRadius: 'var(--radius-sm)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              transition: 'background-color var(--transition-fast)',
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-surface-hover)')}
-            onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
-          >
+          <button type="button" className="modal-close-icon-btn" onClick={onClose} aria-label="ปิดหน้าต่าง">
             <X size={20} />
           </button>
         </div>
 
-        {/* Filter & Search Bar */}
         <div
           style={{
             padding: '0.85rem 1.5rem',
@@ -146,23 +119,8 @@ export const CharacterRosterModal: React.FC<CharacterRosterModalProps> = ({
             flexWrap: 'wrap',
           }}
         >
-          <div
-            style={{
-              position: 'relative',
-              flex: '1 1 200px',
-              display: 'flex',
-              alignItems: 'center',
-            }}
-          >
-            <Search
-              size={15}
-              style={{
-                position: 'absolute',
-                left: '10px',
-                color: 'var(--text-faint)',
-                pointerEvents: 'none',
-              }}
-            />
+          <div style={{ position: 'relative', flex: '1 1 200px', display: 'flex', alignItems: 'center' }}>
+            <Search size={15} style={{ position: 'absolute', left: '10px', color: 'var(--text-faint)', pointerEvents: 'none' }} />
             <input
               type="text"
               placeholder="ค้นหาชื่อตัวละคร, บทบาท..."
@@ -181,17 +139,9 @@ export const CharacterRosterModal: React.FC<CharacterRosterModalProps> = ({
             />
             {searchQuery && (
               <button
+                type="button"
                 onClick={() => setSearchQuery('')}
-                style={{
-                  position: 'absolute',
-                  right: '8px',
-                  background: 'transparent',
-                  border: 'none',
-                  color: 'var(--text-faint)',
-                  cursor: 'pointer',
-                  fontSize: '0.8rem',
-                  padding: '2px 4px',
-                }}
+                style={{ position: 'absolute', right: '8px', background: 'transparent', border: 'none', color: 'var(--text-faint)', cursor: 'pointer', fontSize: '0.8rem', padding: '2px 4px' }}
               >
                 ✕
               </button>
@@ -200,6 +150,7 @@ export const CharacterRosterModal: React.FC<CharacterRosterModalProps> = ({
 
           <div style={{ display: 'flex', gap: '6px' }}>
             <button
+              type="button"
               onClick={() => setFilterType('all')}
               style={{
                 padding: '5px 10px',
@@ -211,13 +162,13 @@ export const CharacterRosterModal: React.FC<CharacterRosterModalProps> = ({
                 fontSize: '0.78rem',
                 fontWeight: 600,
                 cursor: 'pointer',
-                transition: 'all var(--transition-fast)',
               }}
             >
               ทั้งหมด ({characters.length})
             </button>
             {hasAvatarCount > 0 && (
               <button
+                type="button"
                 onClick={() => setFilterType('with-avatar')}
                 style={{
                   padding: '5px 10px',
@@ -229,7 +180,6 @@ export const CharacterRosterModal: React.FC<CharacterRosterModalProps> = ({
                   fontSize: '0.78rem',
                   fontWeight: 600,
                   cursor: 'pointer',
-                  transition: 'all var(--transition-fast)',
                 }}
               >
                 มีภาพประกอบ ({hasAvatarCount})
@@ -238,231 +188,28 @@ export const CharacterRosterModal: React.FC<CharacterRosterModalProps> = ({
           </div>
         </div>
 
-        {/* Character Scrollable List */}
-        <div
-          style={{
-            padding: '1.25rem 1.5rem',
-            overflowY: 'auto',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '0.85rem',
-            flex: 1,
-          }}
-        >
+        <div style={{ padding: '1.25rem 1.5rem', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '0.85rem', flex: 1 }}>
           {filteredCharacters.length === 0 ? (
-            <div
-              style={{
-                textAlign: 'center',
-                padding: '2.5rem 1rem',
-                color: 'var(--text-muted)',
-                fontSize: '0.9rem',
-              }}
-            >
+            <div style={{ textAlign: 'center', padding: '2.5rem 1rem', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
               ไม่พบตัวละครที่ตรงกับคำค้นหา &ldquo;{searchQuery}&rdquo;
             </div>
           ) : (
-            filteredCharacters.map((char) => {
-              const charColor = char.color || 'var(--accent-primary)';
-              const isClickable = Boolean(onSelectCharacter);
-
-              return (
-                <div
-                  key={char.id}
-                  onClick={() => {
-                    if (onSelectCharacter) {
-                      onSelectCharacter(char);
-                      onClose();
-                    }
-                  }}
-                  title={isClickable ? `คลิกเพื่อดูภาพเต็มและรายละเอียดของ ${char.name}` : undefined}
-                  style={{
-                    display: 'flex',
-                    gap: '1rem',
-                    padding: '1rem 1.15rem',
-                    borderRadius: 'var(--radius-md)',
-                    backgroundColor: 'var(--bg-surface-elevated)',
-                    border: '1px solid var(--border-subtle)',
-                    position: 'relative',
-                    overflow: 'hidden',
-                    flexShrink: 0, // Critical: prevents card vertical collapsing in flex container!
-                    cursor: isClickable ? 'pointer' : 'default',
-                    transition: 'all var(--transition-fast)',
-                  }}
-                  onMouseEnter={(e) => {
-                    if (isClickable) {
-                      e.currentTarget.style.transform = 'translateY(-2px)';
-                      e.currentTarget.style.borderColor = `${charColor}80`;
-                      e.currentTarget.style.boxShadow = 'var(--shadow-card)';
-                    }
-                  }}
-                  onMouseLeave={(e) => {
-                    if (isClickable) {
-                      e.currentTarget.style.transform = 'translateY(0)';
-                      e.currentTarget.style.borderColor = 'var(--border-subtle)';
-                      e.currentTarget.style.boxShadow = 'none';
-                    }
-                  }}
-                >
-                  {/* Left Accent Bar */}
-                  <div
-                    style={{
-                      position: 'absolute',
-                      top: 0,
-                      left: 0,
-                      bottom: 0,
-                      width: '4px',
-                      backgroundColor: charColor,
-                    }}
-                  />
-
-                  {/* Portrait Box */}
-                  <div
-                    style={{
-                      width: '68px',
-                      height: '68px',
-                      minWidth: '68px',
-                      minHeight: '68px',
-                      borderRadius: 'var(--radius-md)',
-                      overflow: 'hidden',
-                      flexShrink: 0,
-                      border: `2px solid ${charColor}40`,
-                      boxShadow: `0 2px 8px ${charColor}20`,
-                      backgroundColor: 'var(--bg-surface)',
-                    }}
-                  >
-                    {char.avatarUrl ? (
-                      <img
-                        src={getAssetUrl(char.avatarUrl)}
-                        alt={char.name}
-                        style={{
-                          width: '100%',
-                          height: '100%',
-                          objectFit: 'cover',
-                          display: 'block',
-                        }}
-                      />
-                    ) : (
-                      <div
-                        style={{
-                          width: '100%',
-                          height: '100%',
-                          backgroundColor: `${charColor}15`,
-                          color: charColor,
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          fontWeight: 700,
-                          fontSize: '1.4rem',
-                          userSelect: 'none',
-                        }}
-                      >
-                        {char.name.charAt(0)}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Character Info */}
-                  <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: '8px',
-                        marginBottom: '4px',
-                      }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                        <h3
-                          style={{
-                            fontSize: '1.02rem',
-                            fontWeight: 700,
-                            color: 'var(--text-main)',
-                            lineHeight: 1.25,
-                          }}
-                        >
-                          {char.name}
-                        </h3>
-                        {char.role && (
-                          <span
-                            style={{
-                              fontSize: '0.72rem',
-                              fontWeight: 600,
-                              padding: '2px 8px',
-                              borderRadius: 'var(--radius-full)',
-                              backgroundColor: `${charColor}15`,
-                              color: charColor,
-                              border: `1px solid ${charColor}35`,
-                              whiteSpace: 'nowrap',
-                            }}
-                          >
-                            {char.role}
-                          </span>
-                        )}
-                      </div>
-
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
-                        <div
-                          style={{
-                            width: '10px',
-                            height: '10px',
-                            borderRadius: '50%',
-                            backgroundColor: charColor,
-                            boxShadow: `0 0 6px ${charColor}60`,
-                          }}
-                          title="สีประจำตัวละคร"
-                        />
-                        {isClickable && (
-                          <ChevronRight
-                            size={16}
-                            style={{
-                              color: 'var(--text-faint)',
-                              transition: 'transform var(--transition-fast)',
-                            }}
-                          />
-                        )}
-                      </div>
-                    </div>
-
-                    {char.aliases && char.aliases.length > 0 && (
-                      <div
-                        style={{
-                          fontSize: '0.76rem',
-                          color: 'var(--text-faint)',
-                          marginBottom: '4px',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        ชื่อเรียกอื่น: {char.aliases.join(' · ')}
-                      </div>
-                    )}
-
-                    {char.description && (
-                      <p
-                        style={{
-                          fontSize: '0.83rem',
-                          color: 'var(--text-muted)',
-                          lineHeight: 1.5,
-                          margin: 0,
-                          display: '-webkit-box',
-                          WebkitLineClamp: 2,
-                          WebkitBoxOrient: 'vertical',
-                          overflow: 'hidden',
-                        }}
-                      >
-                        {char.description}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              );
-            })
+            filteredCharacters.map((char) => (
+              <CharacterRosterCard
+                key={char.id}
+                character={char}
+                isClickable={Boolean(onSelectCharacter)}
+                onClick={() => {
+                  if (onSelectCharacter) {
+                    onSelectCharacter(char);
+                    onClose();
+                  }
+                }}
+              />
+            ))
           )}
         </div>
 
-        {/* Modal Footer */}
         <div
           style={{
             padding: '0.85rem 1.5rem',
@@ -474,40 +221,11 @@ export const CharacterRosterModal: React.FC<CharacterRosterModalProps> = ({
             gap: '1rem',
           }}
         >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              fontSize: '0.8rem',
-              color: 'var(--text-muted)',
-            }}
-          >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
             <Sparkles size={14} color="var(--accent-primary)" />
             <span>คลิกที่ตัวละครเพื่อดูภาพวาดเต็มและประวัติ</span>
           </div>
-          <button
-            onClick={onClose}
-            style={{
-              padding: '0.45rem 1.15rem',
-              backgroundColor: 'var(--bg-surface)',
-              color: 'var(--text-main)',
-              border: '1px solid var(--border-medium)',
-              borderRadius: 'var(--radius-sm)',
-              fontWeight: 600,
-              fontSize: '0.84rem',
-              cursor: 'pointer',
-              transition: 'all var(--transition-fast)',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = 'var(--bg-surface-hover)';
-              e.currentTarget.style.borderColor = 'var(--text-muted)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = 'var(--bg-surface)';
-              e.currentTarget.style.borderColor = 'var(--border-medium)';
-            }}
-          >
+          <button type="button" className="modal-footer-close-btn" onClick={onClose}>
             ปิด
           </button>
         </div>
