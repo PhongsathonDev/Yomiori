@@ -248,10 +248,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
-    gap: 12,
+    rowGap: 12,
   },
   illustrationGridItem: {
-    width: '100%',
+    width: '48.2%',
     borderRadius: 12,
     borderWidth: 1,
     overflow: 'hidden',

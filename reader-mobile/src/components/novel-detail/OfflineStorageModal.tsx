@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Modal, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Check, Download, HardDrive, Trash2, X } from 'lucide-react-native';
 import { ThemeColors } from '../../theme/colors';
 
@@ -39,20 +40,27 @@ export const OfflineStorageModal: React.FC<OfflineStorageModalProps> = ({
   onClearAll,
 }) => (
   <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-    <TouchableOpacity style={styles.modalOverlay} activeOpacity={1} onPress={onClose}>
+    <View style={styles.modalOverlay}>
       <TouchableOpacity
+        style={[StyleSheet.absoluteFill, { backgroundColor: themeColors.overlay }]}
+        activeOpacity={1}
+        onPress={onClose}
+      />
+      <SafeAreaView
+        edges={['bottom']}
+        accessibilityViewIsModal
         style={[
           styles.modalContent,
-          { backgroundColor: themeColors.card, borderColor: themeColors.cardBorder },
+          { backgroundColor: themeColors.surfaceSheet, borderColor: themeColors.border },
         ]}
-        activeOpacity={1}
       >
+        <View style={[styles.sheetHandle, { backgroundColor: themeColors.sheetHandle }]} />
         <View style={styles.modalHeader}>
           <View style={styles.modalHeaderLeft}>
             <HardDrive size={18} color={themeColors.primary} />
             <Text style={[styles.modalTitle, { color: themeColors.text }]}>จัดการข้อมูลออฟไลน์</Text>
           </View>
-          <TouchableOpacity onPress={onClose} style={styles.modalCloseBtn}>
+          <TouchableOpacity onPress={onClose} accessibilityLabel="ปิด" style={styles.modalCloseBtn}>
             <X size={18} color={themeColors.textMuted} />
           </TouchableOpacity>
         </View>
@@ -60,7 +68,7 @@ export const OfflineStorageModal: React.FC<OfflineStorageModalProps> = ({
         <View
           style={[
             styles.modalInfoBox,
-            { backgroundColor: themeColors.background, borderColor: themeColors.border },
+            { backgroundColor: themeColors.surfaceSubtle, borderColor: themeColors.border },
           ]}
         >
           <View style={styles.infoRow}>
@@ -82,7 +90,7 @@ export const OfflineStorageModal: React.FC<OfflineStorageModalProps> = ({
           style={[
             styles.modalActionBtn,
             {
-              backgroundColor: remainingCount === 0 ? themeColors.border : themeColors.primary,
+              backgroundColor: remainingCount === 0 ? themeColors.surfaceSubtle : themeColors.primary,
               opacity: remainingCount === 0 || isBusy ? 0.6 : 1,
             },
           ]}
@@ -92,11 +100,16 @@ export const OfflineStorageModal: React.FC<OfflineStorageModalProps> = ({
           {isDownloadingAll ? (
             <ActivityIndicator size="small" color="#ffffff" />
           ) : remainingCount === 0 ? (
-            <Check size={18} color="#ffffff" />
+            <Check size={18} color={themeColors.textMuted} />
           ) : (
             <Download size={18} color="#ffffff" />
           )}
-          <Text style={styles.modalActionBtnText}>
+          <Text
+            style={[
+              styles.modalActionBtnText,
+              remainingCount === 0 && { color: themeColors.textMuted },
+            ]}
+          >
             {remainingCount === 0
               ? 'ทุกตอนพร้อมอ่านออฟไลน์แล้ว'
               : isDownloadingAll
@@ -108,19 +121,22 @@ export const OfflineStorageModal: React.FC<OfflineStorageModalProps> = ({
         <TouchableOpacity
           accessibilityLabel="อัปเดตตอนที่มีในเครื่อง"
           style={[
-            styles.modalActionBtn,
+            styles.modalSecondaryBtn,
             {
-              backgroundColor: themeColors.primary,
-              opacity: downloadedCount === 0 || isBusy ? 0.6 : 1,
+              backgroundColor: themeColors.primaryBg,
+              borderColor: themeColors.primary,
+              opacity: downloadedCount === 0 || isBusy ? 0.5 : 1,
             },
           ]}
           disabled={downloadedCount === 0 || isBusy}
           onPress={() => onDownloadAll(true)}
         >
-          <Download size={18} color="#ffffff" />
-          <Text style={styles.modalActionBtnText}>อัปเดตตอนที่มีในเครื่อง</Text>
+          <Download size={17} color={themeColors.primary} />
+          <Text style={[styles.modalSecondaryBtnText, { color: themeColors.primary }]}>
+            อัปเดตตอนที่มีในเครื่อง
+          </Text>
         </TouchableOpacity>
-        <Text style={{ color: themeColors.textMuted, marginBottom: 16 }}>
+        <Text style={[styles.helperText, { color: themeColors.textMuted }]}>
           ดึงข้อความฉบับล่าสุดและภาพที่ขาด หากอัปเดตไม่สำเร็จจะเก็บตอนเดิมไว้ ตำแหน่งอ่านยังอยู่
         </Text>
 
@@ -130,7 +146,7 @@ export const OfflineStorageModal: React.FC<OfflineStorageModalProps> = ({
             styles.modalDestructiveBtn,
             {
               borderColor: '#ef444433',
-              backgroundColor: '#ef444410',
+              backgroundColor: '#ef444412',
               opacity: totalBytes === 0 || isBusy ? 0.4 : 1,
             },
           ]}
@@ -140,31 +156,41 @@ export const OfflineStorageModal: React.FC<OfflineStorageModalProps> = ({
           <Trash2 size={16} color="#ef4444" />
           <Text style={styles.modalDestructiveText}>ลบไฟล์ออฟไลน์ทั้งหมดของเรื่องนี้</Text>
         </TouchableOpacity>
-      </TouchableOpacity>
-    </TouchableOpacity>
+      </SafeAreaView>
+    </View>
   </Modal>
 );
 
 const styles = StyleSheet.create({
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    justifyContent: 'center',
-    padding: 20,
+    justifyContent: 'flex-end',
   },
   modalContent: {
     width: '100%',
-    maxWidth: 480,
+    maxWidth: 560,
     alignSelf: 'center',
-    borderRadius: 16,
-    padding: 20,
-    borderWidth: 1,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    paddingHorizontal: 20,
+    paddingTop: 10,
+    paddingBottom: 24,
+    borderTopWidth: 1,
+    borderLeftWidth: 1,
+    borderRightWidth: 1,
+  },
+  sheetHandle: {
+    width: 36,
+    height: 4,
+    borderRadius: 2,
+    alignSelf: 'center',
+    marginBottom: 10,
   },
   modalHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 16,
+    marginBottom: 14,
   },
   modalHeaderLeft: {
     flexDirection: 'row',
@@ -172,7 +198,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   modalTitle: {
-    fontSize: 16,
+    fontSize: 17,
     fontWeight: '700',
   },
   modalCloseBtn: {
@@ -183,11 +209,11 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   modalInfoBox: {
-    padding: 12,
-    borderRadius: 10,
+    padding: 14,
+    borderRadius: 12,
     borderWidth: 1,
-    gap: 6,
-    marginBottom: 18,
+    gap: 8,
+    marginBottom: 16,
   },
   infoRow: {
     flexDirection: 'row',
@@ -198,37 +224,57 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   infoValue: {
-    fontSize: 13,
-    fontWeight: '600',
+    fontSize: 13.5,
+    fontWeight: '700',
   },
   modalActionBtn: {
-    minHeight: 44,
+    minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
     paddingVertical: 12,
-    borderRadius: 10,
+    borderRadius: 12,
     marginBottom: 10,
   },
   modalActionBtnText: {
     color: '#ffffff',
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: '700',
   },
-  modalDestructiveBtn: {
-    minHeight: 44,
+  modalSecondaryBtn: {
+    minHeight: 46,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
     paddingVertical: 11,
-    borderRadius: 10,
+    borderRadius: 12,
+    borderWidth: 1,
+    marginBottom: 8,
+  },
+  modalSecondaryBtnText: {
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  helperText: {
+    fontSize: 12,
+    lineHeight: 17,
+    marginBottom: 16,
+  },
+  modalDestructiveBtn: {
+    minHeight: 46,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingVertical: 11,
+    borderRadius: 12,
     borderWidth: 1,
   },
   modalDestructiveText: {
     color: '#ef4444',
-    fontSize: 13,
+    fontSize: 13.5,
     fontWeight: '600',
   },
 });

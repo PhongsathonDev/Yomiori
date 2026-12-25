@@ -20,26 +20,26 @@ export const FONT_MAP: Record<FontOption, { regular: string | undefined; bold: s
   Sarabun: {
     regular: 'Sarabun_400Regular',
     bold: 'Sarabun_700Bold',
-    label: 'สารบรรณ (Sarabun)',
-    desc: 'สไตล์วรรณกรรมสิ่งพิมพ์ อ่อนช้อย สบายตา',
+    label: 'สารบรรณ',
+    desc: 'วรรณกรรม อ่านสบายตา',
   },
   Kanit: {
     regular: 'Kanit_400Regular',
     bold: 'Kanit_600SemiBold',
-    label: 'คณิต (Kanit)',
-    desc: 'โมเดิร์น ไร้หัว คมชัด อ่านง่าย',
+    label: 'คณิต',
+    desc: 'ไร้หัว คมชัด โมเดิร์น',
   },
   Prompt: {
     regular: 'Prompt_400Regular',
     bold: 'Prompt_600SemiBold',
-    label: 'พร้อม (Prompt)',
-    desc: 'เรขาคณิต เรียบหรู ทรงพลัง',
+    label: 'พร้อม',
+    desc: 'เรขาคณิต เรียบหรู',
   },
   System: {
     regular: undefined,
     bold: undefined,
-    label: 'ระบบเครื่อง (System)',
-    desc: 'ฟอนต์เริ่มต้นของอุปกรณ์',
+    label: 'ระบบเครื่อง',
+    desc: 'ฟอนต์เริ่มต้นอุปกรณ์',
   },
 };
 
@@ -75,37 +75,43 @@ export const TypographyModal: React.FC<Props> = ({
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <TouchableOpacity style={styles.overlay} activeOpacity={1} onPress={onClose}>
+      <TouchableOpacity
+        style={[styles.overlay, { backgroundColor: themeColors.overlay }]}
+        activeOpacity={1}
+        onPress={onClose}
+      >
         <TouchableOpacity
-          style={[styles.sheet, { backgroundColor: themeColors.card, borderColor: themeColors.cardBorder, paddingBottom: Math.max(30, insets.bottom + 12) }]}
+          style={[
+            styles.sheet,
+            {
+              backgroundColor: themeColors.surfaceSheet,
+              borderColor: themeColors.border,
+              paddingBottom: Math.max(24, insets.bottom + 12),
+            },
+          ]}
           activeOpacity={1}
         >
-          {/* Header */}
+          <View style={[styles.sheetHandle, { backgroundColor: themeColors.sheetHandle }]} />
           <View style={styles.header}>
-            <Text style={[styles.title, { color: themeColors.text }]}>ตั้งค่าตัวอักษรและการอ่าน</Text>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="ปิดการตั้งค่าตัวอักษร" onPress={onClose} style={styles.closeBtn}>
+            <Text style={[styles.title, { color: themeColors.text }]}>ตั้งค่าการอ่าน</Text>
+            <TouchableOpacity
+              accessibilityRole="button"
+              accessibilityLabel="ปิดการตั้งค่าตัวอักษร"
+              onPress={onClose}
+              style={styles.closeBtn}
+            >
               <X size={18} color={themeColors.textMuted} />
             </TouchableOpacity>
           </View>
 
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
-            {fonts === 'error' && <Text style={{ color: themeColors.textMuted }}>โหลดแบบอักษรไม่ได้ กำลังใช้แบบอักษรระบบ</Text>}
-            {onChangeTheme && <View style={styles.section}>
-              <Text style={[styles.sectionLabel, { color: themeColors.textMuted }]}>ธีม</Text>
-              <View style={styles.themeOptions}>
-                {([
-                  { id: 'light', label: 'สว่าง', Icon: Sun },
-                  { id: 'sepia', label: 'โทนอุ่น', Icon: Coffee },
-                  { id: 'dark', label: 'มืด', Icon: Moon },
-                ] as const).map(({ id, label, Icon }) => <TouchableOpacity key={id} accessibilityRole="radio"
-                  accessibilityLabel={`ธีม${label}`} accessibilityState={{ selected: theme === id }} onPress={() => onChangeTheme(id)}
-                  style={[styles.themeOption, { backgroundColor: themes[id].background, borderColor: theme === id ? themeColors.primary : themeColors.border }]}>
-                  <Icon size={20} color={themes[id].text} />
-                  <Text style={[styles.themeLabel, { color: themes[id].text }]}>{label}</Text>
-                </TouchableOpacity>)}
-              </View>
-            </View>}
-            {/* Live Preview Box */}
+            {fonts === 'error' && (
+              <Text style={[styles.errorHint, { color: themeColors.textMuted }]}>
+                โหลดแบบอักษรไม่ได้ กำลังใช้แบบอักษรระบบ
+              </Text>
+            )}
+
+            {/* Compact Live Preview */}
             <View
               style={[
                 styles.previewBox,
@@ -118,21 +124,61 @@ export const TypographyModal: React.FC<Props> = ({
               <Text
                 style={{
                   color: themeColors.text,
-                  fontSize: fontSize,
+                  fontSize,
                   fontFamily: activeFontMeta.regular,
                   lineHeight: fontSize * lineHeightRatio,
                   textAlign: 'left',
                 }}
                 numberOfLines={2}
               >
-                {'\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0'}นี่คือตัวอย่างการแสดงผลสำหรับอ่านนิยาย &ldquo;โยมิโอริ&rdquo; ในรูปแบบรูปเล่ม
+                {'\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0'}นี่คือตัวอย่างการแสดงผลสำหรับอ่านนิยาย &ldquo;โยมิโอริ&rdquo;
               </Text>
             </View>
 
-            {/* Section 1: Font Size */}
+            {/* Theme */}
+            {onChangeTheme && (
+              <View style={styles.section}>
+                <Text style={[styles.sectionLabel, { color: themeColors.textMuted }]}>ธีมสี</Text>
+                <View style={styles.themeOptions}>
+                  {(
+                    [
+                      { id: 'light', label: 'สว่าง', Icon: Sun },
+                      { id: 'sepia', label: 'โทนอุ่น', Icon: Coffee },
+                      { id: 'dark', label: 'มืด', Icon: Moon },
+                    ] as const
+                  ).map(({ id, label, Icon }) => (
+                    <TouchableOpacity
+                      key={id}
+                      accessibilityRole="radio"
+                      accessibilityLabel={`ธีม${label}`}
+                      accessibilityState={{ selected: theme === id }}
+                      onPress={() => onChangeTheme(id)}
+                      style={[
+                        styles.themeOption,
+                        {
+                          backgroundColor: themes[id].background,
+                          borderColor: theme === id ? themeColors.primary : themeColors.border,
+                          borderWidth: theme === id ? 2 : 1,
+                        },
+                      ]}
+                    >
+                      <Icon size={17} color={themes[id].text} />
+                      <Text style={[styles.themeLabel, { color: themes[id].text }]}>{label}</Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              </View>
+            )}
+
+            {/* Font Size */}
             <View style={styles.section}>
               <Text style={[styles.sectionLabel, { color: themeColors.textMuted }]}>ขนาดตัวอักษร</Text>
-              <View style={styles.fontSizeControlRow}>
+              <View
+                style={[
+                  styles.fontSizeControlRow,
+                  { backgroundColor: themeColors.surfaceSubtle, borderColor: themeColors.border },
+                ]}
+              >
                 <TouchableOpacity
                   style={[styles.sizeBtn, { backgroundColor: themeColors.primaryBg }]}
                   onPress={() => onChangeFontSize(-1)}
@@ -157,10 +203,10 @@ export const TypographyModal: React.FC<Props> = ({
               </View>
             </View>
 
-            {/* Section 2: Font Family */}
+            {/* Font Family (2x2 Grid so Line Height fits above the fold!) */}
             <View style={styles.section}>
-              <Text style={[styles.sectionLabel, { color: themeColors.textMuted }]}>แบบอักษร (Font Family)</Text>
-              <View style={styles.fontOptionsList}>
+              <Text style={[styles.sectionLabel, { color: themeColors.textMuted }]}>แบบอักษร</Text>
+              <View style={styles.fontGrid}>
                 {(['Sarabun', 'Kanit', 'Prompt', 'System'] as FontOption[]).map((f) => {
                   const meta = FONT_MAP[f];
                   const isSelected = fontFamily === f;
@@ -171,7 +217,7 @@ export const TypographyModal: React.FC<Props> = ({
                       style={[
                         styles.fontItem,
                         {
-                          backgroundColor: themeColors.background,
+                          backgroundColor: isSelected ? themeColors.primaryBg : themeColors.surfaceSubtle,
                           borderColor: isSelected ? themeColors.primary : themeColors.border,
                           borderWidth: isSelected ? 1.5 : 1,
                         },
@@ -181,36 +227,32 @@ export const TypographyModal: React.FC<Props> = ({
                       accessibilityState={{ selected: isSelected }}
                       activeOpacity={0.7}
                     >
-                      <View style={styles.fontItemInfo}>
+                      <View style={styles.fontItemTop}>
                         <Text
+                          numberOfLines={1}
                           style={[
                             styles.fontItemName,
                             {
-                              color: themeColors.text,
+                              color: isSelected ? themeColors.primary : themeColors.text,
                               fontFamily: fonts === 'ready' ? meta.regular : undefined,
                             },
                           ]}
                         >
                           {meta.label}
                         </Text>
-                        <Text style={[styles.fontItemDesc, { color: themeColors.textMuted }]}>
-                          {meta.desc}
-                        </Text>
+                        {isSelected && <Check size={14} color={themeColors.primary} />}
                       </View>
-
-                      {isSelected && (
-                        <View style={[styles.checkCircle, { backgroundColor: themeColors.primary }]}>
-                          <Check size={14} color="#ffffff" />
-                        </View>
-                      )}
+                      <Text numberOfLines={1} style={[styles.fontItemDesc, { color: themeColors.textMuted }]}>
+                        {meta.desc}
+                      </Text>
                     </TouchableOpacity>
                   );
                 })}
               </View>
             </View>
 
-            {/* Section 3: Line Height */}
-            <View style={styles.section}>
+            {/* Line Height */}
+            <View style={styles.sectionLast}>
               <Text style={[styles.sectionLabel, { color: themeColors.textMuted }]}>ระยะห่างบรรทัด</Text>
               <View style={styles.lineHeightPillsRow}>
                 {[
@@ -225,7 +267,7 @@ export const TypographyModal: React.FC<Props> = ({
                       style={[
                         styles.pillBtn,
                         {
-                          backgroundColor: isSelected ? themeColors.primary : themeColors.background,
+                          backgroundColor: isSelected ? themeColors.primary : themeColors.surfaceSubtle,
                           borderColor: isSelected ? themeColors.primary : themeColors.border,
                         },
                       ]}
@@ -256,7 +298,6 @@ export const TypographyModal: React.FC<Props> = ({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
     justifyContent: 'flex-end',
   },
   sheet: {
@@ -266,99 +307,128 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
-    borderWidth: 1,
-    paddingTop: 18,
+    borderTopWidth: 1,
+    borderLeftWidth: 1,
+    borderRightWidth: 1,
+    paddingTop: 10,
     paddingHorizontal: 20,
-    paddingBottom: 30,
+  },
+  sheetHandle: {
+    width: 36,
+    height: 4,
+    borderRadius: 2,
+    alignSelf: 'center',
+    marginBottom: 8,
   },
   scrollContent: {
-    paddingBottom: 20,
+    paddingBottom: 8,
+  },
+  errorHint: {
+    fontSize: 12,
+    marginBottom: 8,
   },
   header: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 14,
+    marginBottom: 10,
   },
   title: {
     flex: 1,
     minWidth: 0,
-    fontSize: 16,
-    lineHeight: 28,
+    fontSize: 17,
     fontWeight: '700',
   },
   closeBtn: {
-    minWidth: 48,
-    minHeight: 48,
+    minWidth: 44,
+    minHeight: 44,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 4,
   },
   previewBox: {
-    padding: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
     borderRadius: 12,
     borderWidth: 1,
-    marginBottom: 16,
-    minHeight: 52,
+    marginBottom: 14,
+    minHeight: 48,
     justifyContent: 'center',
   },
   section: {
-    marginBottom: 18,
+    marginBottom: 14,
   },
-  themeOptions: { flexDirection: 'row', gap: 8 },
-  themeOption: { flex: 1, minWidth: 48, minHeight: 64, paddingVertical: 10, paddingHorizontal: 4, borderWidth: 1, borderRadius: 12, alignItems: 'center', justifyContent: 'center', gap: 6 },
-  themeLabel: { fontSize: 12, lineHeight: 18, textAlign: 'center' },
+  sectionLast: {
+    marginBottom: 4,
+  },
+  themeOptions: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  themeOption: {
+    flex: 1,
+    minHeight: 46,
+    flexDirection: 'row',
+    paddingVertical: 10,
+    paddingHorizontal: 8,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+  },
+  themeLabel: {
+    fontSize: 13,
+    fontWeight: '600',
+  },
   sectionLabel: {
     fontSize: 12,
     fontWeight: '600',
-    marginBottom: 8,
+    marginBottom: 7,
   },
   fontSizeControlRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 8,
+    padding: 5,
+    borderRadius: 14,
+    borderWidth: 1,
   },
   sizeBtn: {
-    width: 48,
-    height: 48,
-    borderRadius: 22,
+    width: 44,
+    height: 40,
+    borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
   },
   sizeNumber: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '700',
   },
-  fontOptionsList: {
-    gap: 8,
+  fontGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: 8,
   },
   fontItem: {
+    width: '48.5%',
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderRadius: 12,
+    gap: 2,
+  },
+  fontItemTop: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    borderRadius: 10,
-  },
-  fontItemInfo: {
-    flex: 1,
+    gap: 4,
   },
   fontItemName: {
     fontSize: 14,
     fontWeight: '600',
+    flexShrink: 1,
   },
   fontItemDesc: {
     fontSize: 11,
-    marginTop: 2,
-  },
-  checkCircle: {
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginLeft: 8,
   },
   lineHeightPillsRow: {
     flexDirection: 'row',
@@ -366,17 +436,15 @@ const styles = StyleSheet.create({
   },
   pillBtn: {
     flex: 1,
-    minHeight: 48,
+    minHeight: 44,
     paddingVertical: 10,
-    borderRadius: 10,
+    borderRadius: 12,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
   pillBtnText: {
     fontSize: 13,
-    lineHeight: 20,
-    textAlign: 'center',
     fontWeight: '600',
   },
 });

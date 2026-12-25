@@ -18,7 +18,7 @@ export default function App() {
           initialRouteName="Bookshelf"
           screenOptions={{
             headerShown: false,
-            animation: 'fade',
+            animation: 'slide_from_right',
           }}
         >
           <Stack.Screen name="Bookshelf" component={BookshelfScreen} />

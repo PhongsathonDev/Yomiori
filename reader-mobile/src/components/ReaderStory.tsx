@@ -66,18 +66,13 @@ export const ReaderStory = memo(function ReaderStory({ novelId, blocks, characte
       const color = character?.color || colors.primary;
       const avatar = getAvatarSource(character?.avatarUrl, avatarVersion);
       return <View key={block.id} style={[styles.dialogueNovelCard, { backgroundColor: `${color}0a`, borderLeftColor: color }]}>
-        <Pressable accessibilityRole="button" accessibilityLabel={`ดูข้อมูล ${block.speakerName}`} style={styles.speakerRow}
+        <Pressable accessibilityRole="button" accessibilityLabel={`ดูข้อมูล ${block.speakerName}`} hitSlop={8} style={styles.speakerRow}
           onPress={() => onSelectCharacter(character ?? { id: block.speakerId, name: block.speakerName, role: 'ตัวละครประกอบ', color })}>
           {avatar ? <Image source={avatar} style={[styles.speakerAvatar, { borderColor: color }]} resizeMode="cover" />
             : <View style={[styles.speakerAvatarPlaceholder, { backgroundColor: `${color}20`, borderColor: color }]}>
               <Text style={[styles.speakerInitial, { color }]}>{block.speakerName.charAt(0)}</Text>
             </View>}
-          <View style={styles.speakerTextContainer}><View style={styles.speakerNameAndRole}>
-            <Text style={[styles.speakerName, { color, fontFamily: font.bold || font.regular }]}>{block.speakerName}</Text>
-            {character?.role ? <View style={[styles.speakerRoleBadge, { backgroundColor: `${color}15` }]}>
-              <Text style={[styles.speakerRoleText, { color }]} numberOfLines={1}>{character.role}</Text>
-            </View> : null}
-          </View></View>
+          <Text numberOfLines={1} style={[styles.speakerName, { color, fontFamily: font.bold || font.regular }]}>{block.speakerName}</Text>
         </Pressable>
         <Pressable onPress={onToggleControls}>
           <Text style={[styles.dialogueText, { color: colors.text, fontSize, fontFamily: font.regular, lineHeight: fontSize * lineHeightRatio * 0.95 }]}>{formatDialogueText(block.text)}</Text>

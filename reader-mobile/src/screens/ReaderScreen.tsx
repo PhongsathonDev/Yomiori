@@ -418,17 +418,11 @@ const ReaderContent: React.FC<Props> = ({ route, navigation }) => {
               onStoryLayout={onStoryLayout} onBlockLayout={onBlockLayout}
               onToggleControls={toggleControls} onSelectCharacter={setSelectedCharacter} onOpenIllustration={openIllustration} />
 
-            {/* Historical 1.0.0 order; comment persistence remains unchanged. */}
-            <ChapterCommentsSection key={`${novelId}:${chapterId}`}
-              novelId={novelId}
-              chapterId={chapterId}
-              theme={currentTheme}
-            />
             <View style={[styles.bottomChapterNav, { borderTopColor: themeColors.border }]}>
               <TouchableOpacity
                 style={[
                   styles.navChapterBtn,
-                  { backgroundColor: themeColors.card, borderColor: themeColors.cardBorder },
+                  { backgroundColor: themeColors.surfaceElevated, borderColor: themeColors.border },
                   !hasPrev && { opacity: 0.4 },
                 ]}
                 disabled={!hasPrev}
@@ -443,7 +437,7 @@ const ReaderContent: React.FC<Props> = ({ route, navigation }) => {
               <TouchableOpacity
                 style={[
                   styles.navChapterBtn,
-                  { backgroundColor: themeColors.primary },
+                  { backgroundColor: themeColors.primary, borderColor: themeColors.primary },
                   !hasNext && { opacity: 0.4 },
                 ]}
                 disabled={!hasNext}
@@ -459,14 +453,21 @@ const ReaderContent: React.FC<Props> = ({ route, navigation }) => {
               <Text style={{ color: themeColors.primary }}>ดูตอนทั้งหมดในสารบัญ</Text>
             </Pressable>}
 
+            <ChapterCommentsSection key={`${novelId}:${chapterId}`}
+              novelId={novelId}
+              chapterId={chapterId}
+              theme={currentTheme}
+            />
+
           </View>
         </ScrollView>
       )}
 
       <ReaderHeader visible={showControls && !showChapterPicker} colors={themeColors} topInset={insets.top} progress={readingProgress} novelTitle={chapter?.novelTitle ?? 'Yomiori'}
-        chapterTitle={chapter?.title ?? 'เปิดตอนนิยาย'} fontFamily={activeFont.bold || activeFont.regular} onBack={goBack} onContents={openContents} onLayout={measureHeader} />
+        chapterTitle={chapter?.title ?? 'เปิดตอนนิยาย'} fontFamily={activeFont.bold || activeFont.regular} onBack={goBack} onLayout={measureHeader} />
       <ReaderDock visible={showControls && !showTypographyModal && !showChapterPicker} enabled={loadState === 'ready'} colors={themeColors}
-        theme={currentTheme} fontFamily={fontFamily} fontSize={fontSize} onTheme={handleToggleTheme} bottomInset={insets.bottom}
+        fontFamily={fontFamily} fontSize={fontSize} bottomInset={insets.bottom}
+        hasPrev={hasPrev} hasNext={hasNext} onPrev={goPrev} onNext={goNext} onContents={openContents}
         onSettings={openSettings} onLayout={measureDock} />
       {!showControls && !showChapterPicker && <ReaderReveal colors={themeColors} bottomInset={insets.bottom} onPress={revealControls} />}
 

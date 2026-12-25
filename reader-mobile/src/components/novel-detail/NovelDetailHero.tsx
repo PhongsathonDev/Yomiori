@@ -1,7 +1,7 @@
-import React from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
-import { HardDrive } from 'lucide-react-native';
-import { Novel } from '../../types';
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, Pressable, ScrollView } from 'react-native';
+import { HardDrive, Play } from 'lucide-react-native';
+import { ChapterListItem, Novel, ReadingProgress } from '../../types';
 import { ThemeColors } from '../../theme/colors';
 import { BookCover } from '../BookCover';
 
@@ -10,6 +10,12 @@ interface NovelDetailHeroProps {
   themeColors: ThemeColors;
   downloadedCount: number;
   totalChapters: number;
+  chaptersLoading?: boolean;
+  readingProgress: ReadingProgress | null;
+  resumeChapter?: ChapterListItem;
+  firstChapter?: ChapterListItem;
+  onStartOrResume: () => void;
+  onOpenOfflineStorage: () => void;
   onOpenTranslationSource: () => void;
 }
 
@@ -18,55 +24,130 @@ export const NovelDetailHero: React.FC<NovelDetailHeroProps> = ({
   themeColors,
   downloadedCount,
   totalChapters,
+  chaptersLoading,
+  readingProgress,
+  resumeChapter,
+  firstChapter,
+  onStartOrResume,
+  onOpenOfflineStorage,
   onOpenTranslationSource,
-}) => (
-  <>
-    <View style={styles.novelInfoCard}>
-      <BookCover uri={novel.coverUrl} style={styles.coverImage} />
+}) => {
+  const [synopsisExpanded, setSynopsisExpanded] = useState(false);
+  const canRead = Boolean(resumeChapter || firstChapter);
+  const primaryLabel = resumeChapter
+    ? `อ่านต่อ · ตอนที่ ${resumeChapter.chapterNumber}${readingProgress ? ` (${Math.round(readingProgress.scrollPercent)}%)` : ''}`
+    : firstChapter
+      ? `เริ่มอ่าน · ตอนที่ ${firstChapter.chapterNumber}`
+      : chaptersLoading
+        ? 'กำลังโหลดตอน...'
+        : 'ยังไม่มีตอนให้อ่าน';
 
-      <View style={styles.infoRight}>
-        <Text style={[styles.title, { color: themeColors.text }]}>{novel.title}</Text>
-        <Text style={[styles.metaText, { color: themeColors.textMuted }]}>
-          ผู้แต่ง: {novel.author}
-        </Text>
-        <Text style={[styles.metaText, { color: themeColors.textMuted }]}>
-          ผู้แปล: {novel.translator || 'ไม่ระบุ'}
-        </Text>
-        {novel.translationSource ? (
-          <Pressable
-            accessibilityRole="link"
-            accessibilityLabel={`เปิดแหล่งแปลไทย ${novel.translationSource.name}`}
-            accessibilityHint="เปิดเว็บไซต์ต้นทางในเบราว์เซอร์"
-            onPress={onOpenTranslationSource}
-            style={({ pressed }) => [styles.sourceLink, { opacity: pressed ? 0.6 : 1 }]}
-          >
-            <Text style={[styles.metaText, { color: themeColors.textMuted }]}>
-              แหล่งแปลไทย:{' '}
-              <Text style={[styles.sourceLinkText, { color: themeColors.primary }]}>
-                {novel.translationSource.name}
-              </Text>
-            </Text>
-          </Pressable>
-        ) : null}
+  return (
+    <View style={styles.root}>
+      <View style={styles.novelInfoCard}>
+        <BookCover uri={novel.coverUrl} style={styles.coverImage} />
 
-        <View
-          style={[
-            styles.offlineStatusBar,
-            { backgroundColor: themeColors.card, borderColor: themeColors.border },
-          ]}
-        >
-          <HardDrive size={13} color={themeColors.textMuted} />
-          <Text style={[styles.offlineStatsText, { color: themeColors.textMuted }]}>
-            เนื้อหาออฟไลน์: {downloadedCount}/{totalChapters} ตอน
+        <View style={styles.infoRight}>
+          <Text style={[styles.title, { color: themeColors.text }]}>{novel.title}</Text>
+          <Text style={[styles.metaText, { color: themeColors.textMuted }]} numberOfLines={2}>
+            ผู้แต่ง: {novel.author}
           </Text>
+          <Text style={[styles.metaText, { color: themeColors.textMuted }]} numberOfLines={2}>
+            ผู้แปล: {novel.translator || 'ไม่ระบุ'}
+          </Text>
+          {novel.translationSource ? (
+            <Pressable
+              accessibilityRole="link"
+              accessibilityLabel={`เปิดแหล่งแปลไทย ${novel.translationSource.name}`}
+              accessibilityHint="เปิดเว็บไซต์ต้นทางในเบราว์เซอร์"
+              hitSlop={10}
+              onPress={onOpenTranslationSource}
+              style={({ pressed }) => [styles.sourceLink, { opacity: pressed ? 0.6 : 1 }]}
+            >
+              <Text style={[styles.metaText, { color: themeColors.textMuted }]}>
+                แหล่งแปลไทย:{' '}
+                <Text style={[styles.sourceLinkText, { color: themeColors.primary }]}>
+                  {novel.translationSource.name}
+                </Text>
+              </Text>
+            </Pressable>
+          ) : null}
         </View>
       </View>
-    </View>
 
-    {!!novel.tags?.length && (
-      <View style={styles.genreSection}>
-        <Text style={[styles.synopsisTitle, { color: themeColors.text }]}>แนวเรื่อง</Text>
-        <View style={styles.genreTags}>
+      <View style={styles.actionRow}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={primaryLabel}
+          disabled={!canRead}
+          onPress={onStartOrResume}
+          style={({ pressed }) => [
+            styles.primaryCta,
+            {
+              backgroundColor: canRead ? themeColors.primary : themeColors.surfaceSubtle,
+              opacity: pressed ? 0.85 : 1,
+            },
+          ]}
+        >
+          {canRead && <Play size={16} color="#ffffff" fill="#ffffff" />}
+          <Text
+            numberOfLines={1}
+            style={[styles.primaryCtaText, { color: canRead ? '#ffffff' : themeColors.textMuted }]}
+          >
+            {primaryLabel}
+          </Text>
+        </Pressable>
+
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="จัดการข้อมูลออฟไลน์"
+          onPress={onOpenOfflineStorage}
+          style={({ pressed }) => [
+            styles.offlineBtn,
+            {
+              backgroundColor: themeColors.surfaceElevated,
+              borderColor: themeColors.border,
+              opacity: pressed ? 0.75 : 1,
+            },
+          ]}
+        >
+          <HardDrive size={16} color={themeColors.primary} />
+          <Text style={[styles.offlineBtnText, { color: themeColors.text }]}>
+            {downloadedCount}/{totalChapters}
+          </Text>
+        </Pressable>
+      </View>
+
+      {!!novel.synopsis && (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={synopsisExpanded ? 'ย่อเรื่องย่อ' : 'อ่านเรื่องย่อเพิ่มเติม'}
+          onPress={() => setSynopsisExpanded((prev) => !prev)}
+          style={[
+            styles.synopsisCard,
+            { backgroundColor: themeColors.surfaceElevated, borderColor: themeColors.cardBorder },
+          ]}
+        >
+          <Text
+            style={[styles.synopsisBody, { color: themeColors.narrationText }]}
+            numberOfLines={synopsisExpanded ? undefined : 3}
+          >
+            {novel.synopsis}
+          </Text>
+          {novel.synopsis.length > 110 && (
+            <Text style={[styles.synopsisToggle, { color: themeColors.primary }]}>
+              {synopsisExpanded ? 'ย่อลง' : 'อ่านเพิ่มเติม'}
+            </Text>
+          )}
+        </Pressable>
+      )}
+
+      {!!novel.tags?.length && (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.genreTags}
+        >
           {novel.tags.map((tag, index) => (
             <View
               key={`${tag}-${index}`}
@@ -75,91 +156,114 @@ export const NovelDetailHero: React.FC<NovelDetailHeroProps> = ({
               <Text style={[styles.genreTagText, { color: themeColors.primary }]}>{tag}</Text>
             </View>
           ))}
-        </View>
-      </View>
-    )}
-
-    <View
-      style={[
-        styles.synopsisCard,
-        { backgroundColor: themeColors.card, borderColor: themeColors.cardBorder },
-      ]}
-    >
-      <Text style={[styles.synopsisTitle, { color: themeColors.text }]}>เรื่องย่อ</Text>
-      <Text style={[styles.synopsisBody, { color: themeColors.narrationText }]}>
-        {novel.synopsis}
-      </Text>
+        </ScrollView>
+      )}
     </View>
-  </>
-);
+  );
+};
 
 const styles = StyleSheet.create({
+  root: {
+    gap: 14,
+    marginBottom: 8,
+  },
   novelInfoCard: {
     flexDirection: 'row',
     gap: 16,
-    marginBottom: 16,
+    alignItems: 'flex-start',
   },
   coverImage: {
-    width: 100,
-    height: 145,
-    borderRadius: 10,
+    width: 114,
+    height: 166,
+    borderRadius: 12,
     backgroundColor: '#ddd',
   },
   infoRight: {
     flex: 1,
-    justifyContent: 'center',
+    gap: 5,
+    paddingTop: 2,
   },
   title: {
     fontSize: 17,
-    fontWeight: '700',
-    lineHeight: 22,
-    marginBottom: 6,
+    fontWeight: '800',
+    lineHeight: 23,
+    marginBottom: 2,
   },
   metaText: {
     fontSize: 13,
-    marginBottom: 3,
+    lineHeight: 18,
   },
   sourceLink: {
-    minHeight: 44,
-    justifyContent: 'center',
     alignSelf: 'flex-start',
+    paddingVertical: 2,
   },
   sourceLinkText: {
     textDecorationLine: 'underline',
     fontWeight: '600',
   },
-  offlineStatusBar: {
+  actionRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 8,
+    gap: 10,
+  },
+  primaryCta: {
+    flex: 1,
+    minHeight: 48,
+    borderRadius: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingHorizontal: 16,
+  },
+  primaryCtaText: {
+    fontSize: 14.5,
+    fontWeight: '700',
+    flexShrink: 1,
+  },
+  offlineBtn: {
+    minHeight: 48,
+    minWidth: 84,
+    borderRadius: 14,
     borderWidth: 1,
-    marginTop: 8,
-    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     gap: 6,
+    paddingHorizontal: 14,
   },
-  offlineStatsText: {
-    fontSize: 11,
-    fontWeight: '500',
+  offlineBtnText: {
+    fontSize: 13,
+    fontWeight: '700',
   },
-  genreSection: { marginBottom: 16 },
-  genreTags: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  genreTag: { maxWidth: '100%', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 5 },
-  genreTagText: { fontSize: 12, lineHeight: 18 },
   synopsisCard: {
     padding: 14,
-    borderRadius: 12,
+    borderRadius: 14,
     borderWidth: 1,
-    marginBottom: 20,
-  },
-  synopsisTitle: {
-    fontSize: 14,
-    fontWeight: '700',
-    marginBottom: 6,
+    gap: 6,
   },
   synopsisBody: {
-    fontSize: 13,
-    lineHeight: 20,
+    fontSize: 13.5,
+    lineHeight: 21,
+  },
+  synopsisToggle: {
+    fontSize: 12.5,
+    fontWeight: '700',
+    alignSelf: 'flex-end',
+  },
+  genreTags: {
+    flexDirection: 'row',
+    gap: 6,
+    paddingVertical: 2,
+  },
+  genreTag: {
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  genreTagText: {
+    fontSize: 12,
+    fontWeight: '600',
+    lineHeight: 16,
   },
 });

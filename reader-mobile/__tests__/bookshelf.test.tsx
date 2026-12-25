@@ -179,7 +179,7 @@ test('stored sort loads without any reading history', async () => {
   await saveShelfSort('title');
   const view = await render(<BookshelfScreen {...props} />);
   await screen.findByText(a.title);
-  expect(screen.getByText('ชื่อเรื่อง')).toBeTruthy();
+  expect(screen.getByText(/เรียงตามชื่อเรื่อง/)).toBeTruthy();
   expect(screen.queryByText('อ่านต่อ')).toBeNull();
   await view.unmount();
 });

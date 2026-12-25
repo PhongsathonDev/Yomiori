@@ -189,16 +189,24 @@ export const BookshelfScreen: React.FC<Props> = ({ navigation }) => {
       <NavigationBar hidden={false} style={currentTheme === 'dark' ? 'dark' : 'light'} />
       <View style={[styles.header, { borderBottomColor: colors.border }]}>
         <View style={styles.headerInner}>
-          <View style={styles.brand}><Text style={[styles.appTitle, { color: colors.primary }]}>Yomiori</Text><Text style={{ color: colors.textMuted }}>読織</Text></View>
-          <Pressable accessibilityRole="button" accessibilityLabel="เปลี่ยนธีม" onPress={() => { void toggleTheme(); }} style={[styles.iconButton, { backgroundColor: colors.primaryBg }]}>
-            {currentTheme === 'light' ? <Sun size={19} color={colors.primary} /> : currentTheme === 'sepia' ? <Coffee size={19} color={colors.primary} /> : <Moon size={19} color={colors.primary} />}
+          <View style={styles.brand}>
+            <Text style={[styles.appTitle, { color: colors.primary }]}>Yomiori</Text>
+            <Text style={[styles.appSubtitle, { color: colors.textMuted }]}>読織</Text>
+          </View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="เปลี่ยนธีม"
+            onPress={() => { void toggleTheme(); }}
+            style={[styles.themeButton, { backgroundColor: colors.surfaceSubtle }]}
+          >
+            {currentTheme === 'light' ? <Sun size={18} color={colors.primary} /> : currentTheme === 'sepia' ? <Coffee size={18} color={colors.primary} /> : <Moon size={18} color={colors.primary} />}
           </Pressable>
         </View>
       </View>
       <FlatList
         ref={listRef}
         data={personalReady ? visible : []}
-        numColumns={3}
+        numColumns={2}
         keyExtractor={novel => novel.id}
         contentContainerStyle={styles.list}
         columnWrapperStyle={styles.row}
@@ -209,51 +217,126 @@ export const BookshelfScreen: React.FC<Props> = ({ navigation }) => {
         showsVerticalScrollIndicator={false}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { void refresh(); }} tintColor={colors.primary} colors={[colors.primary]} />}
         ListHeaderComponent={<View style={styles.listHeader}>
-          {continueNovel && continueProgress && <Pressable
-            accessibilityRole="button" accessibilityLabel={`อ่านต่อ ${continueNovel.title}`}
-            onPress={() => navigation.navigate('Reader', { novelId: continueNovel.id, chapterId: continueProgress.chapterId })}
-            style={[styles.continueCard, { backgroundColor: colors.card, borderColor: colors.cardBorder }]}>
-            <BookCover uri={continueNovel.coverUrl} style={styles.continueCover} />
-            <View style={styles.continueInfo}>
-              <Text style={[styles.eyebrow, { color: colors.primary }]}>อ่านต่อ</Text>
-              <Text numberOfLines={2} style={[styles.continueTitle, { color: colors.text }]}>{continueNovel.title}</Text>
-              <Text style={[styles.small, { color: colors.textMuted }]}>{readLabel(continueNovel)} · ในตอนนี้ {Math.round(continueProgress.scrollPercent)}%</Text>
+          {continueNovel && continueProgress && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`อ่านต่อ ${continueNovel.title}`}
+              onPress={() => navigation.navigate('Reader', { novelId: continueNovel.id, chapterId: continueProgress.chapterId })}
+              style={[styles.continueCard, { backgroundColor: colors.surfaceElevated, borderColor: colors.cardBorder }]}
+            >
+              <BookCover uri={continueNovel.coverUrl} style={styles.continueCover} />
+              <View style={styles.continueInfo}>
+                <Text numberOfLines={2} style={[styles.continueTitle, { color: colors.text }]}>{continueNovel.title}</Text>
+                <Text numberOfLines={1} style={[styles.small, { color: colors.textMuted }]}>
+                  {readLabel(continueNovel)} · {Math.round(continueProgress.scrollPercent)}%
+                </Text>
+                <View style={[styles.continueTrack, { backgroundColor: colors.progressTrack }]}>
+                  <View style={[styles.continueFill, { backgroundColor: colors.progressBar, width: `${Math.min(100, Math.max(4, Math.round(continueProgress.scrollPercent)))}%` }]} />
+                </View>
+              </View>
+              <View style={[styles.continuePill, { backgroundColor: colors.primary }]}>
+                <Play size={14} color="#ffffff" fill="#ffffff" />
+                <Text style={styles.continuePillText}>อ่านต่อ</Text>
+              </View>
+            </Pressable>
+          )}
+
+          <View style={styles.toolbarRow}>
+            <View style={[styles.search, { backgroundColor: colors.surfaceElevated, borderColor: colors.border }]}>
+              <Search size={16} color={colors.textMuted} />
+              <TextInput
+                accessibilityLabel="ค้นหานิยาย"
+                placeholder="ค้นหาชื่อเรื่องหรือผู้เขียน"
+                placeholderTextColor={colors.textMuted}
+                value={query}
+                onChangeText={setQuery}
+                autoCorrect={false}
+                autoCapitalize="none"
+                returnKeyType="search"
+                style={[styles.searchInput, { color: colors.text }]}
+              />
+              {!!query && (
+                <Pressable accessibilityRole="button" accessibilityLabel="ล้างคำค้น" onPress={() => setQuery('')} style={styles.clearBtn}>
+                  <X size={16} color={colors.textMuted} />
+                </Pressable>
+              )}
             </View>
-            <Play size={18} color={colors.primary} />
-          </Pressable>}
-          <Text accessibilityRole="header" style={[styles.heading, { color: colors.text }]}>ชั้นหนังสือของฉัน</Text>
-          <View style={[styles.search, { backgroundColor: colors.card, borderColor: colors.border }]}>
-            <Search size={18} color={colors.textMuted} />
-            <TextInput accessibilityLabel="ค้นหานิยาย" placeholder="ค้นหาชื่อเรื่องหรือผู้เขียน" placeholderTextColor={colors.textMuted} value={query} onChangeText={setQuery} autoCorrect={false} autoCapitalize="none" returnKeyType="search" style={[styles.searchInput, { color: colors.text }]} />
-            {!!query && <Pressable accessibilityRole="button" accessibilityLabel="ล้างคำค้น" onPress={() => setQuery('')} style={styles.iconButton}><X size={18} color={colors.textMuted} /></Pressable>}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="กรองตามแนว"
+              disabled={!personalReady}
+              onPress={() => setShowFilters(true)}
+              style={[
+                styles.toolIconBtn,
+                {
+                  backgroundColor: tag === 'all' ? colors.surfaceElevated : colors.primaryBg,
+                  borderColor: tag === 'all' ? colors.border : colors.primary,
+                },
+              ]}
+            >
+              <SlidersHorizontal size={16} color={tag === 'all' ? colors.textMuted : colors.primary} />
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="เลือกการเรียงเรื่อง"
+              disabled={!personalReady}
+              onPress={() => setShowSort(true)}
+              style={[
+                styles.toolIconBtn,
+                {
+                  backgroundColor: sort === 'recent' ? colors.surfaceElevated : colors.primaryBg,
+                  borderColor: sort === 'recent' ? colors.border : colors.primary,
+                },
+              ]}
+            >
+              <ArrowDownUp size={16} color={sort === 'recent' ? colors.textMuted : colors.primary} />
+            </Pressable>
           </View>
-          <View style={[styles.tabs, { borderBottomColor: colors.border }]}>
+
+          <View style={[styles.tabsTrack, { backgroundColor: colors.surfaceSubtle }]}>
             {tabs.map(item => {
               const active = tab === item.value;
               return (
-                <Pressable key={item.value} accessibilityRole="tab" accessibilityState={{ selected: active }} onPress={() => chooseTab(item.value)} style={[styles.tab, { borderBottomColor: active ? colors.primary : 'transparent' }]}>
-                  <View style={styles.tabLabelRow}>
-                    <Text style={[styles.tabText, { color: active ? colors.primary : colors.textMuted }]}>{item.label}</Text>
-                    <View style={[styles.tabCount, { backgroundColor: active ? colors.primaryBg : colors.card }]}>
-                      <Text style={[styles.tabCountText, { color: active ? colors.primary : colors.textMuted }]}>{personalReady ? counts[item.value] : '…'}</Text>
-                    </View>
-                  </View>
+                <Pressable
+                  key={item.value}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: active }}
+                  onPress={() => chooseTab(item.value)}
+                  style={[
+                    styles.tabPill,
+                    active && { backgroundColor: colors.surfaceElevated },
+                  ]}
+                >
+                  <Text numberOfLines={1} style={[styles.tabText, { color: active ? colors.primary : colors.textMuted }]}>
+                    {item.label}
+                  </Text>
+                  <Text style={[styles.tabCountText, { color: active ? colors.primary : colors.textMuted }]}>
+                    {personalReady ? counts[item.value] : '…'}
+                  </Text>
                 </Pressable>
               );
             })}
           </View>
-          <View style={styles.filterRow}>
-            <Text style={[styles.small, styles.flex, { color: colors.textMuted }]}>{personalReady ? `${visible.length} เรื่อง` : 'กำลังโหลดสถานะการอ่าน'}</Text>
-            <View style={styles.toolbarActions}>
-              <Pressable accessibilityRole="button" accessibilityLabel="กรองตามแนว" disabled={!personalReady} onPress={() => setShowFilters(true)} style={[styles.filterButton, { backgroundColor: tag === 'all' ? colors.card : colors.primaryBg, borderColor: tag === 'all' ? colors.border : colors.primary }]}>
-                <SlidersHorizontal size={15} color={tag === 'all' ? colors.textMuted : colors.primary} />
-                <Text numberOfLines={1} style={[styles.filterLabel, { color: tag === 'all' ? colors.textMuted : colors.primary }]}>{tag === 'all' ? 'ทุกแนว' : tag}</Text>
-              </Pressable>
-              <Pressable accessibilityRole="button" accessibilityLabel="เลือกการเรียงเรื่อง" disabled={!personalReady} onPress={() => setShowSort(true)} style={styles.sortButton}>
-                <ArrowDownUp size={16} color={colors.primary} /><Text numberOfLines={1} style={[styles.small, { color: colors.primary, flexShrink: 1 }]}>{sort === 'recent' ? 'อ่านล่าสุดก่อน' : 'ชื่อเรื่อง'}</Text>
-              </Pressable>
+
+          {(tag !== 'all' || sort !== 'recent') && (
+            <View style={styles.activeChipsRow}>
+              <Text style={[styles.small, styles.flex, { color: colors.textMuted }]}>
+                {personalReady ? `${visible.length} เรื่อง` : 'กำลังโหลด'}
+                {sort === 'title' ? ' · เรียงตามชื่อเรื่อง' : ''}
+              </Text>
+              {tag !== 'all' && (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`ล้างตัวกรอง ${tag}`}
+                  onPress={() => setTag('all')}
+                  style={[styles.activeTagChip, { backgroundColor: colors.primaryBg }]}
+                >
+                  <Text style={[styles.activeTagText, { color: colors.primary }]}>{tag}</Text>
+                  <X size={12} color={colors.primary} />
+                </Pressable>
+              )}
             </View>
-          </View>
+          )}
           {personalError && <ScreenState colors={colors} message="โหลดสถานะชั้นหนังสือไม่ได้" onRetry={() => { void refresh(); }} />}
           {catalogError && <ScreenState colors={colors} message="รีเฟรชข้อมูลบางส่วนไม่ได้ ยังเปิดเรื่องที่มีในเครื่องได้" onRetry={() => { void refresh(); }} />}
         </View>}
@@ -261,40 +344,75 @@ export const BookshelfScreen: React.FC<Props> = ({ navigation }) => {
           message={query.trim() || tag !== 'all' ? 'ไม่พบเรื่องที่ตรงกับตัวกรอง' : tab === 'completed' ? 'ยังไม่มีเรื่องที่ทำเครื่องหมายว่าอ่านจบแล้ว' : tab === 'active' && completedCount > 0 ? 'อ่านจบทุกเรื่องแล้ว เลือกดูเรื่องเก่าได้ที่แท็บอ่านจบแล้ว' : 'ยังไม่มีนิยายในชั้นหนังสือ'}
           onBack={query.trim() || tag !== 'all' ? clearFilters : tab === 'active' && completedCount > 0 ? () => chooseTab('completed') : undefined}
           backLabel={query.trim() || tag !== 'all' ? 'ล้างตัวกรอง' : 'ดูเรื่องที่อ่านจบแล้ว'} />}
-        renderItem={({ item: novel }) => <View style={[styles.book, { backgroundColor: colors.card, borderColor: colors.border, shadowColor: colors.text }]}>
-          <Pressable accessibilityRole="button" accessibilityLabel={`รายละเอียด ${novel.title}`} accessibilityHint={novel.tags?.length ? `แท็กหลัก: ${novel.tags.slice(0, 2).join(', ')} ดูแท็กทั้งหมดในรายละเอียด` : undefined} onPress={() => navigation.navigate('NovelDetail', { novelId: novel.id })}>
-            <BookCover uri={novel.coverUrl} style={styles.cover} />
-            <View style={styles.bookInfo}>
-              <Text numberOfLines={2} style={[styles.bookTitle, { color: colors.text }]}>{novel.title}</Text>
-              {!!novel.tags?.length && <View style={styles.bookTags}>
-                {novel.tags.slice(0, 2).map((novelTag, index) => <View key={`${novelTag}-${index}`} style={[styles.bookTag, { backgroundColor: colors.primaryBg }]}>
-                  <Text numberOfLines={1} style={[styles.bookTagText, { color: colors.primary }]}>{novelTag}</Text>
-                </View>)}
-              </View>}
-              <Text numberOfLines={1} style={[styles.small, { color: colors.textMuted }]}>{chapters[novel.id] === undefined ? 'กำลังโหลดจำนวนตอน' : `${chapters[novel.id].length} ตอน`}</Text>
-              <Text numberOfLines={1} style={[styles.small, { color: statuses[novel.id] === 'completed' ? colors.primary : colors.textMuted }]}>{readLabel(novel)}</Text>
+        renderItem={({ item: novel }) => {
+          const chCount = chapters[novel.id]?.length;
+          const isCompleted = statuses[novel.id] === 'completed';
+          const isEmptyNovel = chCount === 0;
+          return (
+            <View style={[styles.book, { backgroundColor: colors.surfaceElevated, borderColor: colors.cardBorder }]}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`รายละเอียด ${novel.title}`}
+                accessibilityHint={novel.tags?.length ? `แท็กหลัก: ${novel.tags.slice(0, 2).join(', ')} ดูแท็กทั้งหมดในรายละเอียด` : undefined}
+                onPress={() => navigation.navigate('NovelDetail', { novelId: novel.id })}
+                onLongPress={() => setMenuNovel(novel)}
+              >
+                <View style={styles.coverWrap}>
+                  <BookCover uri={novel.coverUrl} style={[styles.cover, isEmptyNovel && styles.coverDimmed]} />
+                  <View style={[styles.coverBadge, { backgroundColor: isCompleted ? colors.primary : 'rgba(18, 16, 15, 0.76)' }]}>
+                    <Text numberOfLines={1} style={styles.coverBadgeText}>
+                      {chCount === undefined ? 'กำลังโหลด' : isEmptyNovel ? '0 ตอน' : `${chCount} ตอน`}
+                    </Text>
+                  </View>
+                </View>
+                <View style={styles.bookInfo}>
+                  <Text numberOfLines={2} style={[styles.bookTitle, { color: colors.text }]}>{novel.title}</Text>
+                </View>
+              </Pressable>
+              <View style={styles.bookFooter}>
+                <View style={styles.bookMetaCol}>
+                  <Text
+                    numberOfLines={1}
+                    style={[styles.bookStatus, { color: isCompleted ? colors.primary : colors.textMuted }]}
+                  >
+                    {readLabel(novel)}
+                  </Text>
+                  {!!novel.tags?.[0] && (
+                    <Text numberOfLines={1} style={[styles.bookPrimaryTag, { color: colors.textMuted }]}>
+                      {novel.tags[0]}
+                    </Text>
+                  )}
+                </View>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`จัดการ ${novel.title}`}
+                  hitSlop={8}
+                  onPress={() => setMenuNovel(novel)}
+                  style={styles.bookMenuBtn}
+                >
+                  <MoreHorizontal size={18} color={colors.textMuted} />
+                </Pressable>
+              </View>
             </View>
-          </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel={`จัดการ ${novel.title}`} onPress={() => setMenuNovel(novel)} style={[styles.bookMenu, styles.iconButton, { backgroundColor: colors.card, borderColor: colors.border }]}>
-            <MoreHorizontal size={20} color={colors.text} />
-          </Pressable>
-        </View>}
+          );
+        }}
       />
       <Modal visible={!!menuNovel || showSort || showFilters} transparent animationType="fade" onRequestClose={closeSheet}>
         <View style={styles.modalRoot}>
-          <Pressable accessible={false} onPress={closeSheet} style={styles.backdrop} />
-          <SafeAreaView edges={['bottom']} accessibilityViewIsModal style={[styles.sheet, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <Pressable accessible={false} onPress={closeSheet} style={[styles.backdrop, { backgroundColor: colors.overlay }]} />
+          <SafeAreaView edges={['bottom']} accessibilityViewIsModal style={[styles.sheet, { backgroundColor: colors.surfaceSheet, borderColor: colors.border }]}>
+            <View style={[styles.sheetHandle, { backgroundColor: colors.sheetHandle }]} />
             <ScrollView contentContainerStyle={styles.sheetContent}>
               <Text accessibilityRole="header" style={[styles.sheetTitle, { color: colors.text }]}>{menuNovel?.title ?? (showSort ? 'เรียงเรื่อง' : 'กรองตามแนว')}</Text>
               {menuNovel ? <Pressable accessibilityRole="button" disabled={saving} onPress={() => { void changeStatus(); }} style={[styles.sheetAction, { backgroundColor: colors.primaryBg }]}>
                 {saving ? <ActivityIndicator color={colors.primary} /> : statuses[menuNovel.id] === 'completed' ? <ArchiveRestore size={20} color={colors.primary} /> : <Check size={20} color={colors.primary} />}
                 <Text style={[styles.actionText, { color: colors.primary }]}>{statuses[menuNovel.id] === 'completed' ? 'ย้ายกลับชั้นหนังสือ' : 'ทำเครื่องหมายว่าอ่านจบแล้ว'}</Text>
               </Pressable> : showSort ? <>
-                <Pressable accessibilityRole="radio" accessibilityState={{ checked: sort === 'recent' }} disabled={saving} onPress={() => { void changeSort('recent'); }} style={[styles.sheetAction, { backgroundColor: sort === 'recent' ? colors.primaryBg : colors.card }]}>
+                <Pressable accessibilityRole="radio" accessibilityState={{ checked: sort === 'recent' }} disabled={saving} onPress={() => { void changeSort('recent'); }} style={[styles.sheetAction, { backgroundColor: sort === 'recent' ? colors.primaryBg : colors.surfaceSubtle }]}>
                   <Text style={[styles.actionText, styles.flex, { color: colors.text }]}>อ่านล่าสุดก่อน</Text>
                   {sort === 'recent' && <Check size={20} color={colors.primary} />}
                 </Pressable>
-                <Pressable accessibilityRole="radio" accessibilityState={{ checked: sort === 'title' }} disabled={saving} onPress={() => { void changeSort('title'); }} style={[styles.sheetAction, { backgroundColor: sort === 'title' ? colors.primaryBg : colors.card }]}>
+                <Pressable accessibilityRole="radio" accessibilityState={{ checked: sort === 'title' }} disabled={saving} onPress={() => { void changeSort('title'); }} style={[styles.sheetAction, { backgroundColor: sort === 'title' ? colors.primaryBg : colors.surfaceSubtle }]}>
                   <Text style={[styles.actionText, styles.flex, { color: colors.text }]}>ชื่อเรื่อง</Text>
                   {sort === 'title' && <Check size={20} color={colors.primary} />}
                 </Pressable>
@@ -308,9 +426,9 @@ export const BookshelfScreen: React.FC<Props> = ({ navigation }) => {
                         accessibilityRole="button"
                         accessibilityState={{ selected: active }}
                         onPress={() => { setTag(value); setShowFilters(false); }}
-                        style={[styles.sheetTag, { backgroundColor: active ? colors.primary : colors.card, borderColor: active ? colors.primary : colors.border }]}
+                        style={[styles.sheetTag, { backgroundColor: active ? colors.primary : colors.surfaceSubtle, borderColor: active ? colors.primary : colors.border }]}
                       >
-                        <Text style={[styles.sheetTagText, { color: active ? '#ffffff' : colors.textMuted }]}>
+                        <Text style={[styles.sheetTagText, { color: active ? '#ffffff' : colors.text }]}>
                           {value === 'all' ? 'ทุกแนว' : value}
                         </Text>
                       </Pressable>
@@ -329,51 +447,59 @@ export const BookshelfScreen: React.FC<Props> = ({ navigation }) => {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  header: { borderBottomWidth: 1, paddingHorizontal: 16, paddingVertical: 8 },
+  header: { borderBottomWidth: StyleSheet.hairlineWidth, paddingHorizontal: 16, paddingVertical: 10 },
   headerInner: { width: '100%', maxWidth: 688, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   brand: { flexDirection: 'row', alignItems: 'baseline', gap: 6 },
-  appTitle: { fontSize: 23, fontWeight: '800' },
-  iconButton: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 22 },
-  list: { width: '100%', maxWidth: 720, alignSelf: 'center', padding: 16, paddingBottom: 32 },
-  listHeader: { gap: 14, paddingBottom: 16 },
-  row: { justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16, paddingHorizontal: 4 },
+  appTitle: { fontSize: 22, fontWeight: '800', letterSpacing: -0.3 },
+  appSubtitle: { fontSize: 13 },
+  themeButton: { minWidth: 40, minHeight: 40, alignItems: 'center', justifyContent: 'center', borderRadius: 20 },
+  list: { width: '100%', maxWidth: 720, alignSelf: 'center', paddingHorizontal: 16, paddingTop: 12, paddingBottom: 32 },
+  listHeader: { gap: 12, paddingBottom: 14 },
+  row: { justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14 },
   continueCard: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 16, borderWidth: 1, padding: 12 },
-  continueCover: { width: 46, height: 66, borderRadius: 6 },
+  continueCover: { width: 48, height: 68, borderRadius: 8 },
   continueInfo: { flex: 1, gap: 4 },
-  eyebrow: { fontSize: 12, fontWeight: '700' },
-  continueTitle: { fontSize: 14, fontWeight: '700' },
-  heading: { fontSize: 22, fontWeight: '700' },
-  search: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: 12, paddingLeft: 12, gap: 8, minHeight: 48 },
-  searchInput: { flex: 1, minWidth: 0, paddingVertical: 12, fontSize: 14 },
-  tabs: { flexDirection: 'row', borderBottomWidth: 1 },
-  tab: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 8, paddingHorizontal: 2, borderBottomWidth: 2, minHeight: 50 },
-  tabLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  tabText: { fontSize: 13, fontWeight: '700', textAlign: 'center' },
-  tabCount: { minWidth: 20, height: 20, borderRadius: 10, paddingHorizontal: 5, alignItems: 'center', justifyContent: 'center' },
-  tabCountText: { fontSize: 10, fontWeight: '600' },
-  small: { fontSize: 12, lineHeight: 19 },
+  continueTitle: { fontSize: 14, fontWeight: '700', lineHeight: 19 },
+  continueTrack: { height: 3, borderRadius: 2, overflow: 'hidden', marginTop: 2 },
+  continueFill: { height: '100%', borderRadius: 2 },
+  continuePill: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 20 },
+  continuePillText: { color: '#ffffff', fontSize: 12, fontWeight: '700' },
+  toolbarRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  search: { flex: 1, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: 12, paddingLeft: 12, paddingRight: 6, gap: 8, minHeight: 44 },
+  searchInput: { flex: 1, minWidth: 0, paddingVertical: 10, fontSize: 14 },
+  clearBtn: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
+  toolIconBtn: { width: 44, height: 44, borderWidth: 1, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  tabsTrack: { flexDirection: 'row', borderRadius: 12, padding: 3, gap: 3 },
+  tabPill: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, paddingVertical: 9, paddingHorizontal: 6, borderRadius: 9, minHeight: 40 },
+  tabText: { fontSize: 13, fontWeight: '700' },
+  tabCountText: { fontSize: 11, fontWeight: '600', opacity: 0.8 },
+  activeChipsRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  activeTagChip: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 14 },
+  activeTagText: { fontSize: 12, fontWeight: '600' },
+  small: { fontSize: 12, lineHeight: 17 },
   flex: { flex: 1 },
-  filterRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  toolbarActions: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 },
-  filterButton: { minHeight: 44, borderWidth: 1, borderRadius: 20, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 11, flexShrink: 1 },
-  filterLabel: { fontSize: 12, flexShrink: 1 },
-  sortButton: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, paddingHorizontal: 2, flexShrink: 1 },
-  book: { width: '31.5%', borderRadius: 14, borderWidth: 1, overflow: 'hidden', shadowOffset: { width: 0, height: 3 }, shadowOpacity: 0.04, shadowRadius: 6, elevation: 1 },
-  cover: { width: '100%', aspectRatio: 2 / 3, borderTopLeftRadius: 14, borderTopRightRadius: 14 },
-  bookInfo: { padding: 10, gap: 6, height: 142, overflow: 'hidden' },
-  bookTitle: { fontSize: 14, lineHeight: 21, height: 42, fontWeight: '700' },
-  bookTags: { flexDirection: 'row', flexWrap: 'nowrap', gap: 4, height: 24, overflow: 'hidden' },
-  bookTag: { maxWidth: '100%', borderRadius: 6, paddingHorizontal: 6, paddingVertical: 3 },
-  bookTagText: { fontSize: 11, lineHeight: 16 },
-  bookMenu: { position: 'absolute', top: 6, right: 6, borderWidth: 1 },
+  book: { width: '48%', borderRadius: 14, borderWidth: 1, overflow: 'hidden' },
+  coverWrap: { width: '100%', aspectRatio: 2 / 3, position: 'relative' },
+  cover: { width: '100%', height: '100%' },
+  coverDimmed: { opacity: 0.72 },
+  coverBadge: { position: 'absolute', bottom: 8, left: 8, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6 },
+  coverBadgeText: { color: '#ffffff', fontSize: 11, fontWeight: '700' },
+  bookInfo: { paddingHorizontal: 10, paddingTop: 10, paddingBottom: 4 },
+  bookTitle: { fontSize: 14, lineHeight: 20, minHeight: 40, fontWeight: '700' },
+  bookFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 10, paddingRight: 4, paddingBottom: 8, gap: 4 },
+  bookMetaCol: { flex: 1, minWidth: 0, gap: 1 },
+  bookStatus: { fontSize: 11.5, fontWeight: '600', lineHeight: 16 },
+  bookPrimaryTag: { fontSize: 11, lineHeight: 15, opacity: 0.85 },
+  bookMenuBtn: { width: 34, height: 34, alignItems: 'center', justifyContent: 'center', borderRadius: 17 },
   modalRoot: { flex: 1, justifyContent: 'flex-end' },
-  backdrop: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, backgroundColor: 'rgba(0,0,0,0.5)' },
-  sheet: { maxHeight: '80%', width: '100%', maxWidth: 720, alignSelf: 'center', borderTopLeftRadius: 24, borderTopRightRadius: 24, borderWidth: 1 },
-  sheetContent: { padding: 20, gap: 12 },
+  backdrop: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 },
+  sheet: { maxHeight: '80%', width: '100%', maxWidth: 720, alignSelf: 'center', borderTopLeftRadius: 24, borderTopRightRadius: 24, borderTopWidth: 1, borderLeftWidth: 1, borderRightWidth: 1, paddingTop: 10 },
+  sheetHandle: { width: 36, height: 4, borderRadius: 2, alignSelf: 'center', marginBottom: 4 },
+  sheetContent: { padding: 20, paddingTop: 10, gap: 10 },
   sheetTags: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingVertical: 4 },
-  sheetTag: { minHeight: 44, borderWidth: 1, borderRadius: 22, paddingHorizontal: 14, justifyContent: 'center' },
-  sheetTagText: { fontSize: 12 },
-  sheetTitle: { fontSize: 18, fontWeight: '700', marginBottom: 8 },
-  sheetAction: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, borderRadius: 12, padding: 14 },
-  actionText: { fontSize: 15, flexShrink: 1 },
+  sheetTag: { minHeight: 40, borderWidth: 1, borderRadius: 20, paddingHorizontal: 14, justifyContent: 'center' },
+  sheetTagText: { fontSize: 13, fontWeight: '500' },
+  sheetTitle: { fontSize: 17, fontWeight: '700', marginBottom: 6 },
+  sheetAction: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 50, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12 },
+  actionText: { fontSize: 15, flexShrink: 1, fontWeight: '500' },
 });

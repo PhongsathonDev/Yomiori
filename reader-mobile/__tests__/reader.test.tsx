@@ -288,7 +288,7 @@ test('historical end-of-chapter navigation still flushes progress before changin
   await view.unmount();
 });
 
-test('restores the 1.0.0 chapter heading, paragraph indent and compact chrome', async () => {
+test('preserves chapter heading, paragraph indent and thumb-zone reader dock', async () => {
   const text = 'ข้อความย่อหน้าเดิม';
   loaded.mockResolvedValue({ chapter: { ...chapter, blocks: [{ id: 'original-paragraph', type: 'narration', text }] }, cacheWarning: false });
   const view = await render(<ReaderScreen {...props} />);
@@ -298,10 +298,9 @@ test('restores the 1.0.0 chapter heading, paragraph indent and compact chrome', 
   expect(screen.getByText(text).props.children.join('')).toBe(`\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0${text}`);
   expect(StyleSheet.flatten(screen.getByTestId('reader-scroll').props.contentContainerStyle).paddingHorizontal).toBe(22);
   const dock = screen.getByTestId('reader-dock');
-  expect(StyleSheet.flatten(dock.props.style)).toMatchObject({ left: '5%', right: '5%' });
-  const light = screen.getByRole('radio', { name: 'ธีมสว่าง' });
-  expect(light.props.hitSlop).toBe(8);
-  expect(StyleSheet.flatten(screen.getByTestId('reader-theme-light').props.style)).toMatchObject({ width: 32, height: 32, borderRadius: 16 });
+  expect(StyleSheet.flatten(dock.props.style)).toMatchObject({ left: '4%', right: '4%' });
+  expect(screen.getByRole('button', { name: 'เปิดสารบัญ' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'ตั้งค่าการอ่าน' })).toBeTruthy();
   await view.unmount();
 });
 
@@ -318,14 +317,14 @@ test('the reading sheet preserves direct theme and font-size controls', async ()
 });
 
 
-test('floating font chip opens settings and quick theme buttons persist selection', async () => {
+test('floating dock chip opens settings and theme selection persists inside the sheet', async () => {
   const view = await render(<ReaderScreen {...props} />);
   await screen.findAllByText(displayTitle);
   expect(screen.getByText('Sarabun · 17')).toBeTruthy();
+  await fireEvent.press(screen.getByRole('button', { name: 'ตั้งค่าการอ่าน' }));
   await fireEvent.press(screen.getByRole('radio', { name: 'ธีมโทนอุ่น' }));
   expect(saveTheme).toHaveBeenCalledWith('sepia');
   expect(screen.getByRole('radio', { name: 'ธีมโทนอุ่น' }).props.accessibilityState.selected).toBe(true);
-  await fireEvent.press(screen.getByRole('button', { name: 'ตั้งค่าการอ่าน' }));
   expect(screen.getByLabelText('เพิ่มขนาดตัวอักษร')).toBeTruthy();
   await view.unmount();
 });

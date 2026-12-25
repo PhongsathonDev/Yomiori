@@ -15,7 +15,7 @@ jest.mock('react-native/Libraries/Components/RefreshControl/RefreshControl', () 
   return { __esModule: true, default: function RefreshControl(props: object) { return React.createElement('RCTRefreshControl', props); } };
 });
 jest.mock('lucide-react-native', () => Object.fromEntries(
-  ['ArrowLeft', 'Download', 'Settings2', 'Trash2', 'X', 'HardDrive', 'Check', 'BookOpen', 'Images', 'Sparkles', 'Users'].map(name => [name, () => null]),
+  ['ArrowLeft', 'ArrowDownUp', 'Download', 'Settings2', 'Trash2', 'X', 'HardDrive', 'Check', 'BookOpen', 'Images', 'Sparkles', 'Users', 'Play'].map(name => [name, () => null]),
 ));
 jest.mock('../src/services/api', () => ({
   downloadChapterOnDemand: jest.fn(), fetchNovels: jest.fn(), getAvailableChapterList: jest.fn(), fetchCharacters: jest.fn(), fetchIllustrations: jest.fn(),
@@ -26,6 +26,7 @@ jest.mock('../src/services/storage', () => ({
   withOfflineJob: async (_novel: string, work: () => Promise<void>) => work(),
   clearNovelOfflineStorage: jest.fn().mockResolvedValue(undefined),
   getNovelOfflineStats: jest.fn(async () => ({ count: 1, totalBytes: 1000 })),
+  getReadingProgress: jest.fn(async () => null),
 }));
 
 const novel: Novel = { id: 'novel', title: 'Test novel', author: 'Author', coverUrl: 'https://example.com/cover.jpg', synopsis: 'Story', tags: [], totalOriginalChapters: 3 };

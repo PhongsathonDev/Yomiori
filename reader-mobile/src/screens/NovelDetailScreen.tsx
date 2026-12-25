@@ -15,7 +15,7 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { RouteProp } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { ArrowLeft, Settings2, BookOpen, Images } from 'lucide-react-native';
+import { ArrowLeft, BookOpen, Images, ArrowDownUp } from 'lucide-react-native';
 import {
   RootStackParamList,
   Novel,
@@ -24,6 +24,7 @@ import {
   Character,
   ChapterListItem,
   ChapterOfflineStatus,
+  ReadingProgress,
 } from '../types';
 import {
   fetchNovels,
@@ -39,6 +40,7 @@ import {
   withOfflineJob,
   clearNovelOfflineStorage,
   getNovelOfflineStats,
+  getReadingProgress,
 } from '../services/storage';
 import { ImageLightboxModal } from '../components/ImageLightboxModal';
 import { themes } from '../theme/colors';
@@ -82,6 +84,8 @@ const NovelDetailContent: React.FC<Props> = ({ route, navigation }) => {
   const [loading, setLoading] = useState(true);
   const [chaptersLoading, setChaptersLoading] = useState(true);
   const [readChapterIds, setReadChapterIds] = useState<string[]>([]);
+  const [readingProgress, setReadingProgress] = useState<ReadingProgress | null>(null);
+  const [chapterSort, setChapterSort] = useState<'asc' | 'desc'>('asc');
   const [historyError, setHistoryError] = useState(false);
 
   const [showSettingsModal, setShowSettingsModal] = useState(false);
@@ -105,9 +109,13 @@ const NovelDetailContent: React.FC<Props> = ({ route, navigation }) => {
   const loadReadHistory = useCallback(
     async (isActive: () => boolean) => {
       try {
-        const ids = await getReadChapterIds(novelId);
+        const [ids, progress] = await Promise.all([
+          getReadChapterIds(novelId),
+          getReadingProgress(novelId).catch(() => null),
+        ]);
         if (isActive()) {
           setReadChapterIds(ids);
+          setReadingProgress(progress);
           setHistoryError(false);
         }
       } catch {
@@ -357,6 +365,11 @@ const NovelDetailContent: React.FC<Props> = ({ route, navigation }) => {
 
   const downloadedCount = Object.values(downloadedMap).filter((s) => s !== 'missing').length;
   const remainingCount = chapters.filter((c) => downloadedMap[c.id] !== 'complete').length;
+  const resumeChapter = readingProgress
+    ? chapters.find((c) => c.id === readingProgress.chapterId)
+    : undefined;
+  const firstChapter = chapters.find((c) => c.chapterNumber >= 1) ?? chapters[0];
+  const orderedChapters = chapterSort === 'asc' ? chapters : [...chapters].reverse();
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: themeColors.background }]}>
@@ -365,24 +378,15 @@ const NovelDetailContent: React.FC<Props> = ({ route, navigation }) => {
 
       <View style={[styles.header, { borderBottomColor: themeColors.border }]}>
         <View style={styles.headerCenteredRow}>
-          <TouchableOpacity style={styles.iconButton} onPress={() => navigation.goBack()}>
+          <TouchableOpacity style={styles.iconButton} accessibilityLabel="กลับ" onPress={() => navigation.goBack()}>
             <ArrowLeft size={22} color={themeColors.text} />
           </TouchableOpacity>
 
           <Text style={[styles.headerTitle, { color: themeColors.text }]} numberOfLines={1}>
-            รายละเอียด
+            {novel?.title ?? 'รายละเอียด'}
           </Text>
 
-          <TouchableOpacity
-            style={styles.iconButton}
-            accessibilityLabel="จัดการข้อมูลออฟไลน์"
-            onPress={() => {
-              refreshStorageStats();
-              setShowSettingsModal(true);
-            }}
-          >
-            <Settings2 size={21} color={themeColors.text} />
-          </TouchableOpacity>
+          <View style={styles.headerSpacer} />
         </View>
       </View>
 
@@ -420,6 +424,20 @@ const NovelDetailContent: React.FC<Props> = ({ route, navigation }) => {
             themeColors={themeColors}
             downloadedCount={downloadedCount}
             totalChapters={chapters.length}
+            chaptersLoading={chaptersLoading}
+            readingProgress={readingProgress}
+            resumeChapter={resumeChapter}
+            firstChapter={firstChapter}
+            onStartOrResume={() => {
+              const target = resumeChapter ?? firstChapter;
+              if (target) {
+                navigation.navigate('Reader', { novelId: novel.id, chapterId: target.id });
+              }
+            }}
+            onOpenOfflineStorage={() => {
+              void refreshStorageStats();
+              setShowSettingsModal(true);
+            }}
             onOpenTranslationSource={() => {
               void openTranslationSource();
             }}
@@ -428,13 +446,13 @@ const NovelDetailContent: React.FC<Props> = ({ route, navigation }) => {
           <View
             style={[
               styles.tabSwitcher,
-              { backgroundColor: themeColors.card, borderColor: themeColors.cardBorder },
+              { backgroundColor: themeColors.surfaceSubtle },
             ]}
           >
             <TouchableOpacity
               style={[
                 styles.tabButton,
-                activeTab === 'chapters' && { backgroundColor: themeColors.primaryBg },
+                activeTab === 'chapters' && { backgroundColor: themeColors.surfaceElevated },
               ]}
               accessibilityRole="tab"
               accessibilityLabel="สารบัญ"
@@ -460,7 +478,7 @@ const NovelDetailContent: React.FC<Props> = ({ route, navigation }) => {
             <TouchableOpacity
               style={[
                 styles.tabButton,
-                activeTab === 'gallery' && { backgroundColor: themeColors.primaryBg },
+                activeTab === 'gallery' && { backgroundColor: themeColors.surfaceElevated },
               ]}
               accessibilityRole="tab"
               accessibilityLabel="ภาพและตัวละคร"
@@ -486,6 +504,24 @@ const NovelDetailContent: React.FC<Props> = ({ route, navigation }) => {
 
           {activeTab === 'chapters' && (
             <View>
+              {chapters.length > 1 && (
+                <View style={styles.chaptersToolbar}>
+                  <Text style={[styles.chaptersCountText, { color: themeColors.textMuted }]}>
+                    ทั้งหมด {chapters.length} ตอน
+                  </Text>
+                  <TouchableOpacity
+                    accessibilityRole="button"
+                    accessibilityLabel="สลับลำดับตอน"
+                    onPress={() => setChapterSort((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
+                    style={[styles.sortOrderBtn, { backgroundColor: themeColors.surfaceSubtle }]}
+                  >
+                    <ArrowDownUp size={13} color={themeColors.primary} />
+                    <Text style={[styles.sortOrderText, { color: themeColors.primary }]}>
+                      {chapterSort === 'asc' ? 'ตอนแรก → ล่าสุด' : 'ล่าสุด → ตอนแรก'}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              )}
               {historyError && (
                 <ScreenState
                   colors={themeColors}
@@ -508,7 +544,7 @@ const NovelDetailContent: React.FC<Props> = ({ route, navigation }) => {
                   />
                 )
               )}
-              {chapters.map((ch) => (
+              {orderedChapters.map((ch) => (
                 <ChapterRow
                   key={ch.id}
                   chapter={ch}
@@ -575,9 +611,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   header: {
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderBottomWidth: 1,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderBottomWidth: StyleSheet.hairlineWidth,
   },
   headerCenteredRow: {
     width: '100%',
@@ -590,13 +626,17 @@ const styles = StyleSheet.create({
   iconButton: {
     minWidth: 44,
     minHeight: 44,
-    padding: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  headerSpacer: {
+    width: 44,
   },
   headerTitle: {
-    fontSize: 16,
+    fontSize: 15.5,
     fontWeight: '700',
     flex: 1,
-    marginHorizontal: 12,
+    marginHorizontal: 8,
     textAlign: 'center',
   },
   loadingContainer: {
@@ -614,10 +654,9 @@ const styles = StyleSheet.create({
   tabSwitcher: {
     flexDirection: 'row',
     borderRadius: 12,
-    borderWidth: 1,
-    padding: 4,
-    marginVertical: 14,
-    gap: 6,
+    padding: 3,
+    marginVertical: 12,
+    gap: 4,
   },
   tabButton: {
     flex: 1,
@@ -625,7 +664,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 10,
-    borderRadius: 8,
+    borderRadius: 9,
     gap: 8,
   },
   tabText: {
@@ -634,5 +673,28 @@ const styles = StyleSheet.create({
   },
   tabTextActive: {
     fontWeight: '700',
+  },
+  chaptersToolbar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 8,
+    paddingHorizontal: 2,
+  },
+  chaptersCountText: {
+    fontSize: 12.5,
+    fontWeight: '600',
+  },
+  sortOrderBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 14,
+  },
+  sortOrderText: {
+    fontSize: 12,
+    fontWeight: '600',
   },
 });

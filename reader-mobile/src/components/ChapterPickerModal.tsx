@@ -22,7 +22,17 @@ const MAX_AUTO_SCROLL_ATTEMPTS = 20;
 
 const keyExtractor = (chapter: ChapterListItem) => chapter.id;
 
-export const ChapterPickerModal = memo(function ChapterPickerModal({ visible, chapters, currentChapterId, readChapterIds, colors, status, onSelect, onClose, onRetry }: Props) {
+export const ChapterPickerModal = memo(function ChapterPickerModal({
+  visible,
+  chapters,
+  currentChapterId,
+  readChapterIds,
+  colors,
+  status,
+  onSelect,
+  onClose,
+  onRetry,
+}: Props) {
   const insets = useSafeAreaInsets();
   const readIds = useMemo(() => new Set(readChapterIds), [readChapterIds]);
   const listState = useMemo(() => ({ currentChapterId, readChapterIds }), [currentChapterId, readChapterIds]);
@@ -69,11 +79,10 @@ export const ChapterPickerModal = memo(function ChapterPickerModal({ visible, ch
 
   const onScrollToIndexFailed = useCallback((info: { index: number; averageItemLength: number }) => {
     if (!visible || status !== 'ready' || info.index !== currentIndex || attempts.current >= MAX_AUTO_SCROLL_ATTEMPTS) return;
-    // Titles wrap and the selected row has an extra label: fixed row heights would
-    // misplace later chapters. Render near the target, then retry with measured rows.
     pendingIndex.current = info.index;
     listRef.current?.scrollToOffset({
-      offset: Math.max(0, info.averageItemLength * info.index - viewportHeight.current / 2), animated: false,
+      offset: Math.max(0, info.averageItemLength * info.index - viewportHeight.current / 2),
+      animated: false,
     });
     retryTimer.current = setTimeout(scrollToCurrent, 100);
   }, [currentIndex, scrollToCurrent, status, visible]);
@@ -81,58 +90,120 @@ export const ChapterPickerModal = memo(function ChapterPickerModal({ visible, ch
   const renderItem = useCallback(({ item, index }: ListRenderItemInfo<ChapterListItem>) => {
     const selected = item.id === currentChapterId;
     const read = readIds.has(item.id);
-    return <Pressable accessibilityRole="button" accessibilityLabel={`เลือกตอน ${chapterDisplayTitle(item.title)}`}
-      accessibilityHint={selected && read ? 'กำลังอ่าน · อ่านแล้ว' : read ? 'อ่านแล้ว' : selected ? 'กำลังอ่าน' : undefined}
-      accessibilityState={{ selected }} onPress={() => onSelect(index)}
-      style={[styles.row, { backgroundColor: selected ? colors.primaryBg : colors.card, borderBottomColor: colors.border }]}>
-      <Text style={[styles.number, { color: colors.primary }]}>{item.chapterNumber}</Text>
-      <View style={styles.titleGroup}>
-        <Text style={[styles.chapterTitle, { color: selected ? colors.primary : read ? colors.textMuted : colors.text }]}>{chapterDisplayTitle(item.title)}</Text>
-        {selected && <Text style={[styles.current, { color: colors.primary }]}>กำลังอ่าน</Text>}
-        {read && <Text style={[styles.current, { color: colors.textMuted }]}>อ่านแล้ว</Text>}
-      </View>
-      {(selected || read) && <Check size={18} color={selected ? colors.primary : colors.textMuted} />}
-    </Pressable>;
+    return (
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`เลือกตอน ${chapterDisplayTitle(item.title)}`}
+        accessibilityHint={selected && read ? 'กำลังอ่าน · อ่านแล้ว' : read ? 'อ่านแล้ว' : selected ? 'กำลังอ่าน' : undefined}
+        accessibilityState={{ selected }}
+        onPress={() => onSelect(index)}
+        style={[
+          styles.row,
+          {
+            backgroundColor: selected ? colors.primaryBg : 'transparent',
+            borderBottomColor: colors.border,
+          },
+        ]}
+      >
+        <Text style={[styles.number, { color: selected ? colors.primary : colors.textMuted }]}>{item.chapterNumber}</Text>
+        <View style={styles.titleGroup}>
+          <Text style={[styles.chapterTitle, { color: selected ? colors.primary : read ? colors.textMuted : colors.text }, selected && styles.selectedTitle]}>
+            {chapterDisplayTitle(item.title)}
+          </Text>
+          {(selected || read) && (
+            <View style={styles.badgeRow}>
+              {selected && <Text style={[styles.current, { color: colors.primary }]}>กำลังอ่าน</Text>}
+              {read && <Text style={[styles.current, { color: colors.textMuted }]}>อ่านแล้ว</Text>}
+            </View>
+          )}
+        </View>
+        {(selected || read) && <Check size={17} color={selected ? colors.primary : colors.textMuted} />}
+      </Pressable>
+    );
   }, [colors, currentChapterId, readIds, onSelect]);
 
-  return <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose} onShow={startAutoScroll}>
-    <View style={[styles.overlay, { paddingTop: Math.max(16, insets.top), paddingBottom: Math.max(16, insets.bottom) }]}>
-      <Pressable testID="chapter-picker-backdrop" accessibilityRole="button" accessibilityLabel="ปิดสารบัญจากพื้นหลัง" onPress={onClose} style={StyleSheet.absoluteFill} />
-      <View accessibilityViewIsModal style={[styles.sheet, { backgroundColor: colors.card, borderColor: colors.cardBorder }]}>
-        <View style={[styles.header, { borderBottomColor: colors.border }]}>
-          <Text accessibilityRole="header" style={[styles.heading, { color: colors.text }]}>เลือกตอน</Text>
-          <Pressable accessibilityRole="button" accessibilityLabel="ปิดสารบัญ" onPress={onClose} style={styles.close}>
-            <X size={20} color={colors.textMuted} />
-          </Pressable>
-        </View>
-        {status === 'loading' ? <View style={styles.state}><ActivityIndicator color={colors.primary} /><Text style={{ color: colors.textMuted }}>กำลังโหลดรายชื่อตอน...</Text></View>
-          : status === 'error' || chapters.length === 0 ? <View style={styles.state}>
-            <Text style={{ color: colors.textMuted }}>{status === 'error' ? 'โหลดรายชื่อตอนไม่ได้' : 'ยังไม่มีรายชื่อตอน'}</Text>
-            <Pressable accessibilityRole="button" accessibilityLabel="ลองโหลดสารบัญอีกครั้ง" onPress={onRetry} style={styles.retry}>
-              <Text style={{ color: colors.primary }}>ลองอีกครั้ง</Text>
+  return (
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose} onShow={startAutoScroll}>
+      <View style={[styles.overlay, { backgroundColor: colors.overlay, paddingTop: Math.max(48, insets.top + 24) }]}>
+        <Pressable testID="chapter-picker-backdrop" accessibilityRole="button" accessibilityLabel="ปิดสารบัญจากพื้นหลัง" onPress={onClose} style={StyleSheet.absoluteFill} />
+        <View
+          accessibilityViewIsModal
+          style={[
+            styles.sheet,
+            {
+              backgroundColor: colors.surfaceSheet,
+              borderColor: colors.border,
+              paddingBottom: Math.max(12, insets.bottom),
+            },
+          ]}
+        >
+          <View style={[styles.sheetHandle, { backgroundColor: colors.sheetHandle }]} />
+          <View style={[styles.header, { borderBottomColor: colors.border }]}>
+            <Text accessibilityRole="header" style={[styles.heading, { color: colors.text }]}>เลือกตอน</Text>
+            <Pressable accessibilityRole="button" accessibilityLabel="ปิดสารบัญ" onPress={onClose} style={styles.close}>
+              <X size={20} color={colors.textMuted} />
             </Pressable>
-          </View> : <FlatList ref={listRef} testID="chapter-picker-list" data={chapters} keyExtractor={keyExtractor} renderItem={renderItem}
-            onLayout={event => { viewportHeight.current = event.nativeEvent.layout.height; scrollToCurrent(); }}
-            onScrollToIndexFailed={onScrollToIndexFailed}
-            onScrollBeginDrag={cancelAutoScroll}
-            extraData={listState} initialNumToRender={12} contentContainerStyle={styles.list} />}
+          </View>
+          {status === 'loading' ? (
+            <View style={styles.state}>
+              <ActivityIndicator color={colors.primary} />
+              <Text style={{ color: colors.textMuted }}>กำลังโหลดรายชื่อตอน...</Text>
+            </View>
+          ) : status === 'error' || chapters.length === 0 ? (
+            <View style={styles.state}>
+              <Text style={{ color: colors.textMuted }}>{status === 'error' ? 'โหลดรายชื่อตอนไม่ได้' : 'ยังไม่มีรายชื่อตอน'}</Text>
+              <Pressable accessibilityRole="button" accessibilityLabel="ลองโหลดสารบัญอีกครั้ง" onPress={onRetry} style={styles.retry}>
+                <Text style={{ color: colors.primary }}>ลองอีกครั้ง</Text>
+              </Pressable>
+            </View>
+          ) : (
+            <FlatList
+              ref={listRef}
+              testID="chapter-picker-list"
+              data={chapters}
+              keyExtractor={keyExtractor}
+              renderItem={renderItem}
+              onLayout={event => { viewportHeight.current = event.nativeEvent.layout.height; scrollToCurrent(); }}
+              onScrollToIndexFailed={onScrollToIndexFailed}
+              onScrollBeginDrag={cancelAutoScroll}
+              extraData={listState}
+              initialNumToRender={12}
+              contentContainerStyle={styles.list}
+            />
+          )}
+        </View>
       </View>
-    </View>
-  </Modal>;
+    </Modal>
+  );
 });
 
 const styles = StyleSheet.create({
-  overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'center', alignItems: 'center', paddingHorizontal: 16 },
-  sheet: { width: '100%', maxWidth: 560, height: '75%', maxHeight: 680, borderRadius: 16, borderWidth: 1, overflow: 'hidden' },
-  header: { flexDirection: 'row', alignItems: 'center', paddingLeft: 20, paddingRight: 8, paddingVertical: 8, borderBottomWidth: 1 },
-  heading: { flex: 1, fontSize: 18, fontWeight: '700' },
-  close: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
+  overlay: { flex: 1, justifyContent: 'flex-end' },
+  sheet: {
+    width: '100%',
+    maxWidth: 600,
+    alignSelf: 'center',
+    height: '78%',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    borderTopWidth: 1,
+    borderLeftWidth: 1,
+    borderRightWidth: 1,
+    paddingTop: 10,
+    overflow: 'hidden',
+  },
+  sheetHandle: { width: 36, height: 4, borderRadius: 2, alignSelf: 'center', marginBottom: 6 },
+  header: { flexDirection: 'row', alignItems: 'center', paddingLeft: 20, paddingRight: 8, paddingBottom: 8, borderBottomWidth: StyleSheet.hairlineWidth },
+  heading: { flex: 1, fontSize: 17, fontWeight: '700' },
+  close: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   list: { paddingBottom: 12 },
-  row: { minHeight: 64, paddingHorizontal: 20, paddingVertical: 14, borderBottomWidth: StyleSheet.hairlineWidth, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  number: { fontSize: 13, minWidth: 28, textAlign: 'center' },
+  row: { minHeight: 58, paddingHorizontal: 20, paddingVertical: 12, borderBottomWidth: StyleSheet.hairlineWidth, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  number: { fontSize: 13, fontWeight: '700', minWidth: 28, textAlign: 'center' },
   titleGroup: { flex: 1, minWidth: 0 },
-  chapterTitle: { fontSize: 14, lineHeight: 22 },
-  current: { fontSize: 12, marginTop: 4 },
+  chapterTitle: { fontSize: 14, lineHeight: 20 },
+  selectedTitle: { fontWeight: '700' },
+  badgeRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 3 },
+  current: { fontSize: 11.5, fontWeight: '600' },
   state: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 20 },
   retry: { minHeight: 48, justifyContent: 'center', paddingHorizontal: 16 },
 });

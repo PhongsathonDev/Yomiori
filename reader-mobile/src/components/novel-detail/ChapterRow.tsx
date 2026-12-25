@@ -34,22 +34,34 @@ export const ChapterRow: React.FC<ChapterRowProps> = ({
       style={[
         styles.chapterItem,
         {
-          backgroundColor: themeColors.card,
-          borderColor: isCh0 ? themeColors.primary : themeColors.cardBorder,
+          borderBottomColor: themeColors.border,
+          backgroundColor: isCh0 ? themeColors.primaryBg : 'transparent',
         },
+        isCh0 && styles.ch0Row,
       ]}
     >
-      <TouchableOpacity style={styles.chapterTouch} activeOpacity={0.7} onPress={onPress}>
+      <TouchableOpacity style={styles.chapterTouch} activeOpacity={0.65} onPress={onPress}>
         <View
           style={[
             styles.chapterNumBadge,
-            { backgroundColor: isCh0 ? `${themeColors.primary}20` : themeColors.primaryBg },
+            {
+              backgroundColor: isCh0
+                ? `${themeColors.primary}20`
+                : isRead
+                  ? themeColors.surfaceSubtle
+                  : themeColors.primaryBg,
+            },
           ]}
         >
           {isCh0 ? (
             <Sparkles size={14} color={themeColors.primary} />
           ) : (
-            <Text style={[styles.chapterNumText, { color: themeColors.primary }]}>
+            <Text
+              style={[
+                styles.chapterNumText,
+                { color: isRead ? themeColors.textMuted : themeColors.primary },
+              ]}
+            >
               {chapter.chapterNumber}
             </Text>
           )}
@@ -58,34 +70,43 @@ export const ChapterRow: React.FC<ChapterRowProps> = ({
           <Text
             style={[
               styles.chapterTitle,
-              { color: isCh0 ? themeColors.primary : themeColors.text },
+              {
+                color: isCh0
+                  ? themeColors.primary
+                  : isRead
+                    ? themeColors.textMuted
+                    : themeColors.text,
+              },
               isCh0 && { fontWeight: '700' },
             ]}
             numberOfLines={2}
           >
             {chapterDisplayTitle(chapter.title) || `ตอนที่ ${chapter.chapterNumber}`}
           </Text>
-          {isRead && (
-            <View style={styles.readBadge}>
-              <Check size={13} color={themeColors.primary} />
-              <Text style={[styles.readBadgeText, { color: themeColors.primary }]}>อ่านแล้ว</Text>
+          {(isRead || offlineStatus === 'text-only') && (
+            <View style={styles.metaRow}>
+              {isRead && (
+                <View style={styles.readBadge}>
+                  <Check size={12} color={themeColors.textMuted} />
+                  <Text style={[styles.readBadgeText, { color: themeColors.textMuted }]}>อ่านแล้ว</Text>
+                </View>
+              )}
+              {offlineStatus === 'text-only' && (
+                <Text style={[styles.partialText, { color: themeColors.accent }]}>
+                  ข้อความพร้อม รูปยังไม่ครบ
+                </Text>
+              )}
             </View>
           )}
         </View>
       </TouchableOpacity>
-
-      {offlineStatus === 'text-only' && (
-        <Text style={{ color: themeColors.textMuted, fontSize: 11, maxWidth: 80 }}>
-          ข้อความพร้อม รูปยังไม่ครบ
-        </Text>
-      )}
 
       <View style={styles.chapterActions}>
         {isDownloading ? (
           <ActivityIndicator size="small" color={themeColors.primary} />
         ) : !isDownloaded ? (
           <TouchableOpacity
-            style={[styles.downloadIconBtn, { backgroundColor: themeColors.primaryBg }]}
+            style={[styles.downloadIconBtn, { backgroundColor: themeColors.surfaceSubtle }]}
             disabled={disableActions}
             accessibilityLabel={
               offlineStatus === 'text-only' ? 'ดาวน์โหลดภาพที่ขาด' : 'ดาวน์โหลดตอน'
@@ -95,7 +116,11 @@ export const ChapterRow: React.FC<ChapterRowProps> = ({
           >
             <Download size={16} color={themeColors.primary} />
           </TouchableOpacity>
-        ) : null}
+        ) : (
+          <View style={styles.doneMark}>
+            <Check size={15} color={themeColors.primary} />
+          </View>
+        )}
       </View>
     </View>
   );
@@ -107,10 +132,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingVertical: 12,
-    paddingHorizontal: 14,
+    paddingHorizontal: 6,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  ch0Row: {
     borderRadius: 12,
-    borderWidth: 1,
-    marginBottom: 8,
+    paddingHorizontal: 10,
+    marginBottom: 6,
+    borderBottomWidth: 0,
   },
   chapterTouch: {
     flex: 1,
@@ -121,7 +150,7 @@ const styles = StyleSheet.create({
   chapterNumBadge: {
     width: 32,
     height: 32,
-    borderRadius: 16,
+    borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -136,21 +165,45 @@ const styles = StyleSheet.create({
   chapterTitle: {
     fontSize: 14,
     fontWeight: '600',
-    lineHeight: 19,
+    lineHeight: 20,
   },
-  readBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 },
-  readBadgeText: { fontSize: 12, lineHeight: 18 },
+  metaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginTop: 3,
+  },
+  readBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+  },
+  readBadgeText: {
+    fontSize: 11.5,
+    lineHeight: 16,
+  },
+  partialText: {
+    fontSize: 11.5,
+    fontWeight: '500',
+    lineHeight: 16,
+  },
   chapterActions: {
-    minWidth: 28,
+    minWidth: 40,
     alignItems: 'center',
     justifyContent: 'center',
   },
   downloadIconBtn: {
-    minWidth: 44,
-    minHeight: 44,
+    minWidth: 40,
+    minHeight: 40,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 6,
-    borderRadius: 8,
+    borderRadius: 10,
+  },
+  doneMark: {
+    width: 32,
+    height: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
