@@ -63,6 +63,7 @@ console.log('✅ Exported JSON chapters, images & metadata to dist/data for Mobi
 
 // Generate chapter manifest for each novel so mobile app can dynamically discover all available chapters
 const novelsDir = path.join(distDataDir, 'novels');
+const catalogSummary = {};
 if (fs.existsSync(novelsDir)) {
   const novels = fs.readdirSync(novelsDir, { withFileTypes: true });
   for (const n of novels) {
@@ -77,13 +78,27 @@ if (fs.existsSync(novelsDir)) {
             return aa.chapterNumber - bb.chapterNumber || aa.id.localeCompare(bb.id);
           });
 
+        const charJsonPath = path.join(novelsDir, n.name, 'characters.json');
+        if (chapterFiles.length === 0 && !fs.existsSync(charJsonPath)) {
+          continue;
+        }
+
         const chapterList = [];
         for (const file of chapterFiles) {
           const content = readJson(path.join(chaptersDir, file));
           validateStructure(content);
           invariant(content.novelId === n.name && file === `${content.id}.json`, `Chapter identity mismatch: ${n.name}/${file}`);
           invariant(!chapterList.some(c => c.id === content.id), 'Duplicate chapter ID');
-          chapterList.push({ id: content.id, chapterNumber: content.chapterNumber, title: content.title });
+          const dialogueCount = content.blocks.filter(b => b.type === 'dialogue').length;
+          const charCount = content.blocks.reduce((acc, b) => acc + ('text' in b ? b.text.length : 0), 0);
+          chapterList.push({
+            id: content.id,
+            novelId: n.name,
+            chapterNumber: content.chapterNumber,
+            title: content.title,
+            dialogueCount,
+            charCount,
+          });
         }
 
         let illustrations = [];
@@ -93,7 +108,6 @@ if (fs.existsSync(novelsDir)) {
           invariant(Array.isArray(illustrations), `Invalid illustration metadata: ${n.name}`);
         }
 
-        const charJsonPath = path.join(novelsDir, n.name, 'characters.json');
         const characters = readJson(charJsonPath);
         validateRoster(characters);
 
@@ -111,9 +125,19 @@ if (fs.existsSync(novelsDir)) {
           JSON.stringify(manifest, null, 2),
           'utf8'
         );
+        catalogSummary[n.name] = {
+          totalAvailable: chapterList.length,
+          chapters: chapterList,
+        };
         console.log(`✅ Generated manifest.json for ${n.name}: ${chapterList.length} chapters.`);
       }
     }
   }
 }
+fs.writeFileSync(
+  path.join(distDataDir, 'catalog-summary.json'),
+  JSON.stringify(catalogSummary),
+  'utf8'
+);
+console.log('✅ Generated catalog-summary.json for Web Reader.');
 writeRelease(distDir);

@@ -2,6 +2,7 @@ import React from 'react';
 import type { 
   Novel, 
   Chapter, 
+  ChapterSummary,
   Character, 
   StoryBlock, 
   ReaderTheme, 
@@ -15,7 +16,7 @@ import { ChevronLeft, ChevronRight, Sparkles, ArrowLeft } from 'lucide-react';
 export interface ReaderViewProps {
   currentNovel: Novel;
   currentChapter: Chapter;
-  currentNovelChapters: Chapter[];
+  currentNovelChapters: Array<Chapter | ChapterSummary>;
   characters: Character[];
   fontSize: number;
   lineHeight: number;

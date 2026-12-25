@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import type { Character } from '../types';
 import { X, Camera, Upload, Link, Check, AlertCircle, Sparkles, User, Edit2 } from 'lucide-react';
 import { getAssetUrl } from '../utils/assets';
@@ -19,6 +19,25 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
   novelId,
   onCharacterUpdated,
 }) => {
+  if (!isOpen || !character) return null;
+  const resetKey = `${novelId}:${character.id}:${character.name}:${character.avatarUrl ?? ''}:${character.color}`;
+  return (
+    <CharacterDetailModalContent
+      key={resetKey}
+      onClose={onClose}
+      character={character}
+      novelId={novelId}
+      onCharacterUpdated={onCharacterUpdated}
+    />
+  );
+};
+
+const CharacterDetailModalContent: React.FC<{
+  onClose: () => void;
+  character: Character;
+  novelId: string;
+  onCharacterUpdated?: (updatedChar: Character) => void;
+}> = ({ onClose, character, novelId, onCharacterUpdated }) => {
   const [isEditingImage, setIsEditingImage] = useState(false);
   const [isEditingInfo, setIsEditingInfo] = useState(false);
   const [activeTab, setActiveTab] = useState<'upload' | 'url'>('upload');
@@ -29,25 +48,10 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Form Fields for Editing
-  const [nameInput, setNameInput] = useState('');
-  const [roleInput, setRoleInput] = useState('');
-  const [colorInput, setColorInput] = useState('#b84a39');
-  const [descInput, setDescInput] = useState('');
-
-  useEffect(() => {
-    if (character) {
-      setNameInput(character.name || '');
-      setRoleInput(character.role || '');
-      setColorInput(character.color || '#b84a39');
-      setDescInput(character.description || '');
-      setIsEditingImage(false);
-      setIsEditingInfo(false);
-      setPreviewData(null);
-      setSaveStatus(null);
-    }
-  }, [character]);
-
-  if (!isOpen || !character) return null;
+  const [nameInput, setNameInput] = useState(character.name || '');
+  const [roleInput, setRoleInput] = useState(character.role || '');
+  const [colorInput, setColorInput] = useState(character.color || '#b84a39');
+  const [descInput, setDescInput] = useState(character.description || '');
 
   const color = character.color || 'var(--accent-primary)';
   const avatarSrc = character.avatarUrl ? getAssetUrl(character.avatarUrl) : null;

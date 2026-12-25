@@ -148,7 +148,7 @@ export const BlockItem: React.FC<BlockItemProps> = ({
     e.stopPropagation();
     if (!onOpenCharacterDetail) return;
     const targetChar: Character = character || {
-      id: block.speakerId || `char_${Date.now()}`,
+      id: block.speakerId || 'unknown',
       name: name,
       color: color,
       role: role || 'ตัวละครประกอบ',

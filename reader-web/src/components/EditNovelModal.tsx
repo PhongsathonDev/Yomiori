@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import type { Novel } from '../types';
 import { X, Save, BookOpen, AlertCircle, CheckCircle } from 'lucide-react';
 import { saveNovel } from '../services/localApi';
@@ -11,20 +11,24 @@ interface EditNovelModalProps {
 }
 
 export function EditNovelModal({ isOpen, onClose, novel, onSaved }: EditNovelModalProps) {
-  const [formData, setFormData] = useState<Partial<Novel>>({});
-  const [tagInput, setTagInput] = useState('');
+  if (!isOpen || !novel) return null;
+  const resetKey = `${novel.id}:${novel.title}:${novel.totalOriginalChapters}:${(novel.tags || []).join(',')}`;
+  return <EditNovelModalContent key={resetKey} onClose={onClose} novel={novel} onSaved={onSaved} />;
+}
+
+function EditNovelModalContent({
+  onClose,
+  novel,
+  onSaved,
+}: {
+  onClose: () => void;
+  novel: Novel;
+  onSaved: (updatedNovel: Novel) => void;
+}) {
+  const [formData, setFormData] = useState<Partial<Novel>>(novel);
+  const [tagInput, setTagInput] = useState(novel.tags ? novel.tags.join(', ') : '');
   const [isSaving, setIsSaving] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
-
-  useEffect(() => {
-    if (novel) {
-      setFormData(novel);
-      setTagInput(novel.tags ? novel.tags.join(', ') : '');
-      setStatusMessage(null);
-    }
-  }, [novel, isOpen]);
-
-  if (!isOpen || !novel) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

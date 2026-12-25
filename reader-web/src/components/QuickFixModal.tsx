@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import type { Character, StoryBlock } from '../types';
 import { UserCheck, BookOpen, X, Check, Save } from 'lucide-react';
 import { getAssetUrl } from '../utils/assets';
@@ -12,7 +12,14 @@ interface QuickFixModalProps {
   onSaveBlock?: (blockId: string, text: string, speakerId?: string, speakerName?: string) => void;
 }
 
-export const QuickFixModal: React.FC<QuickFixModalProps> = ({
+export const QuickFixModal: React.FC<QuickFixModalProps> = (props) => {
+  const { block } = props;
+  if (!block) return null;
+  const resetKey = `${block.id}:${block.type}:${'text' in block ? block.text : ''}:${block.type === 'dialogue' ? block.speakerId : ''}`;
+  return <QuickFixModalContent key={resetKey} {...props} block={block} />;
+};
+
+const QuickFixModalContent: React.FC<Omit<QuickFixModalProps, 'block'> & { block: StoryBlock }> = ({
   block,
   characters,
   onClose,
@@ -20,23 +27,13 @@ export const QuickFixModal: React.FC<QuickFixModalProps> = ({
   onConvertToNarration,
   onSaveBlock,
 }) => {
-  const initialText = block && 'text' in block ? block.text : '';
-  const initialSpeakerId = block?.type === 'dialogue' ? block.speakerId : '';
-  const initialSpeakerName = block?.type === 'dialogue' ? block.speakerName : '';
+  const initialText = 'text' in block ? block.text : '';
+  const initialSpeakerId = block.type === 'dialogue' ? block.speakerId : '';
+  const initialSpeakerName = block.type === 'dialogue' ? block.speakerName : '';
 
   const [text, setText] = useState(initialText);
   const [selectedSpeakerId, setSelectedSpeakerId] = useState(initialSpeakerId);
   const [selectedSpeakerName, setSelectedSpeakerName] = useState(initialSpeakerName);
-
-  useEffect(() => {
-    if (!block) return;
-    setText('text' in block ? block.text : '');
-    setSelectedSpeakerId(block.type === 'dialogue' ? block.speakerId : '');
-    setSelectedSpeakerName(block.type === 'dialogue' ? block.speakerName : '');
-  }, [block]);
-
-  // Hooks must run even while the modal is closed (block === null).
-  if (!block) return null;
 
   const handleSave = () => {
     if (onSaveBlock) {

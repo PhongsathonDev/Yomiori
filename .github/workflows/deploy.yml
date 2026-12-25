@@ -34,16 +34,19 @@ jobs:
             reader-mobile/package-lock.json
       - name: Install web dependencies
         run: npm ci --prefix reader-web
+      - name: Root script tests
+        run: node --test scripts/scrape-nekopost.test.cjs scripts/source-layout.test.cjs scripts/wayfinder-model.test.cjs
       - name: Conversion regression and web tests
         run: npm test --prefix reader-web
       - name: Web lint
         run: npm run lint --prefix reader-web
       - name: Install mobile dependencies
         run: npm ci --prefix reader-mobile
-      - name: Mobile typecheck and lint
+      - name: Mobile typecheck, lint and unit tests
         run: |
           npm run typecheck --prefix reader-mobile
           npm run lint --prefix reader-mobile
+          npm test --prefix reader-mobile
       - name: Configure Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5

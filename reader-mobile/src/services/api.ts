@@ -24,6 +24,19 @@ import bundledBlackCatComments from '../data/novels/black-cat-hangout/comments.j
 
 export const CDN_BASE_URL = 'https://phongsathondev.github.io/Yomiori/data';
 
+const BUNDLED_CHARACTERS: Record<string, Character[]> = {
+  'kyudo-senpai': bundledKyudoCharacters as Character[],
+  'boyish-friend': bundledBoyishCharacters as Character[],
+  'black-cat-hangout': bundledBlackCatCharacters as Character[],
+  'makeine-too-many-losing-heroines': bundledMakeineCharacters as Character[],
+  'nazeka-natsukareta-rashii': bundledNazekaCharacters as Character[],
+  'kokou-na-kanojo': bundledKokouCharacters as Character[],
+  'shinpai-kanojo': bundledShinpaiCharacters as Character[],
+  'renai-soudan': bundledRenaiCharacters as Character[],
+  'tonari-no-seijo-sama': bundledSeijoCharacters as Character[],
+  'netori-mahoutsukai-no-bouken': bundledNetoriCharacters as Character[],
+};
+
 async function metadata<T>(key: string, url: string, validate: (data: unknown) => data is T, preferCache = false): Promise<T | null> {
   const cached = await readMetadata(key, validate);
   // Local reads must never turn into a network request on a cache miss.
@@ -63,17 +76,7 @@ export async function fetchCharacters(novelId: string, preferCache = false): Pro
   if (!isSafeId(novelId)) return [];
   const remote = await metadata(`characters_${novelId}`, `${CDN_BASE_URL}/novels/${novelId}/characters.json`, isCharacterList, preferCache);
   if (remote) return remote;
-  if (novelId === 'kyudo-senpai') return bundledKyudoCharacters as Character[];
-  if (novelId === 'boyish-friend') return bundledBoyishCharacters as Character[];
-  if (novelId === 'black-cat-hangout') return bundledBlackCatCharacters as Character[];
-  if (novelId === 'makeine-too-many-losing-heroines') return bundledMakeineCharacters as Character[];
-  if (novelId === 'nazeka-natsukareta-rashii') return bundledNazekaCharacters as Character[];
-  if (novelId === 'kokou-na-kanojo') return bundledKokouCharacters as Character[];
-  if (novelId === 'shinpai-kanojo') return bundledShinpaiCharacters as Character[];
-  if (novelId === 'renai-soudan') return bundledRenaiCharacters as Character[];
-  if (novelId === 'tonari-no-seijo-sama') return bundledSeijoCharacters as Character[];
-  if (novelId === 'netori-mahoutsukai-no-bouken') return bundledNetoriCharacters as Character[];
-  return [];
+  return BUNDLED_CHARACTERS[novelId] ?? [];
 }
 
 export async function fetchIllustrations(novelId: string): Promise<IllustrationItem[]> {

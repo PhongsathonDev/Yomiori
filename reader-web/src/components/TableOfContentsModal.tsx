@@ -1,9 +1,10 @@
 import React from 'react';
-import type { Chapter } from '../types';
+import type { Chapter, ChapterSummary } from '../types';
 import { BookOpen, X, ChevronRight, CheckCircle2 } from 'lucide-react';
+import { getChapterDialogueCount } from './library/helpers';
 
 interface TableOfContentsModalProps {
-  chapters: Chapter[];
+  chapters: Array<Chapter | ChapterSummary>;
   currentChapterId: string;
   isOpen: boolean;
   onClose: () => void;
@@ -102,7 +103,8 @@ export const TableOfContentsModal: React.FC<TableOfContentsModalProps> = ({
         <div style={{ padding: '1rem 1.5rem', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           {chapters.map((ch) => {
             const isCurrent = ch.id === currentChapterId;
-            const dialogueCount = ch.blocks.filter((b) => b.type === 'dialogue').length;
+            const dialogueCount = getChapterDialogueCount(ch);
+            const blockCount = 'blocks' in ch ? ch.blocks.length : null;
 
             return (
               <button
@@ -158,7 +160,7 @@ export const TableOfContentsModal: React.FC<TableOfContentsModalProps> = ({
                       {ch.title}
                     </h3>
                     <div style={{ fontSize: '0.75rem', color: 'var(--text-faint)', marginTop: '2px' }}>
-                      บทสนทนา {dialogueCount} บรรทัด · รวม {ch.blocks.length} บล็อก
+                      บทสนทนา {dialogueCount} บรรทัด{blockCount !== null ? ` · รวม ${blockCount} บล็อก` : ''}
                     </div>
                   </div>
                 </div>

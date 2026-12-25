@@ -50,6 +50,22 @@ export interface IllustrationItem {
   type: 'color_spread' | 'cover' | 'insert' | 'special';
 }
 
+export interface ChapterSummary {
+  id: string;
+  novelId: string;
+  chapterNumber: number;
+  title: string;
+  dialogueCount?: number;
+  charCount?: number;
+}
+
+export interface NovelManifestSummary {
+  totalAvailable: number;
+  chapters: ChapterSummary[];
+}
+
+export type CatalogSummary = Record<string, NovelManifestSummary>;
+
 export interface Chapter {
   id: string;
   novelId: string;

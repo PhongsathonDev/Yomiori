@@ -1,0 +1,14 @@
+{
+  "name": "yomiori",
+  "private": true,
+  "scripts": {
+    "lint:web": "npm run lint --prefix reader-web",
+    "lint:mobile": "npm run lint --prefix reader-mobile",
+    "typecheck:mobile": "npm run typecheck --prefix reader-mobile",
+    "test:web": "npm test --prefix reader-web",
+    "test:mobile": "npm test --prefix reader-mobile",
+    "test:scripts": "node --test scripts/scrape-nekopost.test.cjs scripts/source-layout.test.cjs scripts/wayfinder-model.test.cjs",
+    "build:web": "npm run build --prefix reader-web",
+    "check:all": "npm run lint:web && npm run test:web && npm run lint:mobile && npm run typecheck:mobile && npm run test:mobile && npm run test:scripts && npm run build:web"
+  }
+}

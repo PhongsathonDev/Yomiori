@@ -1,76 +1,68 @@
 import React, { useState, useEffect } from 'react';
 import { MessageCircle, Heart, Send, Flame, CornerDownRight, ChevronDown, ChevronUp } from 'lucide-react';
 import type { CommentItem } from '../types';
-
-// Load comments for each novel dynamically
-const commentsModules = import.meta.glob<Record<string, { chapterId?: string; comments?: CommentItem[] }>>(
-  '../data/novels/*/comments.json',
-  { eager: true, import: 'default' }
-);
-
-const commentsCatalogs: Record<string, Record<string, { chapterId?: string; comments?: CommentItem[] }>> = {};
-for (const [filePath, data] of Object.entries(commentsModules)) {
-  const match = filePath.match(/\/novels\/([^/]+)\/comments\.json$/);
-  if (match) {
-    commentsCatalogs[match[1]] = data;
-  }
-}
+import { fetchNovelComments } from '../services/dataLoader';
 
 interface Props {
   novelId: string;
   chapterId: string;
 }
 
+function readStoredArray<T>(key: string): T[] {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+    return Array.isArray(parsed) ? (parsed as T[]) : [];
+  } catch {
+    return [];
+  }
+}
+
 export const ChapterCommentsSection: React.FC<Props> = ({ novelId, chapterId }) => {
-  const [comments, setComments] = useState<CommentItem[]>([]);
+  return <ChapterCommentsSectionContent key={`${novelId}:${chapterId}`} novelId={novelId} chapterId={chapterId} />;
+};
+
+const ChapterCommentsSectionContent: React.FC<Props> = ({ novelId, chapterId }) => {
+  const localLikedKey = `yomiori_liked_${novelId}_${chapterId}`;
+  const userCommentsKey = `yomiori_comments_${novelId}_${chapterId}`;
+
+  const [likedIds, setLikedIds] = useState<string[]>(() => readStoredArray<string>(localLikedKey));
+  const [comments, setComments] = useState<CommentItem[]>(() => readStoredArray<CommentItem>(userCommentsKey));
   const [inputVal, setInputVal] = useState('');
-  const [likedIds, setLikedIds] = useState<string[]>([]);
   const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
-    setExpanded(false);
-    // 1. Load liked IDs from localStorage
-    const localLikedKey = `yomiori_liked_${novelId}_${chapterId}`;
-    let savedLiked: string[] = [];
-    try {
-      savedLiked = JSON.parse(localStorage.getItem(localLikedKey) || '[]');
-    } catch {
-      savedLiked = [];
-    }
-    setLikedIds(savedLiked);
+    let cancelled = false;
+    const savedLiked = readStoredArray<string>(localLikedKey);
+    const savedUserComments = readStoredArray<CommentItem>(userCommentsKey);
 
-    // 2. Load user created comments
-    const userCommentsKey = `yomiori_comments_${novelId}_${chapterId}`;
-    let savedUserComments: CommentItem[] = [];
-    try {
-      savedUserComments = JSON.parse(localStorage.getItem(userCommentsKey) || '[]');
-    } catch {
-      savedUserComments = [];
-    }
+    fetchNovelComments(novelId).then((novelCatalog) => {
+      if (cancelled) return;
+      const catalogData = novelCatalog[chapterId]?.comments || [];
+      const resolvedSimulated = catalogData.map((c: CommentItem) => {
+        const isLiked = savedLiked.includes(c.id);
+        const mappedReplies = c.replies
+          ? c.replies.map((r) => ({
+              ...r,
+              userLiked: savedLiked.includes(r.id),
+              likes: savedLiked.includes(r.id) ? r.likes + 1 : r.likes,
+            }))
+          : undefined;
 
-    // 3. Load catalog simulated comments for specific novel
-    const currentNovelCatalog = commentsCatalogs[novelId] || {};
-    const catalogData = currentNovelCatalog[chapterId]?.comments || [];
-    const resolvedSimulated = catalogData.map((c: CommentItem) => {
-      const isLiked = savedLiked.includes(c.id);
-      const mappedReplies = c.replies
-        ? c.replies.map((r) => ({
-            ...r,
-            userLiked: savedLiked.includes(r.id),
-            likes: savedLiked.includes(r.id) ? r.likes + 1 : r.likes,
-          }))
-        : undefined;
+        return {
+          ...c,
+          userLiked: isLiked,
+          likes: isLiked ? c.likes + 1 : c.likes,
+          replies: mappedReplies,
+        };
+      });
 
-      return {
-        ...c,
-        userLiked: isLiked,
-        likes: isLiked ? c.likes + 1 : c.likes,
-        replies: mappedReplies,
-      };
+      setComments([...savedUserComments, ...resolvedSimulated]);
     });
 
-    setComments([...savedUserComments, ...resolvedSimulated]);
-  }, [novelId, chapterId]);
+    return () => {
+      cancelled = true;
+    };
+  }, [novelId, chapterId, localLikedKey, userCommentsKey]);
 
   const handleLike = (commentId: string) => {
     const localLikedKey = `yomiori_liked_${novelId}_${chapterId}`;

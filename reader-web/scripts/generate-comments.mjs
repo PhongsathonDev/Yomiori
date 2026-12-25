@@ -19,11 +19,6 @@ const USERNAMES = [
   'OtakuSoul', 'SweetTooth', 'CaffeineRush', 'ComfyBlanket', 'HeartbeatRhythm'
 ];
 
-const BADGES = [
-  'แฟนคลับรุ่นพี่', 'ทีมเมอิ', 'กองอวยตัวเอก', 'สายฟินขอบเตียง', 'โอตาคุยามดึก',
-  'ตัวแทนหมู่บ้าน', 'ผู้สังเกตการณ์', 'คนชอบความฟิน', 'ทีมพี่สาว', 'สายฮีลใจ'
-];
-
 // Specific bespoke comments for key chapters
 const BESPOKE_COMMENTS = {
   0: [

@@ -11,6 +11,10 @@ coverage/
 # Repository material that is not part of the Android build.
 novels_source/
 reader-web/
+reader-mobile/src/data/novels/*/chapters/*
+!reader-mobile/src/data/novels/kyudo-senpai/chapters/ch-01.json
+!reader-mobile/src/data/novels/black-cat-hangout/chapters/
+!reader-mobile/src/data/novels/black-cat-hangout/chapters/**
 .conversion/
 docs/
 .wayfinder/

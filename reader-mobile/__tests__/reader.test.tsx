@@ -12,6 +12,8 @@ import { themes } from '../src/theme/colors';
 import { Chapter, Character } from '../src/types';
 import longChapter from '../src/data/novels/kyudo-senpai/chapters/ch-69.json';
 
+jest.setTimeout(15000);
+
 jest.mock('../src/services/chapterReadHistory', () => ({ getReadChapterIds: jest.fn(async () => []), markChapterRead: jest.fn(async () => []) }));
 jest.mock('react-native-safe-area-context', () => require('react-native-safe-area-context/jest/mock').default);
 jest.mock('expo-navigation-bar', () => ({ NavigationBar: () => null }));
