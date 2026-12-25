@@ -1,0 +1,601 @@
+{
+  "version": 1,
+  "scope": "partial",
+  "novelId": "kyudo-senpai",
+  "sourceCount": 74,
+  "upstreamCount": 74,
+  "entries": [
+    {
+      "sourceId": "legacy-6722f155a0815d5c",
+      "file": "Ch.00_รูปนิยาย_ภาพประกอบ.md",
+      "chapterNo": "00",
+      "outputId": "ch-00",
+      "sourceSha256": "c17b73c1adedf1bb8c64604512d15a2c6a3c9d45c354ebc6790b7becaafaebc1",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-10e178147f7ee7a0",
+      "file": "Ch_01_อีเวนต์หายากกลางดึก ①.md",
+      "chapterNo": "01",
+      "outputId": "ch-01",
+      "sourceSha256": "f0b831289ae267f7d1a818cb9e49ef566d95447029c47f7a29d4fd9288f51ecc",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-488a7f80174ed928",
+      "file": "Ch_02_อีเวนต์หายากกลางดึก ②.md",
+      "chapterNo": "02",
+      "outputId": "ch-02",
+      "sourceSha256": "289a3fd0c0034d50a7bc922706a0bf95bc69a86a38dee61f9d183909a15f0f47",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-6b5aa6b34bfe3167",
+      "file": "Ch_03_อีเวนต์หายากกลางดึก ③.md",
+      "chapterNo": "03",
+      "outputId": "ch-03",
+      "sourceSha256": "eba55b624d3b7b5aa37d842e54e1996ef27e672a19ad34231ba0c85fd86179e8",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-ea52a853cb76985a",
+      "file": "Ch_04_อีเวนต์ทั่วไปในชีวิตประจำวัน.md",
+      "chapterNo": "04",
+      "outputId": "ch-04",
+      "sourceSha256": "d157589c5ef709fef8f8f8221cb53b6bc1ff85a096e9f67b1957dab8bed84882",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-5600394f5e082069",
+      "file": "Ch_05_การปรึกษาและการปรึกษา.md",
+      "chapterNo": "05",
+      "outputId": "ch-05",
+      "sourceSha256": "a36f1281128b2d56401a76becf061f4b5cb57a113f0695617da85746d9e69644",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-9a35ba252c325601",
+      "file": "Ch_06_คำแนะนำสัญญาชั่วคราว.md",
+      "chapterNo": "06",
+      "outputId": "ch-06",
+      "sourceSha256": "9da8aef1382091b7969e4067d49ccc2ca4ab5ca0f822159b7c40c0d2cb24041d",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-83e0d1464ec03053",
+      "file": "Ch_07_เจริญรอยตามตารางเวลา ①.md",
+      "chapterNo": "07",
+      "outputId": "ch-07",
+      "sourceSha256": "106e6365e3ffea9d3ebad9b057621d794aa4c08e40569f4455508c61df99c126",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-f37cf332e0d770ae",
+      "file": "Ch_08_เจริญรอยตามตารางเวลา ②.md",
+      "chapterNo": "08",
+      "outputId": "ch-08",
+      "sourceSha256": "4501128375d63f611c5f30143d5b2e9326d0ca8a4ae8f383714c3b5df46845c1",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-0b8b1dbe9ff687f3",
+      "file": "Ch_09_เสียงหัวใจที่เต้นรัวนี้.md",
+      "chapterNo": "09",
+      "outputId": "ch-09",
+      "sourceSha256": "7887c754344ce502d3e902b55d8922c33b2a5c3d6677cf15f6f5a100d26a868d",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-f0d8c0b35ad5c8f7",
+      "file": "Ch_10_คอร์สผ่อนคลายสุดพิเศษ.md",
+      "chapterNo": "10",
+      "outputId": "ch-10",
+      "sourceSha256": "7f6de7408598c23172950697f76c2f839f2623d308b129eba359d617ab5d8046",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-d7b53e4b69f6fc10",
+      "file": "Ch_11_วาตานูกิ ริโนะ อยากจะสงบใจ!.md",
+      "chapterNo": "11",
+      "outputId": "ch-11",
+      "sourceSha256": "a9c2cfc875624a53a1ee91da2201c0fcb0c873ac3e4bc6c0898120fcebed5650",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-77083008cc8406ed",
+      "file": "Ch_12_บอสกลางประเภทที่ถ้าชินแล้วจะล้มได้โดยไม่เจ็บตัว.md",
+      "chapterNo": "12",
+      "outputId": "ch-12",
+      "sourceSha256": "ede587cbaecd8778765d322ef29f4f326e7e6e7c473c67b399d239fbbfdeed51",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-ec578cbeb32fe760",
+      "file": "Ch_13_ช่วงเวลาที่เรียกว่าการประชุม.md",
+      "chapterNo": "13",
+      "outputId": "ch-13",
+      "sourceSha256": "e2f0d474e14335cdfbcace01fb29321f8f20436cc71541c2e7586ee55784b063",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-d051b118da15840b",
+      "file": "Ch_14_ช่วงเวลาที่เรียกว่าเมฆครึ้ม.md",
+      "chapterNo": "14",
+      "outputId": "ch-14",
+      "sourceSha256": "4ceee23fdc46099bef835255aa08ad29a0d8b0330809425691fe90c8942d669f",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-c9ecd7db4885e474",
+      "file": "Ch_15_(ค่อยๆ ถลำลึกในห้องของเธอ).md",
+      "chapterNo": "15",
+      "outputId": "ch-15",
+      "sourceSha256": "b92205f95b04e208ffd8d48082270bd851e862da647cebccb30fd9832f497ae3",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-50876f8fb05a6192",
+      "file": "Ch_16_รุ่นพี่วาตานูกิ 《ร่างที่สอง》 ค่อนข้างใจกล้าเอาเรื่อง.md",
+      "chapterNo": "16",
+      "outputId": "ch-16",
+      "sourceSha256": "bdb48437551b06eca57a3d7f5b5cab41dc9d411b294ec9d839ea0f622dec06b6",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-c6035bc7b312dcea",
+      "file": "Ch_17_น้องสาวของรุ่นพี่เป็นพวกอันตรายเอาเรื่อง.md",
+      "chapterNo": "17",
+      "outputId": "ch-17",
+      "sourceSha256": "2f71959a2c83cb8234136af18e1059cf34509b207e1fab668ac76b3765003436",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-5d54f4c6cd006bc2",
+      "file": "Ch_18_ปรึกษาเรื่องความรักหรือหาทางเลี่ยงกฎกันแน่.md",
+      "chapterNo": "18",
+      "outputId": "ch-18",
+      "sourceSha256": "1b29929607bb0d7ab66d2e8a53775678c45dbc75cc7d1bb79f1bfcd3ce88a1f4",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-1f8fb48cc053bb79",
+      "file": "Ch_19_จากมื้ออาหารอันแสนสงบสุขพลิกผันสู่ความวุ่นวาย.md",
+      "chapterNo": "19",
+      "outputId": "ch-19",
+      "sourceSha256": "8f315083d22b3b4cafe3a771adde348740a1a279655bfdc654d72f6e4c4a04d4",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-6002c2a8838ebb4d",
+      "file": "Ch_20_ช่วงเวลาที่เรียกว่าการประชุม (ครั้งที่สอง).md",
+      "chapterNo": "20",
+      "outputId": "ch-20",
+      "sourceSha256": "081a5558794c14d680f3ecd7764de39a97c15165ea954eefde4cf233328f80cc",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-c1058b0cca87ab9b",
+      "file": "Ch_21_ข้อมูลอัปเดต_ ปลดล็อกเปิดเสรีความรักเรียบร้อยแล้ว.md",
+      "chapterNo": "21",
+      "outputId": "ch-21",
+      "sourceSha256": "f5534a7a82ddc7d7140b9ff27d118ed8d2515c3b0423eb911e21ecdc7980afa0",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-f0a865e50d86b963",
+      "file": "Ch_22_วาตานูกิ ริโนะ นอนไม่หลับ!.md",
+      "chapterNo": "22",
+      "outputId": "ch-22",
+      "sourceSha256": "c149e25f4b5dbf248a1dfe2a7fe2ee2c1d04bdf5645b222469b70f0b44878e41",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-894d3f19ae18a0e2",
+      "file": "Ch_23_การรุกและรับของยอดนักสืบจอมปลอมและผู้ต้องหาจอมปลอม.md",
+      "chapterNo": "23",
+      "outputId": "ch-23",
+      "sourceSha256": "081e8e55d30b186948e6f987c0d6bb45c1cd5b55b114267979045d1659b651e3",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-b08cd35d7c044229",
+      "file": "Ch_24_※หลังจากนี้หน้าแดงแจ๋สุดๆ.md",
+      "chapterNo": "24",
+      "outputId": "ch-24",
+      "sourceSha256": "6d46ac4b4cc5c43f9f16b368eda112708d11fff76c128b7efde3e156903c56cf",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-5e8966d27e07b49c",
+      "file": "Ch_25_ยอมรับนายในฐานะคู่ปรับ.md",
+      "chapterNo": "25",
+      "outputId": "ch-25",
+      "sourceSha256": "6d598f3712c9b13d5857ac522bfd3c7d3cf9032be6302cdd985f2538163415ac",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-141d63ee4f36248a",
+      "file": "Ch_26_บ่ายวันหยุดอันหวานละมุนและแฝงความขมขื่น ①.md",
+      "chapterNo": "26",
+      "outputId": "ch-26",
+      "sourceSha256": "3b72f664963f2171cf8d27b611a2493950ddf874d45ed98eef21e171eb542adc",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-660834cc03433fdc",
+      "file": "Ch_27_บ่ายวันหยุดอันหวานละมุนและแฝงความขมขื่น ②.md",
+      "chapterNo": "27",
+      "outputId": "ch-27",
+      "sourceSha256": "62a00e951a9a87260251558c24e1c3b19f7c6c99b3e5d9d6a81c9af661550ff3",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-04b8302bfe5df41c",
+      "file": "Ch_28_บทสรุปของการผลัดวันประกันพรุ่งและข้อเสนออันทรงพลัง.md",
+      "chapterNo": "28",
+      "outputId": "ch-28",
+      "sourceSha256": "411f00242256b73ed7e017ab9df7e49ff4ec0f5924531766c58880b0e42867e3",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-960eef8b60c7638a",
+      "file": "Ch_29_การนัดพบสุดรุกต้อน.md",
+      "chapterNo": "29",
+      "outputId": "ch-29",
+      "sourceSha256": "4f9b2b04788bb560f419c8eadad379a44cf82383aff1c9ca79dc6fa468052030",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-3534cd00d934bd3d",
+      "file": "Ch_30_เพราะมีเธออยู่ถึงก้าวออกไปได้.md",
+      "chapterNo": "30",
+      "outputId": "ch-30",
+      "sourceSha256": "bc2d6735ddcf5d03bd44aff89775ac41ca499ef6f8a1459d791bcfa24b1a72f4",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-e26eb0d49f9691f7",
+      "file": "Ch_31_ความทรงจำที่ไม่อาจลืมเลือนไปตลอดกาล.md",
+      "chapterNo": "31",
+      "outputId": "ch-31",
+      "sourceSha256": "de43e052f2923d30f63423acba9748623488b91075cc07dc38a774f7d286d965",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-49cc550fb3c99019",
+      "file": "Ch_32_พักเที่ยงของพวกซ่อนอาการซิสคอน.md",
+      "chapterNo": "32",
+      "outputId": "ch-32",
+      "sourceSha256": "a9799a57bfbe5682f813aaa2fe4f94f81b923dd0fcfc643918f3d060e93e8bd5",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-5b2fe581ce4bdc9d",
+      "file": "Ch_33_คืนก่อนวันชี้ชะตาอันแสนพิเศษนิดหน่อย.md",
+      "chapterNo": "33",
+      "outputId": "ch-33",
+      "sourceSha256": "7d391d05a3ccbf0263ef9829a31a215af0363d0e101b246a2eb4267646fe4128",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-c3c25361cb3bd785",
+      "file": "Ch_34_แผนการย่อมมาคู่กับการด้นสด.md",
+      "chapterNo": "34",
+      "outputId": "ch-34",
+      "sourceSha256": "27a3e6bf45a733475499f29b606e344908ac6e0d4159926324748357ca9d3b86",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-6c96c7b5d4f517ea",
+      "file": "Ch_35_เริ่มจากอธิบายกฎกติจาก่อน☆.md",
+      "chapterNo": "35",
+      "outputId": "ch-35",
+      "sourceSha256": "5eddcd4a86267caec9b921fed92fb69d04446cc6aa29347161f73e27a0327ad7",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-45785e3cc48bf4e1",
+      "file": "Ch_36_คำตอบแบบนั้นใครมันจะไปทายถูกกัน.md",
+      "chapterNo": "36",
+      "outputId": "ch-36",
+      "sourceSha256": "98f01af5b9db8f867c8bef608153bd437afa4761f02b6f8e45c8ac9febd4fdb2",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-c691d0e93c4ec8b5",
+      "file": "Ch_37_ยื่นมือออกไปไขว่คว้าคำตอบที่ไม่เคยรู้จัก.md",
+      "chapterNo": "37",
+      "outputId": "ch-37",
+      "sourceSha256": "edf04ce7a2480211fe4ee0c96f3e05f912b139311cbda5518f6350111d889100",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-0e54154b99a5c777",
+      "file": "Ch_38_ช่วงต่อเวลา.md",
+      "chapterNo": "38",
+      "outputId": "ch-38",
+      "sourceSha256": "1abbd0ce6f6f1aa7708037bc928a2366c6484302379c4b81c4bd5b7f82ed322f",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-ba22f1e726a06ce7",
+      "file": "Ch_39_การโต้ตอบในเช้าอันแสนธรรมดา.md",
+      "chapterNo": "39",
+      "outputId": "ch-39",
+      "sourceSha256": "22d0f0fcdb52f04575de4c032f807591d714fa0db8039a60fd52f1732571dc6d",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-233a201e1cb9282d",
+      "file": "Ch_40_การสรุปเรื่องราวที่ผ่านมา กับงานเทศกาลหลังจากนี้.md",
+      "chapterNo": "40",
+      "outputId": "ch-40",
+      "sourceSha256": "63bc14b2ae24f4cbe2df3a6c5ceb42e782b4d7360bab05cb76810597a6589c94",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-76bb00abb2dece78",
+      "file": "Ch_41_การประชุมงานเทศกาลโรงเรียนนี้สุดยอดไปเลย! (หมวดความชื้น).md",
+      "chapterNo": "41",
+      "outputId": "ch-41",
+      "sourceSha256": "60ca53ba0dbdaaad4600412c299e84deac5ac82193823990c7b71246de458b3e",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-3d45fe54c043b089",
+      "file": "Ch_42_ศัตรูในวันวานคืออะไรนะ.md",
+      "chapterNo": "42",
+      "outputId": "ch-42",
+      "sourceSha256": "f29de07afc2714668209e1d8eff25fd725d976432a8eba513b199b0bf91cfad9",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-53bd61bcb1037b17",
+      "file": "Ch_43_เดตที่บ้านโดยไม่รู้ตัว.md",
+      "chapterNo": "43",
+      "outputId": "ch-43",
+      "sourceSha256": "dfe160b970b763373d55e7c5d9019b8732272b4b933e19c1a03ab7fb2ef2e28d",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-6fd827351201c6e5",
+      "file": "Ch_44_ช่วงเวลาแบ่งกลุ่มอันอบอวลด้วยเจตนาซ่อนเร้น.md",
+      "chapterNo": "44",
+      "outputId": "ch-44",
+      "sourceSha256": "d664848688b190fbf915ae27a51c5fcf942a2fbd72fb95c94eb523aca9c67d6d",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-69de679f9b9f44a4",
+      "file": "Ch_45_มายากลของคุณพี่สาว!.md",
+      "chapterNo": "45",
+      "outputId": "ch-45",
+      "sourceSha256": "2f2bc01a9dc9e943d6fd8a94bf23b44bba336bda51efc6041aac7ff64df32e7a",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-965a80998b79bbbf",
+      "file": "Ch_46_กุญแจสู่ประตูบานซ่อน.md",
+      "chapterNo": "46",
+      "outputId": "ch-46",
+      "sourceSha256": "53b67d0aa126d278602d4305f75adfa352b8ab41c776a4ff4273c884c8f73eb8",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-42a381f6c7aa225d",
+      "file": "Ch_47_มุ่งสู่กลุ่มประชาสัมพันธ์อันสนิทสนม · วันที่ 1 (พาร์ตสงครามข่าวสาร).md",
+      "chapterNo": "47",
+      "outputId": "ch-47",
+      "sourceSha256": "f145fcd3dfedb965fdf2f0ffd7450a6dec0fbf47c596640e34856cf842e8320f",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-40d727f7e636b2da",
+      "file": "Ch_48_วาตานูกิ ริโนะ อยากเป็นฝ่ายรุกให้มากกว่านี้!.md",
+      "chapterNo": "48",
+      "outputId": "ch-48",
+      "sourceSha256": "259663ec9455de3ab7823405a46299bd3dcd38618d4e9adbbad201851734b5e4",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-7f67cb764b82900e",
+      "file": "Ch_49_คำเสนอแนะจากสองพี่น้องมึนธรรมชาติ.md",
+      "chapterNo": "49",
+      "outputId": "ch-49",
+      "sourceSha256": "87008b473ffc299ae7141d8697742c7c20e5ff6118237320bb8daab0443d22fd",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-1da6926e0ea6bd59",
+      "file": "Ch_50_มุ่งสู่กลุ่มประชาสัมพันธ์อันสนิทสนม · วันสุดท้าย (พาร์ตยุบกลุ่ม).md",
+      "chapterNo": "50",
+      "outputId": "ch-50",
+      "sourceSha256": "1bdacbcd3c604d70f7095650741572cec5445f0d1e27bbe803fea398ca8689fd",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-0c00a5f6ec1509a2",
+      "file": "Ch_51_เปลี่ยนให้กลายเป็นคืนอันแสนพิเศษไปเลยนะ ①.md",
+      "chapterNo": "51",
+      "outputId": "ch-51",
+      "sourceSha256": "926ac54d323d53f7770a6853e7ac675cca6a86fad80acdcab60462b7cfbfde85",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-04bb3af61ac5cb08",
+      "file": "Ch_52_เปลี่ยนให้กลายเป็นคืนอันแสนพิเศษไปเลยนะ ②.md",
+      "chapterNo": "52",
+      "outputId": "ch-52",
+      "sourceSha256": "de53b3dc8e1a899ffa5c860856f2c0421f60388efc4fd82873f71885bbea9a99",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-b6f95c268f9ca685",
+      "file": "Ch_53_ก้าวออกจากเงามืด.md",
+      "chapterNo": "53",
+      "outputId": "ch-53",
+      "sourceSha256": "1ba047b9954712a0528d06609eac06683c1ffed5fd448f4e3bfbe5ce416a9468",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-1ea12a5d3bc1e8e6",
+      "file": "Ch_54_หมายเลขหลังเสื้อคือ 0 สมเป็นเธอแล้ว โคตรเท่เลยแฮะ.md",
+      "chapterNo": "54",
+      "outputId": "ch-54",
+      "sourceSha256": "17a8f737302ae9fc6c6b5ecfd0ba8eccbbc18096613a38e841bf3fe9d068554d",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-e3723f0d6d371169",
+      "file": "Ch_55_ระเบียงทางเดินของพวกรุ่นพี่ให้อารมณ์เหมือนอยู่คนละโลกเลยเนอะ.md",
+      "chapterNo": "55",
+      "outputId": "ch-55",
+      "sourceSha256": "b49dce50dc895db32a980176e7a5fde43f00817d17368afe3ab12ae0f1f9c470",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-f1d3d340a504ea75",
+      "file": "Ch_56_และอดีตที่ถูกเอ่ยถึง.md",
+      "chapterNo": "56",
+      "outputId": "ch-56",
+      "sourceSha256": "a8aa7c2e5ca9d581774fdbb561f2ee037b9e2708e652d6f4e313fc74cfb12d25",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-085bc133a08f4679",
+      "file": "Ch_57_ภารกิจ_ รับมือรุ่นพี่ผู้แสนขี้เกียจกันเถอะ!.md",
+      "chapterNo": "57",
+      "outputId": "ch-57",
+      "sourceSha256": "814b5031fd531fb4ca344418d3c131b9b857002fff22ac93878630fd965f6e5b",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-6071dc4a31ff1742",
+      "file": "Ch_58_ลางสังหรณ์งานเทศกาลอย่างที่ไม่เคยมีมาก่อน...!.md",
+      "chapterNo": "58",
+      "outputId": "ch-58",
+      "sourceSha256": "afe9d5c8de86ef68511f0a6b894795755a531445ed93e571345179ab8a0c5904",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-9c1b51a329be08b5",
+      "file": "Ch_59_คาเฟ่เชียร์ ในที่สุดก็เปิดทำการแล้วครับ.md",
+      "chapterNo": "59",
+      "outputId": "ch-59",
+      "sourceSha256": "845cecf82e459b9b2513ef1ec9ac9cc07ed3bc0b4ad1683e627dad03961254a7",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-08dbb1cb76a4e41c",
+      "file": "Ch_60_โชว์มายากลโปรโมตของอาเมโมโตะ โทยะ.md",
+      "chapterNo": "60",
+      "outputId": "ch-60",
+      "sourceSha256": "2b623abfb5d343973f533aa80022db3f82ea3bda6cc11d4f97a2db05efa950cf",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-00846b59aa382121",
+      "file": "Ch_61_สิ่งที่เรียกว่าเดตงานเทศกาลโรงเรียน.md",
+      "chapterNo": "61",
+      "outputId": "ch-61",
+      "sourceSha256": "c4600427f7e452894888ecf357c1eec310d3317fb3c088253c21c5a3517cdefc",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-4a2dbccd47f1aef4",
+      "file": "Ch_62_งานฉลองกลางเทศกาลที่ไม่อาจหลีกเลี่ยง.md",
+      "chapterNo": "62",
+      "outputId": "ch-62",
+      "sourceSha256": "2c8a2dbaf833f24f05ab8c02950d8dbb80d1d6a2e1b3a04286585de6a77788e7",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-f9f8477bfb258519",
+      "file": "Ch_63_ชูสองนิ้วแห่งชัยชนะ.md",
+      "chapterNo": "63",
+      "outputId": "ch-63",
+      "sourceSha256": "6e904784eb74c2c0f8c2dfd7495b5842c083b285bf2be0cbf1db74212c3c71d3",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-b4ae30be6d38a00a",
+      "file": "Ch_64_การสารภาพของเด็กสาวผู้ชาญฉลาด.md",
+      "chapterNo": "64",
+      "outputId": "ch-64",
+      "sourceSha256": "4cc45011bd2dccfb15c63de1922cae0c79d26339d2fbc5fca8fa097c7f00014a",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-4c80cd3e3a55378e",
+      "file": "Ch_65_วาตานูกิ ริโนะ อยากจะทบทวนตัวเอง!.md",
+      "chapterNo": "65",
+      "outputId": "ch-65",
+      "sourceSha256": "6294bc2b478806d80fca82201ffe1742b6a6c32620aea73cc2795d5d23b5a0dd",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-7e16373244287df1",
+      "file": "Ch_66_แฟรี่แห่งซุ้มโยนห่วง.md",
+      "chapterNo": "66",
+      "outputId": "ch-66",
+      "sourceSha256": "417624946e59cbaa8fe096d6331bae00f1ffbd4c87e8e1511a5db1a07041e4cc",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-a9a90331e9bdd250",
+      "file": "Ch_67_นั่นคือจุดเริ่มต้นของความสัมพันธ์ครั้งใหม่.md",
+      "chapterNo": "67",
+      "outputId": "ch-67",
+      "sourceSha256": "7a1f42d4a507014439e150bbcaad4b1be241341fbd8291536cfe0443c017485b",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-4a3a54dfb53c3872",
+      "file": "Ch_68_กลับสู่ชีวิตประจำวัน ก่อนจะถึงตอนนั้น ①.md",
+      "chapterNo": "68",
+      "outputId": "ch-68",
+      "sourceSha256": "fa62abee4a3181cad5cdef443b062b5ed606e87347ed1059cfdab36389c3d310",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-d685b6b20d262e9d",
+      "file": "Ch_69_กลับสู่ชีวิตประจำวัน ก่อนจะถึงตอนนั้น ②.md",
+      "chapterNo": "69",
+      "outputId": "ch-69",
+      "sourceSha256": "005f0667e00058f646172061c36cf76a06d091a9f6e45921dcc6fa72c5ae3374",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-0e8861416ccd3805",
+      "file": "Ch_70_กลับสู่ชีวิตประจำวัน ก่อนจะถึงตอนนั้น ③.md",
+      "chapterNo": "70",
+      "outputId": "ch-70",
+      "sourceSha256": "54bf880c705e19eb3ad7357cf58817d86272ea5240b9b12d8b4e59c6022923c3",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-bbc46849ec2955af",
+      "file": "Ch_71_วาตานูกิ ริโนะ อยากจะอยู่ข้างๆ!.md",
+      "chapterNo": "71",
+      "outputId": "ch-71",
+      "sourceSha256": "cb643e5fa032ed6f8b89d1b115651c0d7e0aef8943075ea24555b29d18139a66",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-9ecba6c6f28cd1ce",
+      "file": "Ch_72_บทส่งท้าย สู่สถานที่ที่มีแสงแดดส่องถึง.md",
+      "chapterNo": "72",
+      "outputId": "ch-72",
+      "sourceSha256": "c013358b8e4fc0aa98fdacc94b9021e82d284acbdb043a53a92396b6b2bf543b",
+      "status": "pending"
+    },
+    {
+      "sourceId": "legacy-1bbe5af5653662a8",
+      "file": "Ch_73_ม้านั่งตัวเดิมกับระยะห่างที่เปลี่ยนไปอย่างไม่ทันตั้งตัว.md",
+      "chapterNo": "73",
+      "outputId": "ch-73",
+      "sourceSha256": "effed0a29089902a0197156a40479e73ec76d16b8eb92a956dc25ec9db1c1091",
+      "status": "verified"
+    }
+  ]
+}
