@@ -72,6 +72,33 @@ import chapter70 from './ch-70.json';
 import chapter71 from './ch-71.json';
 import chapter72 from './ch-72.json';
 import chapter73 from './ch-73.json';
+import chapter74 from './ch-74.json';
+import chapter75 from './ch-75.json';
+import chapter76 from './ch-76.json';
+import chapter77 from './ch-77.json';
+import chapter78 from './ch-78.json';
+import chapter79 from './ch-79.json';
+import chapter80 from './ch-80.json';
+import chapter81 from './ch-81.json';
+import chapter82 from './ch-82.json';
+import chapter83 from './ch-83.json';
+import chapter84 from './ch-84.json';
+import chapter85 from './ch-85.json';
+import chapter86 from './ch-86.json';
+import chapter87 from './ch-87.json';
+import chapter88 from './ch-88.json';
+import chapter89 from './ch-89.json';
+import chapter90 from './ch-90.json';
+import chapter91 from './ch-91.json';
+import chapter92 from './ch-92.json';
+import chapter93 from './ch-93.json';
+import chapter94 from './ch-94.json';
+import chapter95 from './ch-95.json';
+import chapter96 from './ch-96.json';
+import chapter97 from './ch-97.json';
+import chapter98 from './ch-98.json';
+import chapter99 from './ch-99.json';
+import chapter100 from './ch-100.json';
 import type { Chapter } from '../../../../types';
 
 export const kyudoChapters: Chapter[] = [
@@ -149,4 +176,31 @@ export const kyudoChapters: Chapter[] = [
   chapter71 as Chapter,
   chapter72 as Chapter,
   chapter73 as Chapter,
+  chapter74 as Chapter,
+  chapter75 as Chapter,
+  chapter76 as Chapter,
+  chapter77 as Chapter,
+  chapter78 as Chapter,
+  chapter79 as Chapter,
+  chapter80 as Chapter,
+  chapter81 as Chapter,
+  chapter82 as Chapter,
+  chapter83 as Chapter,
+  chapter84 as Chapter,
+  chapter85 as Chapter,
+  chapter86 as Chapter,
+  chapter87 as Chapter,
+  chapter88 as Chapter,
+  chapter89 as Chapter,
+  chapter90 as Chapter,
+  chapter91 as Chapter,
+  chapter92 as Chapter,
+  chapter93 as Chapter,
+  chapter94 as Chapter,
+  chapter95 as Chapter,
+  chapter96 as Chapter,
+  chapter97 as Chapter,
+  chapter98 as Chapter,
+  chapter99 as Chapter,
+  chapter100 as Chapter,
 ];
