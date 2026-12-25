@@ -135,6 +135,9 @@ export function verifyContent(markdown, chapter, options = {}) {
   return source;
 }
 
+export const isPureNarration = text =>
+  typeof text === 'string' && text.length > 0 && !/[“”"「」『』]/.test(text) && !/^'|'$|^[^:\n]{1,80}:\s/.test(text);
+
 // AI supplies spans/classifications only. The prose always comes from the source.
 export function buildChapter(markdown, mapping, characters, metadata, imagePaths = {}) {
   invariant(mapping.sourceSha256 === hash(markdown), 'Stale mapping: source hash changed');

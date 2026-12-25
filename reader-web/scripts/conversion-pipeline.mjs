@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { execFileSync } from 'node:child_process';
-import { hash, readJson, fileHash, jsonHash, safeId, inside, invariant, writeJson, atomicWrite, parseSource, validateRoster, validateStructure, buildChapter } from './conversion-core.mjs';
+import { hash, readJson, fileHash, jsonHash, safeId, inside, invariant, writeJson, atomicWrite, parseSource, validateRoster, validateStructure, buildChapter, isPureNarration } from './conversion-core.mjs';
 import { isGrandfatheredSource, recordSourceReview, requireSourceReview, warnOnShortSource } from './conversion-source-review.mjs';
 
 export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -38,7 +38,7 @@ export function context(root, novelId) {
   invariant(!registry || same(entries.map(e => e.file).sort(), [...rawFiles].sort()), `Registry/files differ: ${novelId}`);
   const ids = new Set(), files = new Set();
   const sources = entries.map(entry => {
-    const sourceId = String(entry.chapterId);
+    const sourceId = String(entry.sourceId ?? entry.chapterId);
     invariant(safeId(sourceId) && !ids.has(sourceId), 'Invalid/duplicate source chapter ID'); ids.add(sourceId);
     invariant(/^\d+(?:\.\d+)?$/.test(String(entry.chapterNo)), 'Invalid source chapter number');
     invariant(path.basename(entry.file) === entry.file && !files.has(entry.file), 'Invalid/duplicate source filename'); files.add(entry.file);
@@ -68,7 +68,7 @@ export function fingerprint(ctx, filename) {
     web: fileHash(path.join(ctx.web, 'chapters', filename)),
     mobile: fileHash(path.join(ctx.mobile, 'chapters', filename)),
     sourceFile: source.file, source: source.sourceSha256,
-    registryEntry: ctx.registry ? jsonHash(ctx.registry.chapters.find(e => String(e.chapterId) === source.sourceId)) : null,
+    registryEntry: ctx.registry ? jsonHash(ctx.registry.chapters.find(e => String(e.sourceId ?? e.chapterId) === source.sourceId)) : null,
     roster: jsonHash(ctx.characters), novelTitle: ctx.novel.title,
   };
 }
@@ -127,7 +127,7 @@ function writeIndex(ctx, app) {
 
 const receiptPath = (ctx, id) => path.join(ctx.stateDir, 'receipts', `${id}.json`);
 const mapPath = (ctx, id) => path.join(ctx.stateDir, 'maps', `${id}.json`);
-const entryHash = (ctx, source) => jsonHash(ctx.registry?.chapters.find(e => String(e.chapterId) === source.sourceId) ?? { file: source.file, chapterNo: source.chapterNo });
+const entryHash = (ctx, source) => jsonHash(ctx.registry?.chapters.find(e => String(e.sourceId ?? e.chapterId) === source.sourceId) ?? { file: source.file, chapterNo: source.chapterNo });
 function metadata(ctx, source) {
   const parsed = parseSource(fs.readFileSync(source.sourcePath, 'utf8'));
   if (ctx.registry) {
@@ -163,7 +163,13 @@ export function prepare(ctx, { partial = false, warn } = {}) {
     if (warning) warn(`Source ${warning.sourceId} (${warning.file}) has ${warning.textChars} text characters and ${warning.illustrationCount} images; compare the complete chapter with upstream before mapping`);
     if (!hasMap) {
       const tokens = parsed.tokens.filter(t => t.type === 'text');
-      writeJson(mapFile, { sourceSha256: source.sourceSha256, tokens: tokens.map(t => ({ id: t.id, segments: [] })) });
+      writeJson(mapFile, {
+        sourceSha256: source.sourceSha256,
+        tokens: tokens.map(t => ({
+          id: t.id,
+          segments: isPureNarration(t.text) ? [{ start: 0, end: t.text.length, type: 'narration' }] : [],
+        })),
+      });
     }
   }
   writeJson(file, plan);
@@ -196,14 +202,29 @@ export function checkCertified(ctx, filename, receipt) {
   return source;
 }
 
-export function apply(ctx, selectedSourceId) {
+function isMappingComplete(file) {
+  if (!fs.existsSync(file)) return false;
+  try {
+    const mapping = readJson(file);
+    return Array.isArray(mapping.tokens) && mapping.tokens.every(t => Array.isArray(t.segments) && t.segments.length > 0);
+  } catch { return false; }
+}
+
+export function apply(ctx, selectedSourceId, { readyOnly = false } = {}) {
   const planFile = path.join(ctx.stateDir, 'plan.json');
   const plan = fs.existsSync(planFile) ? readJson(planFile) : prepare(ctx);
   validatePlan(ctx, plan);
-  if (selectedSourceId) invariant(ctx.sources.some(s => s.sourceId === selectedSourceId), 'Unknown source ID');
-  for (const entry of plan.entries.filter(e => !selectedSourceId || e.sourceId === selectedSourceId)) {
+  const selectedIds = Array.isArray(selectedSourceId)
+    ? selectedSourceId
+    : selectedSourceId ? [selectedSourceId] : null;
+  if (selectedIds) {
+    for (const id of selectedIds) invariant(ctx.sources.some(s => s.sourceId === id), `Unknown source ID: ${id}`);
+  }
+  const selectedSet = selectedIds ? new Set(selectedIds) : null;
+  for (const entry of plan.entries.filter(e => !selectedSet || selectedSet.has(e.sourceId))) {
     const source = ctx.sources.find(s => s.sourceId === entry.sourceId);
     if (entry.status === 'excluded') continue;
+    if (readyOnly && !isMappingComplete(mapPath(ctx, source.sourceId))) continue;
     try {
       const oldReceipt = receiptPath(ctx, source.outputId);
       let previous;
@@ -294,7 +315,7 @@ export function audit(root, { novelId, complete = false, baseline = true, baseli
 }
 
 export async function runCLI(args = process.argv.slice(2), root = repoRoot) {
-  const { positionals, values } = parseArgs({ args, allowPositionals: true, options: { novel: { type: 'string' }, 'source-id': { type: 'string' }, 'source-sha': { type: 'string' }, reference: { type: 'string' }, 'reviewed-by': { type: 'string' }, complete: { type: 'boolean' }, partial: { type: 'boolean' }, reason: { type: 'string' } } });
+  const { positionals, values } = parseArgs({ args, allowPositionals: true, options: { novel: { type: 'string' }, 'source-id': { type: 'string' }, 'source-ids': { type: 'string' }, 'source-sha': { type: 'string' }, reference: { type: 'string' }, 'reviewed-by': { type: 'string' }, complete: { type: 'boolean' }, partial: { type: 'boolean' }, ready: { type: 'boolean' }, reason: { type: 'string' } } });
   const command = positionals[0];
   invariant(positionals.length === 1 && ['prepare', 'inspect', 'source-review', 'apply', 'status', 'audit', 'exclude'].includes(command), 'Use conversion <prepare|inspect|source-review|apply|status|audit|exclude> --novel <id> [--source-id <id>] [--complete]');
   if (command === 'audit') {
@@ -328,9 +349,12 @@ export async function runCLI(args = process.argv.slice(2), root = repoRoot) {
     entry.status = 'excluded'; entry.reason = values.reason; writeJson(planFile, plan); return plan;
   }
   if (command === 'apply') {
-    const plan = apply(ctx, values['source-id']);
+    const batchIds = values['source-ids'] ? values['source-ids'].split(',').map(s => s.trim()).filter(Boolean) : null;
+    const targetIds = batchIds ?? values['source-id'];
+    const targetSet = batchIds ? new Set(batchIds) : values['source-id'] ? new Set([values['source-id']]) : null;
+    const plan = apply(ctx, targetIds, { readyOnly: Boolean(values.ready) });
     console.log(JSON.stringify(plan, null, 2));
-    invariant(!plan.entries.some(e => e.status === 'blocked' && (!values['source-id'] || e.sourceId === values['source-id'])), 'Some requested chapters are blocked; existing verified checkpoints are preserved'); return plan;
+    invariant(!plan.entries.some(e => e.status === 'blocked' && (!targetSet || targetSet.has(e.sourceId))), 'Some requested chapters are blocked; existing verified checkpoints are preserved'); return plan;
   }
   const report = audit(root, { novelId: ctx.novelId });
   console.log(`Total raw chapters found: ${ctx.sources.length}\nVerified: ${report.verified}\nLegacy (unverified): ${report.legacyUnverified}\nPending: ${report.pending}\nExcluded: ${report.excluded}`);

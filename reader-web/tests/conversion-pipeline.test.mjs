@@ -415,3 +415,43 @@ test('HTTP 200 alone cannot pass CDN verification with old content or an old rel
   await assert.rejects(verifyRelease(dist, 'https://example.com/', { attempts: 1, fetchImpl: async url => url.pathname.endsWith('release.json') ? Response.json(release) : new Response('old') }), /checksum/);
   await assert.rejects(verifyRelease(dist, 'https://example.com/', { attempts: 1, fetchImpl: async () => Response.json({ ...release, commit: 'old' }) }), /different commit/);
 });
+
+test('prepare auto-prefills pure narration tokens while keeping quoted tokens empty for review', t => {
+  const ctx = fixture(t, ['Pure narration paragraph.\n\n“Quoted dialogue.”\n\nAnother plain line.']).ctx();
+  prepare(ctx);
+  const map = readJson(path.join(ctx.stateDir, 'maps', '100.json'));
+  assert.equal(map.tokens.length, 3);
+  assert.deepEqual(map.tokens[0].segments, [{ start: 0, end: 'Pure narration paragraph.'.length, type: 'narration' }]);
+  assert.deepEqual(map.tokens[1].segments, []);
+  assert.deepEqual(map.tokens[2].segments, [{ start: 0, end: 'Another plain line.'.length, type: 'narration' }]);
+});
+
+test('apply supports --source-ids batching and --ready mode without blocking unfinished maps', async t => {
+  const f = fixture(t, ['Plain first chapter.', 'Has “quote” still unmapped.', 'Plain third chapter.']);
+  const ctx = f.ctx();
+  prepare(ctx);
+  for (const entry of ctx.sources) seedSourceReview(ctx, entry);
+  // Chapters 1 and 3 are pure narration (auto-prefilled by prepare); chapter 2 has an unmapped quote.
+  const readyPlan = await runCLI(['apply', '--novel', 'test', '--ready'], f.directory);
+  assert.deepEqual(readyPlan.entries.map(e => e.status), ['verified', 'pending', 'verified']);
+  // Batch --source-ids applies explicit subset after mapping chapter 2.
+  writeMapping(ctx, ctx.sources[1]);
+  const batchPlan = await runCLI(['apply', '--novel', 'test', '--source-ids', '100,101'], f.directory);
+  assert.deepEqual(batchPlan.entries.map(e => e.status), ['verified', 'verified', 'verified']);
+});
+
+test('source-agnostic string sourceId works in _source.json without numeric Nekopost chapterId', t => {
+  const f = fixture(t, ['Plain manual chapter.']);
+  const registryPath = path.join(f.directory, 'novels_source/test/_source.json');
+  const registry = readJson(registryPath);
+  registry.source = 'manual';
+  registry.sourceId = 'manual-test';
+  registry.chapters = [{ sourceId: 'manual-01', chapterNo: '1', chapterName: 'Test', file: 'Ch_1_Test.md', images: [] }];
+  writeJson(registryPath, registry);
+  const ctx = f.ctx();
+  assert.equal(ctx.sources[0].sourceId, 'manual-01');
+  prepare(ctx);
+  seedSourceReview(ctx, ctx.sources[0]);
+  const plan = apply(ctx, ['manual-01']);
+  assert.equal(plan.entries[0].status, 'verified');
+});

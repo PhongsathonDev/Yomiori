@@ -156,15 +156,10 @@ export async function getAvailableChapterList(novelId: string, preferCache = fal
     for (const bundled of blackCatChapters as Chapter[]) {
       if (!ids.has(bundled.id)) available.push({ id: bundled.id, novelId, chapterNumber: bundled.chapterNumber, title: bundled.title });
     }
-  }
-  // Keep the established catalog fallback while also recovering saved chapters
-  // outside that range. Unknown recovered novels list only actual saved files.
-  if (!manifest && available.length === 0 && (bundledNovels as Novel[]).some(novel => novel.id === novelId)) {
-    // Legacy bundled catalogs only. Novels without converted chapters (for example
-    // the makeine skeleton) must stay empty instead of inventing a first chapter.
-    const count = novelId === 'kyudo-senpai' ? 25 : novelId === 'boyish-friend' ? 14 : 0;
-    for (let number = 1; number <= count; number++) {
-      available.push({ id: `ch-${String(number).padStart(2, '0')}`, novelId, chapterNumber: number, title: `ตอนที่ ${number}` });
+  } else {
+    const starter = getBundledChapter(novelId, 'ch-01');
+    if (starter && !available.some(chapter => chapter.id === starter.id)) {
+      available.push({ id: starter.id, novelId, chapterNumber: starter.chapterNumber, title: starter.title });
     }
   }
   for (const chapter of saved?.chapters ?? []) {

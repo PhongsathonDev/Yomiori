@@ -124,6 +124,8 @@ npm --prefix reader-web run conversion -- prepare --novel <novel-id>
 - เริ่มแผนทั้งเรื่องแล้ว CI จะหยุดจนทุก source ผ่าน หรือมีรายการยกเว้นที่ผู้ใช้กำหนดพร้อมเหตุผล
 - งานเฉพาะบางตอนเท่านั้นที่ใช้ `prepare --novel <novel-id> --partial`
 - `prepare` ซ้ำไม่เขียนทับ mapping เก่า หากต้นฉบับเปลี่ยนให้ inspect และทบทวน mapping ใหม่
+- `prepare` เติม segment `narration` อัตโนมัติเฉพาะย่อหน้าบรรยายล้วนที่ไม่มีเครื่องหมายคำพูดหรือรูปแบบบทสนทนา ย่อหน้าที่มีคำพูดยังเว้นว่างเพื่อให้ AI ตรวจบริบทและระบุผู้พูดครบตามเดิม
+- สำหรับต้นฉบับนอกเหนือจาก Nekopost (เช่นไฟล์ `.md`/`.txt` บนเครื่อง) ใช้ `node scripts/import-local-source.mjs <input-dir> <novel-id> --title "<Title>"` เพื่อสร้าง `_source.json` แบบ source-agnostic (`sourceId`) เข้าสู่ pipeline เดียวกันได้ทันที
 
 **ด่านต้นฉบับก่อนทำ mapping:** `prepare` เตือนพร้อม source ID สำหรับตอนที่มีข้อความเนื้อหาต่ำกว่า 300 หน่วย UTF-16 (ไม่รวมส่วนหัว) รวมตอนที่มีแต่ภาพ ใช้ความยาวเป็นสัญญาณเตือน ไม่ใช่หลักฐานว่าขาดหรือครบ แม้ไม่เตือนก็ต้องตรวจตอนใหม่หรือตอนที่ Markdown เปลี่ยน
 
@@ -180,8 +182,11 @@ npm --prefix reader-web run conversion -- inspect --novel <novel-id> --source-id
 
 ```sh
 npm --prefix reader-web run conversion -- apply --novel <novel-id>
-# หรือทำเฉพาะ source หนึ่งรายการ
+# ทำเฉพาะ source หนึ่งรายการ หรือเป็นชุดที่ผ่าน review แล้ว
 npm --prefix reader-web run conversion -- apply --novel <novel-id> --source-id <source-id>
+npm --prefix reader-web run conversion -- apply --novel <novel-id> --source-ids <id1,id2,...>
+# apply เฉพาะตอนที่ mapping เสร็จครบแล้ว โดยไม่ติด blocked กับตอนที่ยังทำไม่เสร็จ
+npm --prefix reader-web run conversion -- apply --novel <novel-id> --ready
 ```
 
 - ตรวจ source hash, spans, ข้อความตรงตัวและขอบเขตย่อหน้า, ภาพ/ฉาก, schema, ผู้พูด และ identity ก่อนเขียน
