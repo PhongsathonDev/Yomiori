@@ -1,13 +1,21 @@
 {
-  "sourceSha256": "1f1004dabb16ec691987dd6ccf65c772f766d5266550360a05148201142c2abf",
+  "sourceSha256": "bcaee04875d89246c3ce2bc315c772561152bc650a6cfbfb02eedeeceee86130",
   "tokens": [
     {
       "id": "p1-1",
       "segments": [
         {
           "start": 0,
-          "end": 167,
-          "type": "narration"
+          "end": 138,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p1-1",
+              "p2-1"
+            ],
+            "reason": "Top-of-chapter author note labeling non-canon fan continuation; not spoken dialogue."
+          }
         }
       ]
     },
@@ -16,7 +24,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 251,
+          "end": 112,
           "type": "narration"
         }
       ]
@@ -26,7 +34,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 81,
+          "end": 115,
           "type": "narration"
         }
       ]
@@ -36,8 +44,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 175,
-          "type": "narration"
+          "end": 28,
+          "type": "dialogue",
+          "speakerId": "mei",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p3-1",
+              "p4-1",
+              "p5-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.87."
+          }
         }
       ]
     },
@@ -46,18 +64,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 31,
-          "type": "dialogue",
-          "speakerId": "mei",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p4-1",
-              "p5-1",
-              "p6-1"
-            ],
-            "reason": "Dialogue by mei verified directly against surrounding narration and scene turns."
-          }
+          "end": 60,
+          "type": "narration"
         }
       ]
     },
@@ -66,8 +74,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 142,
-          "type": "narration"
+          "end": 71,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p5-1",
+              "p6-1",
+              "p7-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.87."
+          }
         }
       ]
     },
@@ -76,9 +94,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 110,
+          "end": 70,
           "type": "dialogue",
-          "speakerId": "toya",
+          "speakerId": "mei",
           "review": {
             "confirmed": true,
             "context": [
@@ -86,7 +104,7 @@
               "p7-1",
               "p8-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.87."
           }
         }
       ]
@@ -96,9 +114,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 90,
+          "end": 50,
           "type": "dialogue",
-          "speakerId": "mei",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -106,7 +124,7 @@
               "p8-1",
               "p9-1"
             ],
-            "reason": "Dialogue by mei verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.87."
           }
         }
       ]
@@ -116,9 +134,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 72,
+          "end": 57,
           "type": "dialogue",
-          "speakerId": "toya",
+          "speakerId": "mei",
           "review": {
             "confirmed": true,
             "context": [
@@ -126,7 +144,7 @@
               "p9-1",
               "p10-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.87."
           }
         }
       ]
@@ -136,9 +154,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 76,
+          "end": 55,
           "type": "dialogue",
-          "speakerId": "mei",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -146,7 +164,7 @@
               "p10-1",
               "p11-1"
             ],
-            "reason": "Dialogue by mei verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.87."
           }
         }
       ]
@@ -156,18 +174,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 59,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p10-1",
-              "p11-1",
-              "p12-1"
-            ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
-          }
+          "end": 81,
+          "type": "narration"
         }
       ]
     },
@@ -176,8 +184,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 111,
-          "type": "narration"
+          "end": 19,
+          "type": "dialogue",
+          "speakerId": "urushibara",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p11-1",
+              "p12-1",
+              "p13-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (urushibara) in Ch.87."
+          }
         }
       ]
     },
@@ -186,9 +204,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 20,
+          "end": 13,
           "type": "dialogue",
-          "speakerId": "urushibara",
+          "speakerId": "shion",
           "review": {
             "confirmed": true,
             "context": [
@@ -196,7 +214,7 @@
               "p13-1",
               "p14-1"
             ],
-            "reason": "Dialogue by urushibara verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.87."
           }
         }
       ]
@@ -206,9 +224,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 15,
+          "end": 70,
           "type": "dialogue",
-          "speakerId": "shion",
+          "speakerId": "mei",
           "review": {
             "confirmed": true,
             "context": [
@@ -216,7 +234,7 @@
               "p14-1",
               "p15-1"
             ],
-            "reason": "Dialogue by shion verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.87."
           }
         }
       ]
@@ -226,7 +244,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 132,
+          "end": 67,
           "type": "narration"
         }
       ]
@@ -236,9 +254,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 86,
+          "end": 65,
           "type": "dialogue",
-          "speakerId": "mei",
+          "speakerId": "shion",
           "review": {
             "confirmed": true,
             "context": [
@@ -246,7 +264,7 @@
               "p16-1",
               "p17-1"
             ],
-            "reason": "Dialogue by mei verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.87."
           }
         }
       ]
@@ -256,8 +274,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 108,
-          "type": "narration"
+          "end": 21,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p16-1",
+              "p17-1",
+              "p18-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.87."
+          }
         }
       ]
     },
@@ -266,7 +294,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 106,
+          "end": 94,
           "type": "dialogue",
           "speakerId": "shion",
           "review": {
@@ -276,7 +304,7 @@
               "p18-1",
               "p19-1"
             ],
-            "reason": "Dialogue by shion verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.87."
           }
         }
       ]
@@ -286,18 +314,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 21,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p18-1",
-              "p19-1",
-              "p20-1"
-            ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
-          }
+          "end": 45,
+          "type": "narration"
         }
       ]
     },
@@ -306,7 +324,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 137,
+          "end": 66,
           "type": "dialogue",
           "speakerId": "shion",
           "review": {
@@ -316,7 +334,7 @@
               "p20-1",
               "p21-1"
             ],
-            "reason": "Dialogue by shion verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.87."
           }
         }
       ]
@@ -326,8 +344,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 52,
-          "type": "narration"
+          "end": 43,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p20-1",
+              "p21-1",
+              "p22-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.87."
+          }
         }
       ]
     },
@@ -336,7 +364,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 83,
+          "end": 101,
           "type": "narration"
         }
       ]
@@ -346,9 +374,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 71,
+          "end": 43,
           "type": "dialogue",
-          "speakerId": "shion",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -356,7 +384,7 @@
               "p23-1",
               "p24-1"
             ],
-            "reason": "Dialogue by shion verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.87."
           }
         }
       ]
@@ -366,9 +394,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 54,
+          "end": 89,
           "type": "dialogue",
-          "speakerId": "toya",
+          "speakerId": "urushibara",
           "review": {
             "confirmed": true,
             "context": [
@@ -376,7 +404,7 @@
               "p24-1",
               "p25-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (urushibara) in Ch.87."
           }
         }
       ]
@@ -386,7 +414,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 237,
+          "end": 82,
           "type": "narration"
         }
       ]
@@ -396,9 +424,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 49,
+          "end": 70,
           "type": "dialogue",
-          "speakerId": "toya",
+          "speakerId": "urushibara",
           "review": {
             "confirmed": true,
             "context": [
@@ -406,7 +434,7 @@
               "p26-1",
               "p27-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (urushibara) in Ch.87."
           }
         }
       ]
@@ -416,18 +444,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 131,
-          "type": "dialogue",
-          "speakerId": "urushibara",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p26-1",
-              "p27-1",
-              "p28-1"
-            ],
-            "reason": "Dialogue by urushibara verified directly against surrounding narration and scene turns."
-          }
+          "end": 227,
+          "type": "narration"
         }
       ]
     },
@@ -436,8 +454,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 113,
-          "type": "narration"
+          "end": 39,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p27-1",
+              "p28-1",
+              "p29-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.87."
+          }
         }
       ]
     },
@@ -446,18 +474,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 96,
-          "type": "dialogue",
-          "speakerId": "urushibara",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p28-1",
-              "p29-1",
-              "p30-1"
-            ],
-            "reason": "Dialogue by urushibara verified directly against surrounding narration and scene turns."
-          }
+          "end": 38,
+          "type": "narration"
         }
       ]
     },
@@ -466,8 +484,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 47,
-          "type": "narration"
+          "end": 24,
+          "type": "dialogue",
+          "speakerId": "mei",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p29-1",
+              "p30-1",
+              "p31-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.87."
+          }
         }
       ]
     },
@@ -476,8 +504,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 141,
-          "type": "narration"
+          "end": 31,
+          "type": "dialogue",
+          "speakerId": "urushibara",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p30-1",
+              "p31-1",
+              "p32-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (urushibara) in Ch.87."
+          }
         }
       ]
     },
@@ -486,7 +524,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 21,
+          "end": 175,
           "type": "narration"
         }
       ]
@@ -496,7 +534,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 181,
+          "end": 13,
           "type": "narration"
         }
       ]
@@ -506,7 +544,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 121,
+          "end": 57,
           "type": "narration"
         }
       ]
@@ -516,9 +554,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 50,
+          "end": 27,
           "type": "dialogue",
-          "speakerId": "shion",
+          "speakerId": "urushibara",
           "review": {
             "confirmed": true,
             "context": [
@@ -526,7 +564,7 @@
               "p35-1",
               "p36-1"
             ],
-            "reason": "Dialogue by shion verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (urushibara) in Ch.87."
           }
         }
       ]
@@ -536,7 +574,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 66,
+          "end": 141,
           "type": "narration"
         }
       ]
@@ -546,9 +584,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 82,
+          "end": 50,
           "type": "dialogue",
-          "speakerId": "mei",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -556,7 +594,7 @@
               "p37-1",
               "p38-1"
             ],
-            "reason": "Dialogue by mei verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.87."
           }
         }
       ]
@@ -566,9 +604,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 53,
+          "end": 54,
           "type": "dialogue",
-          "speakerId": "urushibara",
+          "speakerId": "mei",
           "review": {
             "confirmed": true,
             "context": [
@@ -576,7 +614,7 @@
               "p38-1",
               "p39-1"
             ],
-            "reason": "Dialogue by urushibara verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.87."
           }
         }
       ]
@@ -586,8 +624,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 115,
-          "type": "narration"
+          "end": 39,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p38-1",
+              "p39-1",
+              "p40-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.87."
+          }
         }
       ]
     },
@@ -596,8 +644,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 131,
-          "type": "narration"
+          "end": 52,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p39-1",
+              "p40-1",
+              "p41-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.87."
+          }
         }
       ]
     },
@@ -606,7 +664,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 130,
+          "end": 63,
           "type": "narration"
         }
       ]
@@ -616,8 +674,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 44,
-          "type": "narration"
+          "end": 59,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p41-1",
+              "p42-1",
+              "p43-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.87."
+          }
         }
       ]
     },
@@ -626,8 +694,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 130,
-          "type": "narration"
+          "end": 51,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p42-1",
+              "p43-1",
+              "p44-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.87."
+          }
         }
       ]
     },
@@ -636,7 +714,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 7,
+          "end": 1,
           "type": "narration"
         }
       ]
@@ -646,7 +724,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 64,
+          "end": 96,
           "type": "narration"
         }
       ]
@@ -656,7 +734,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 69,
+          "end": 110,
           "type": "narration"
         }
       ]
@@ -666,603 +744,23 @@
       "segments": [
         {
           "start": 0,
-          "end": 5,
-          "type": "narration"
+          "end": 77,
+          "type": "dialogue",
+          "speakerId": "urushibara",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p46-1",
+              "p47-1",
+              "p48-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (urushibara) in Ch.87."
+          }
         }
       ]
     },
     {
       "id": "p48-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 95,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p49-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 32,
-          "type": "dialogue",
-          "speakerId": "urushibara",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p48-1",
-              "p49-1",
-              "p50-1"
-            ],
-            "reason": "Dialogue by urushibara verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p50-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 64,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p51-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 161,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p52-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 231,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p53-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 55,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p52-1",
-              "p53-1",
-              "p54-1"
-            ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p54-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 136,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p55-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 92,
-          "type": "dialogue",
-          "speakerId": "mei",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p54-1",
-              "p55-1",
-              "p56-1"
-            ],
-            "reason": "Dialogue by mei verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p56-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 59,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p57-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 47,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p56-1",
-              "p57-1",
-              "p58-1"
-            ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p58-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 54,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p57-1",
-              "p58-1",
-              "p59-1"
-            ],
-            "reason": "Dialogue by shion verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p59-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 131,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p60-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 75,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p59-1",
-              "p60-1",
-              "p61-1"
-            ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p61-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 67,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p60-1",
-              "p61-1",
-              "p62-1"
-            ],
-            "reason": "Dialogue by shion verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p62-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 71,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p63-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 1,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p64-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 73,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p65-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 127,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p66-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 118,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p67-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 202,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p68-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 12,
-          "type": "dialogue",
-          "speakerId": "urushibara",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p67-1",
-              "p68-1",
-              "p69-1"
-            ],
-            "reason": "Dialogue by urushibara verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p69-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 56,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p70-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 137,
-          "type": "dialogue",
-          "speakerId": "urushibara",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p69-1",
-              "p70-1",
-              "p71-1"
-            ],
-            "reason": "Dialogue by urushibara verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p71-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 106,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p72-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 131,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p73-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 65,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p74-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 149,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p75-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 8,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p74-1",
-              "p75-1",
-              "p76-1"
-            ],
-            "reason": "Dialogue by shion verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p76-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 126,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p77-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 72,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p78-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 57,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p79-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 73,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p80-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 171,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p81-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 77,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p82-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 81,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p83-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 52,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p84-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 112,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p85-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 31,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p86-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 50,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p87-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 231,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p88-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 37,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p89-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 108,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p90-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 119,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p91-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 31,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p92-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 41,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p93-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 7,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p94-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 72,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p95-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 100,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p96-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 7,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p97-1",
       "segments": [
         {
           "start": 0,
@@ -1272,17 +770,157 @@
       ]
     },
     {
-      "id": "p98-1",
+      "id": "p49-1",
       "segments": [
         {
           "start": 0,
-          "end": 100,
+          "end": 117,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p99-1",
+      "id": "p50-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 8,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p49-1",
+              "p50-1",
+              "p51-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.87."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p51-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 58,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p52-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 107,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p53-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 70,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p54-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 122,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p55-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 95,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p56-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p57-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 94,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p58-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 78,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p59-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p60-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 6,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p61-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 61,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p62-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 46,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p63-1",
       "segments": [
         {
           "start": 0,
@@ -1292,77 +930,77 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p98-1",
-              "p99-1",
-              "p100-1"
+              "p62-1",
+              "p63-1",
+              "p64-1"
             ],
-            "reason": "Official tournament PA announcement declaring the winner; mapped to extra."
+            "reason": "Context-reviewed dialogue speaker (extra) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p100-1",
+      "id": "p64-1",
       "segments": [
         {
           "start": 0,
-          "end": 83,
+          "end": 40,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p101-1",
+      "id": "p65-1",
       "segments": [
         {
           "start": 0,
-          "end": 26,
+          "end": 25,
           "type": "dialogue",
           "speakerId": "urushibara",
           "review": {
             "confirmed": true,
             "context": [
-              "p100-1",
-              "p101-1",
-              "p102-1"
+              "p64-1",
+              "p65-1",
+              "p66-1"
             ],
-            "reason": "Dialogue by urushibara verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (urushibara) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p102-1",
+      "id": "p66-1",
       "segments": [
         {
           "start": 0,
-          "end": 29,
+          "end": 26,
           "type": "dialogue",
           "speakerId": "mei",
           "review": {
             "confirmed": true,
             "context": [
-              "p101-1",
-              "p102-1",
-              "p103-1"
+              "p65-1",
+              "p66-1",
+              "p67-1"
             ],
-            "reason": "Dialogue by mei verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p103-1",
+      "id": "p67-1",
       "segments": [
         {
           "start": 0,
-          "end": 197,
+          "end": 122,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p104-1",
+      "id": "p68-1",
       "segments": [
         {
           "start": 0,
@@ -1372,47 +1010,37 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p103-1",
-              "p104-1",
-              "p105-1"
+              "p67-1",
+              "p68-1",
+              "p69-1"
             ],
-            "reason": "Dialogue by shion verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p105-1",
+      "id": "p69-1",
       "segments": [
         {
           "start": 0,
-          "end": 91,
+          "end": 146,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p106-1",
+      "id": "p70-1",
       "segments": [
         {
           "start": 0,
-          "end": 258,
+          "end": 54,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p107-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 81,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p108-1",
+      "id": "p71-1",
       "segments": [
         {
           "start": 0,
@@ -1422,57 +1050,7 @@
       ]
     },
     {
-      "id": "p109-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 205,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p110-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 112,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p111-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 87,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p112-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 55,
-          "type": "dialogue",
-          "speakerId": "mei",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p111-1",
-              "p112-1",
-              "p113-1"
-            ],
-            "reason": "Dialogue by mei verified directly against surrounding narration and scene turns."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p113-1",
+      "id": "p72-1",
       "segments": [
         {
           "start": 0,
@@ -1482,77 +1060,97 @@
       ]
     },
     {
-      "id": "p114-1",
+      "id": "p73-1",
       "segments": [
         {
           "start": 0,
-          "end": 53,
+          "end": 44,
+          "type": "dialogue",
+          "speakerId": "mei",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p72-1",
+              "p73-1",
+              "p74-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.87."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p74-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 51,
           "type": "dialogue",
           "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
-              "p113-1",
-              "p114-1",
-              "p115-1"
+              "p73-1",
+              "p74-1",
+              "p75-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p115-1",
+      "id": "p75-1",
       "segments": [
         {
           "start": 0,
-          "end": 71,
+          "end": 44,
           "type": "dialogue",
           "speakerId": "shion",
           "review": {
             "confirmed": true,
             "context": [
-              "p114-1",
-              "p115-1",
-              "p116-1"
+              "p74-1",
+              "p75-1",
+              "p76-1"
             ],
-            "reason": "Dialogue by shion verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p116-1",
+      "id": "p76-1",
       "segments": [
         {
           "start": 0,
-          "end": 139,
+          "end": 129,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p117-1",
+      "id": "p77-1",
       "segments": [
         {
           "start": 0,
-          "end": 73,
+          "end": 53,
           "type": "dialogue",
           "speakerId": "urushibara",
           "review": {
             "confirmed": true,
             "context": [
-              "p116-1",
-              "p117-1",
-              "p118-1"
+              "p76-1",
+              "p77-1",
+              "p78-1"
             ],
-            "reason": "Dialogue by urushibara verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (urushibara) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p118-1",
+      "id": "p78-1",
       "segments": [
         {
           "start": 0,
@@ -1562,27 +1160,27 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p117-1",
-              "p118-1",
-              "p119-1"
+              "p77-1",
+              "p78-1",
+              "p79-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p119-1",
+      "id": "p79-1",
       "segments": [
         {
           "start": 0,
-          "end": 234,
+          "end": 131,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p120-1",
+      "id": "p80-1",
       "segments": [
         {
           "start": 0,
@@ -1592,57 +1190,47 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p119-1",
-              "p120-1",
-              "p121-1"
+              "p79-1",
+              "p80-1",
+              "p81-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p121-1",
+      "id": "p81-1",
       "segments": [
         {
           "start": 0,
-          "end": 186,
+          "end": 43,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p122-1",
+      "id": "p82-1",
       "segments": [
         {
           "start": 0,
-          "end": 80,
+          "end": 58,
           "type": "dialogue",
           "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
-              "p121-1",
-              "p122-1",
-              "p123-1"
+              "p81-1",
+              "p82-1",
+              "p83-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p123-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 93,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p124-1",
+      "id": "p83-1",
       "segments": [
         {
           "start": 0,
@@ -1652,127 +1240,117 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p123-1",
-              "p124-1",
-              "p125-1"
+              "p82-1",
+              "p83-1",
+              "p84-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p125-1",
+      "id": "p84-1",
       "segments": [
         {
           "start": 0,
-          "end": 151,
+          "end": 86,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p126-1",
+      "id": "p85-1",
       "segments": [
         {
           "start": 0,
-          "end": 117,
+          "end": 96,
           "type": "dialogue",
           "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
-              "p125-1",
-              "p126-1",
-              "p127-1"
+              "p84-1",
+              "p85-1",
+              "p86-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p127-1",
+      "id": "p86-1",
       "segments": [
         {
           "start": 0,
-          "end": 82,
+          "end": 60,
           "type": "dialogue",
           "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
-              "p126-1",
-              "p127-1",
-              "p128-1"
+              "p85-1",
+              "p86-1",
+              "p87-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p128-1",
+      "id": "p87-1",
       "segments": [
         {
           "start": 0,
-          "end": 131,
+          "end": 104,
           "type": "dialogue",
           "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
-              "p127-1",
-              "p128-1",
-              "p129-1"
+              "p86-1",
+              "p87-1",
+              "p88-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p129-1",
+      "id": "p88-1",
       "segments": [
         {
           "start": 0,
-          "end": 167,
+          "end": 78,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p130-1",
+      "id": "p89-1",
       "segments": [
         {
           "start": 0,
-          "end": 67,
+          "end": 59,
           "type": "dialogue",
           "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
-              "p129-1",
-              "p130-1",
-              "p131-1"
+              "p88-1",
+              "p89-1",
+              "p90-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p131-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 124,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p132-1",
+      "id": "p90-1",
       "segments": [
         {
           "start": 0,
@@ -1782,211 +1360,171 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p131-1",
-              "p132-1",
-              "p133-1"
+              "p89-1",
+              "p90-1",
+              "p91-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p133-1",
+      "id": "p91-1",
       "segments": [
         {
           "start": 0,
-          "end": 108,
+          "end": 40,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p134-1",
+      "id": "p92-1",
       "segments": [
         {
           "start": 0,
-          "end": 121,
+          "end": 94,
           "type": "dialogue",
           "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
-              "p133-1",
-              "p134-1",
-              "p135-1"
+              "p91-1",
+              "p92-1",
+              "p93-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p135-1",
+      "id": "p93-1",
       "segments": [
         {
           "start": 0,
-          "end": 34,
+          "end": 28,
           "type": "dialogue",
           "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
-              "p134-1",
-              "p135-1",
-              "p136-1"
+              "p92-1",
+              "p93-1",
+              "p94-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p136-1",
+      "id": "p94-1",
       "segments": [
         {
           "start": 0,
-          "end": 118,
+          "end": 83,
           "type": "dialogue",
           "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
-              "p135-1",
-              "p136-1",
-              "p137-1"
+              "p93-1",
+              "p94-1",
+              "p95-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p137-1",
+      "id": "p95-1",
       "segments": [
         {
           "start": 0,
-          "end": 154,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p138-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 81,
+          "end": 64,
           "type": "dialogue",
           "speakerId": "ayamori",
           "review": {
             "confirmed": true,
             "context": [
-              "p137-1",
-              "p138-1",
-              "p139-1"
+              "p94-1",
+              "p95-1",
+              "p96-1"
             ],
-            "reason": "Dialogue by ayamori verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (ayamori) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p139-1",
+      "id": "p96-1",
       "segments": [
         {
           "start": 0,
-          "end": 65,
+          "end": 51,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p140-1",
+      "id": "p97-1",
       "segments": [
         {
           "start": 0,
-          "end": 55,
+          "end": 43,
           "type": "dialogue",
           "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
-              "p139-1",
-              "p140-1",
-              "p141-1"
+              "p96-1",
+              "p97-1",
+              "p98-1"
             ],
-            "reason": "Dialogue by toya verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p141-1",
+      "id": "p98-1",
       "segments": [
         {
           "start": 0,
-          "end": 29,
+          "end": 28,
           "type": "dialogue",
           "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
-              "p140-1",
-              "p141-1",
-              "p142-1"
+              "p97-1",
+              "p98-1",
+              "p99-1"
             ],
-            "reason": "Dialogue by rino verified directly against surrounding narration and scene turns."
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.87."
           }
         }
       ]
     },
     {
-      "id": "p142-1",
+      "id": "p99-1",
       "segments": [
         {
           "start": 0,
-          "end": 64,
+          "end": 84,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p143-1",
+      "id": "p100-1",
       "segments": [
         {
           "start": 0,
-          "end": 104,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p144-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 214,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p145-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 65,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p146-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 63,
+          "end": 116,
           "type": "narration"
         }
       ]
