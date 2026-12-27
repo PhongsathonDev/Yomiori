@@ -1,7 +1,7 @@
 {
   "novelId": "kyudo-senpai",
   "scope": "Ch.74-Ch.100",
-  "updatedAt": "2026-12-27T10:58:11.058463Z",
+  "updatedAt": "2026-12-27T11:00:04.361964Z",
   "items": [
     {
       "chapterNo": "74",
@@ -320,39 +320,39 @@
       "sourceId": "legacy-a8fd37e452fcc52c",
       "outputId": "ch-98",
       "file": "Ch_98_ประกาศสถานะอย่างเป็นทางการ (และหายนะของห้องปี 1).md",
-      "sourceSha256": "ee74a92d770bab03bf41c2adbcc3f7741950cfd5691540e2a5ac510590c77ae0",
-      "worker": "writer-d",
+      "sourceSha256": "02a1e5f7415f019be042b8c851bf03c16cdd4a579209c7f2032f1b3426fa4d62",
+      "worker": "main-rewrite-v2",
       "status": "applied",
-      "totalTokens": 143,
+      "totalTokens": 130,
       "unmappedTokens": 83,
-      "jsonHash": "33c12c9503e18b54cd3aa4793cdc5c1011c261074f6c78074c5f3491468ede81",
-      "reviewedBy": "reviewer"
+      "jsonHash": "b4794d594e354f4a4ce77e60bf4fb9ec7cb65cf4c15b84e03b0d1efaaed1e5cf",
+      "reviewedBy": "Antigravity"
     },
     {
       "chapterNo": "99",
       "sourceId": "legacy-58629da0c694c665",
       "outputId": "ch-99",
       "file": "Ch_99_วาตานูกิ ริโนะ อยากจะอ้อนแฟนให้เต็มที่!.md",
-      "sourceSha256": "6de79ae07fee3dd623750d0ae18e07141dcfc7db16cd2d1c907c823ca1813ac1",
-      "worker": "writer-d",
+      "sourceSha256": "7d5df0aa318d69864d9bb29ceabe4dbcf41c66cb0be0be0ff7b4235f58788a9a",
+      "worker": "main-rewrite-v2",
       "status": "applied",
-      "totalTokens": 141,
-      "unmappedTokens": 72,
-      "jsonHash": "8ebe1ff08022a7790749c106cb1b37bc43f316e99cd316ca946623076a0ef05d",
-      "reviewedBy": "reviewer"
+      "totalTokens": 73,
+      "unmappedTokens": 40,
+      "jsonHash": "4d7a592aa6d8d1d95362e5dc54ca9d54543c93a227d3ec1f748cf046177d0323",
+      "reviewedBy": "Antigravity"
     },
     {
       "chapterNo": "100",
       "sourceId": "legacy-34b1d4a6f886e364",
       "outputId": "ch-100",
       "file": "Ch_100_บทส่งท้ายภาคต่อ ห้องอันอบอุ่นที่แสงแดดส่องถึงเสมอ.md",
-      "sourceSha256": "b003a1344b88268ad1162f6eaa9d9f2a89e728e5c804fb539193738253e9f527",
-      "worker": "writer-d",
+      "sourceSha256": "363e4f13ec019108806a24b56634c58a8ef2f5263bfd8e19603258a8a2729e8a",
+      "worker": "main-rewrite-v2",
       "status": "applied",
-      "totalTokens": 134,
-      "unmappedTokens": 73,
-      "jsonHash": "cb15dc84d73057bf21cfc43f7e793131a8051f5e9517ce4e6c1d99bad750f827",
-      "reviewedBy": "reviewer"
+      "totalTokens": 113,
+      "unmappedTokens": 71,
+      "jsonHash": "4b3eade2059eb958c8dd57d89c8189f296f909252a444199dede9ceecb945695",
+      "reviewedBy": "Antigravity"
     }
   ]
 }
