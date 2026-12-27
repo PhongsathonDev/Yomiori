@@ -1,13 +1,21 @@
 {
-  "sourceSha256": "708fe2c9215e71f0eba255c4889fba4fd153cb94ef6f379e924c2ddf9e6bb7eb",
+  "sourceSha256": "e66407cfdc521055dee6730ca23de02d59e82aff2b39de3f92f0d749bbe38fcf",
   "tokens": [
     {
       "id": "p1-1",
       "segments": [
         {
           "start": 0,
-          "end": 120,
-          "type": "narration"
+          "end": 138,
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p1-1",
+              "p2-1"
+            ],
+            "reason": "Top-of-chapter author note labeling non-canon fan continuation; not spoken dialogue."
+          }
         }
       ]
     },
@@ -16,7 +24,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 65,
+          "end": 100,
           "type": "narration"
         }
       ]
@@ -26,7 +34,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 204,
+          "end": 53,
           "type": "narration"
         }
       ]
@@ -36,7 +44,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 89,
+          "end": 176,
           "type": "narration"
         }
       ]
@@ -46,18 +54,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 120,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p4-1",
-              "p5-1",
-              "p6-1"
-            ],
-            "reason": "Toya sighing aloud staring at plain hoodies in closet (speaker: toya)."
-          }
+          "end": 64,
+          "type": "narration"
         }
       ]
     },
@@ -66,8 +64,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 115,
-          "type": "narration"
+          "end": 100,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p5-1",
+              "p6-1",
+              "p7-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
+          }
         }
       ]
     },
@@ -76,7 +84,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 152,
+          "end": 216,
           "type": "narration"
         }
       ]
@@ -86,8 +94,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 73,
-          "type": "narration"
+          "end": 38,
+          "type": "dialogue",
+          "speakerId": "mei",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p7-1",
+              "p8-1",
+              "p9-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.79."
+          }
         }
       ]
     },
@@ -96,7 +114,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 51,
+          "end": 57,
           "type": "narration"
         }
       ]
@@ -106,9 +124,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 51,
+          "end": 46,
           "type": "dialogue",
-          "speakerId": "mei",
+          "speakerId": "mina",
           "review": {
             "confirmed": true,
             "context": [
@@ -116,7 +134,7 @@
               "p10-1",
               "p11-1"
             ],
-            "reason": "Mei calling from downstairs arriving with friend and sweets (speaker: mei)."
+            "reason": "Context-reviewed dialogue speaker (mina) in Ch.79."
           }
         }
       ]
@@ -126,7 +144,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 106,
+          "end": 75,
           "type": "narration"
         }
       ]
@@ -136,18 +154,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 74,
-          "type": "dialogue",
-          "speakerId": "mina",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p11-1",
-              "p12-1",
-              "p13-1"
-            ],
-            "reason": "Mina cheerful greeting from downstairs (speaker: mina)."
-          }
+          "end": 96,
+          "type": "narration"
         }
       ]
     },
@@ -156,43 +164,23 @@
       "segments": [
         {
           "start": 0,
-          "end": 88,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p14-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 144,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p15-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 47,
+          "end": 32,
           "type": "dialogue",
           "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
-              "p14-1",
-              "p15-1",
-              "p16-1"
+              "p12-1",
+              "p13-1",
+              "p14-1"
             ],
-            "reason": "Toya greeting Mei and Mina in living room (speaker: toya)."
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
           }
         }
       ]
     },
     {
-      "id": "p16-1",
+      "id": "p14-1",
       "segments": [
         {
           "start": 0,
@@ -202,11 +190,41 @@
           "review": {
             "confirmed": true,
             "context": [
+              "p13-1",
+              "p14-1",
+              "p15-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (mina) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p15-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 88,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p16-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 136,
+          "type": "dialogue",
+          "speakerId": "mei",
+          "review": {
+            "confirmed": true,
+            "context": [
               "p15-1",
               "p16-1",
               "p17-1"
             ],
-            "reason": "Mina greeting Toya-kun warmly (speaker: mina)."
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.79."
           }
         }
       ]
@@ -216,8 +234,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 166,
-          "type": "narration"
+          "end": 26,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p16-1",
+              "p17-1",
+              "p18-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
+          }
         }
       ]
     },
@@ -226,7 +254,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 119,
+          "end": 63,
           "type": "dialogue",
           "speakerId": "mei",
           "review": {
@@ -236,7 +264,7 @@
               "p18-1",
               "p19-1"
             ],
-            "reason": "Mei noticing Toya stressed morning face (speaker: mei)."
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.79."
           }
         }
       ]
@@ -246,9 +274,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 30,
+          "end": 52,
           "type": "dialogue",
-          "speakerId": "toya",
+          "speakerId": "mina",
           "review": {
             "confirmed": true,
             "context": [
@@ -256,7 +284,7 @@
               "p19-1",
               "p20-1"
             ],
-            "reason": "Toya nervously denying anything wrong (speaker: toya)."
+            "reason": "Context-reviewed dialogue speaker (mina) in Ch.79."
           }
         }
       ]
@@ -266,18 +294,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 131,
-          "type": "dialogue",
-          "speakerId": "mei",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p19-1",
-              "p20-1",
-              "p21-1"
-            ],
-            "reason": "Mei pointing out she heard closet doors slamming at 9 AM (speaker: mei)."
-          }
+          "end": 63,
+          "type": "narration"
         }
       ]
     },
@@ -286,8 +304,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 72,
-          "type": "narration"
+          "end": 34,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p20-1",
+              "p21-1",
+              "p22-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
+          }
         }
       ]
     },
@@ -296,7 +324,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 83,
+          "end": 91,
           "type": "dialogue",
           "speakerId": "mei",
           "review": {
@@ -306,7 +334,7 @@
               "p22-1",
               "p23-1"
             ],
-            "reason": "Mei nudging Mina to guess why Toya dug through closet (speaker: mei)."
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.79."
           }
         }
       ]
@@ -316,9 +344,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 76,
+          "end": 27,
           "type": "dialogue",
-          "speakerId": "mina",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -326,7 +354,7 @@
               "p23-1",
               "p24-1"
             ],
-            "reason": "Mina instantly guessing a Sunday date (speaker: mina)."
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
           }
         }
       ]
@@ -336,8 +364,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 84,
-          "type": "narration"
+          "end": 166,
+          "type": "dialogue",
+          "speakerId": "mina",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p23-1",
+              "p24-1",
+              "p25-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (mina) in Ch.79."
+          }
         }
       ]
     },
@@ -346,18 +384,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 39,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p24-1",
-              "p25-1",
-              "p26-1"
-            ],
-            "reason": "Toya flustered telling them not to jump to conclusions (speaker: toya)."
-          }
+          "end": 63,
+          "type": "narration"
         }
       ]
     },
@@ -366,9 +394,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 114,
+          "end": 99,
           "type": "dialogue",
-          "speakerId": "mei",
+          "speakerId": "mina",
           "review": {
             "confirmed": true,
             "context": [
@@ -376,7 +404,7 @@
               "p26-1",
               "p27-1"
             ],
-            "reason": "Mei teasing it is obviously Rino-chan after Wed chat (speaker: mei)."
+            "reason": "Context-reviewed dialogue speaker (mina) in Ch.79."
           }
         }
       ]
@@ -386,9 +414,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 38,
+          "end": 33,
           "type": "dialogue",
-          "speakerId": "toya",
+          "speakerId": "mei",
           "review": {
             "confirmed": true,
             "context": [
@@ -396,7 +424,7 @@
               "p27-1",
               "p28-1"
             ],
-            "reason": "Toya begging Mei to lower voice (speaker: toya)."
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.79."
           }
         }
       ]
@@ -406,9 +434,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 103,
+          "end": 35,
           "type": "dialogue",
-          "speakerId": "mina",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -416,7 +444,7 @@
               "p28-1",
               "p29-1"
             ],
-            "reason": "Mina hyped hearing Toya is dating kyudo captain (speaker: mina)."
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
           }
         }
       ]
@@ -426,7 +454,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 91,
+          "end": 123,
           "type": "narration"
         }
       ]
@@ -436,9 +464,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 113,
+          "end": 43,
           "type": "dialogue",
-          "speakerId": "mina",
+          "speakerId": "mei",
           "review": {
             "confirmed": true,
             "context": [
@@ -446,7 +474,7 @@
               "p30-1",
               "p31-1"
             ],
-            "reason": "Mina declaring national-level fashion mission (speaker: mina)."
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.79."
           }
         }
       ]
@@ -456,9 +484,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 85,
+          "end": 88,
           "type": "dialogue",
-          "speakerId": "mei",
+          "speakerId": "mina",
           "review": {
             "confirmed": true,
             "context": [
@@ -466,7 +494,7 @@
               "p31-1",
               "p32-1"
             ],
-            "reason": "Mei agreeing and heading upstairs to inspect wardrobe (speaker: mei)."
+            "reason": "Context-reviewed dialogue speaker (mina) in Ch.79."
           }
         }
       ]
@@ -476,7 +504,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 48,
+          "end": 29,
           "type": "dialogue",
           "speakerId": "toya",
           "review": {
@@ -486,7 +514,7 @@
               "p32-1",
               "p33-1"
             ],
-            "reason": "Toya futilely protesting invasion (speaker: toya)."
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
           }
         }
       ]
@@ -497,7 +525,17 @@
         {
           "start": 0,
           "end": 74,
-          "type": "narration"
+          "type": "dialogue",
+          "speakerId": "mei",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p32-1",
+              "p33-1",
+              "p34-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.79."
+          }
         }
       ]
     },
@@ -506,7 +544,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 138,
+          "end": 95,
           "type": "narration"
         }
       ]
@@ -516,7 +554,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 57,
+          "end": 60,
           "type": "dialogue",
           "speakerId": "mei",
           "review": {
@@ -526,7 +564,7 @@
               "p35-1",
               "p36-1"
             ],
-            "reason": "Mei appalled by middle-school shirt (speaker: mei)."
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.79."
           }
         }
       ]
@@ -536,7 +574,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 125,
+          "end": 132,
           "type": "dialogue",
           "speakerId": "mina",
           "review": {
@@ -546,7 +584,7 @@
               "p36-1",
               "p37-1"
             ],
-            "reason": "Mina joking about three identical black tees (speaker: mina)."
+            "reason": "Context-reviewed dialogue speaker (mina) in Ch.79."
           }
         }
       ]
@@ -556,18 +594,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 63,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p36-1",
-              "p37-1",
-              "p38-1"
-            ],
-            "reason": "Toya defending easy no-thought clothes (speaker: toya)."
-          }
+          "end": 102,
+          "type": "narration"
         }
       ]
     },
@@ -576,9 +604,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 86,
+          "end": 30,
           "type": "dialogue",
-          "speakerId": "mei",
+          "speakerId": "mina",
           "review": {
             "confirmed": true,
             "context": [
@@ -586,7 +614,7 @@
               "p38-1",
               "p39-1"
             ],
-            "reason": "Mei relieved they stopped by before Sunday (speaker: mei)."
+            "reason": "Context-reviewed dialogue speaker (mina) in Ch.79."
           }
         }
       ]
@@ -596,8 +624,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 144,
-          "type": "narration"
+          "end": 57,
+          "type": "dialogue",
+          "speakerId": "mei",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p38-1",
+              "p39-1",
+              "p40-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.79."
+          }
         }
       ]
     },
@@ -606,18 +644,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 81,
-          "type": "dialogue",
-          "speakerId": "mei",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p39-1",
-              "p40-1",
-              "p41-1"
-            ],
-            "reason": "Mei spotting unworn dark navy knit sweater (speaker: mei)."
-          }
+          "end": 174,
+          "type": "narration"
         }
       ]
     },
@@ -626,9 +654,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 177,
+          "end": 16,
           "type": "dialogue",
-          "speakerId": "mina",
+          "speakerId": "mei",
           "review": {
             "confirmed": true,
             "context": [
@@ -636,7 +664,7 @@
               "p41-1",
               "p42-1"
             ],
-            "reason": "Mina pairing charcoal overshirt, white tee, and black slacks (speaker: mina)."
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.79."
           }
         }
       ]
@@ -646,7 +674,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 49,
+          "end": 50,
           "type": "dialogue",
           "speakerId": "toya",
           "review": {
@@ -656,7 +684,7 @@
               "p42-1",
               "p43-1"
             ],
-            "reason": "Toya hesitating about trying it on immediately (speaker: toya)."
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
           }
         }
       ]
@@ -666,7 +694,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 42,
+          "end": 13,
           "type": "dialogue",
           "speakerId": "mina",
           "review": {
@@ -676,7 +704,7 @@
               "p43-1",
               "p44-1"
             ],
-            "reason": "Mina ushering Toya into bathroom to change (speaker: mina)."
+            "reason": "Context-reviewed dialogue speaker (mina) in Ch.79."
           }
         }
       ]
@@ -686,7 +714,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 148,
+          "end": 54,
           "type": "narration"
         }
       ]
@@ -696,7 +724,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 39,
+          "end": 111,
           "type": "dialogue",
           "speakerId": "mina",
           "review": {
@@ -706,7 +734,7 @@
               "p45-1",
               "p46-1"
             ],
-            "reason": "Mina praising transformed look calling Toya-kun (speaker: mina)."
+            "reason": "Context-reviewed dialogue speaker (mina) in Ch.79."
           }
         }
       ]
@@ -716,9 +744,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 93,
+          "end": 40,
           "type": "dialogue",
-          "speakerId": "mei",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -726,7 +754,7 @@
               "p46-1",
               "p47-1"
             ],
-            "reason": "Mei proudly praising calm warm aura on her brother (speaker: mei)."
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
           }
         }
       ]
@@ -736,1413 +764,23 @@
       "segments": [
         {
           "start": 0,
-          "end": 44,
-          "type": "narration"
+          "end": 86,
+          "type": "dialogue",
+          "speakerId": "mei",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p46-1",
+              "p47-1",
+              "p48-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.79."
+          }
         }
       ]
     },
     {
       "id": "p48-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 224,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p49-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 92,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p50-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 19,
-          "type": "dialogue",
-          "speakerId": "mei",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p49-1",
-              "p50-1",
-              "p51-1"
-            ],
-            "reason": "Mei asking if Toya likes the outfit (speaker: mei)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p51-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 72,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p50-1",
-              "p51-1",
-              "p52-1"
-            ],
-            "reason": "Toya thanking Mei and Mina saying it feels comfortable (speaker: toya)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p52-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 38,
-          "type": "dialogue",
-          "speakerId": "mina",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p51-1",
-              "p52-1",
-              "p53-1"
-            ],
-            "reason": "Mina saying outfit alone is not finished yet (speaker: mina)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p53-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 94,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p54-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 167,
-          "type": "dialogue",
-          "speakerId": "mina",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p53-1",
-              "p54-1",
-              "p55-1"
-            ],
-            "reason": "Mina advising light forehead-opening hair styling (speaker: mina)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p55-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 49,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p54-1",
-              "p55-1",
-              "p56-1"
-            ],
-            "reason": "Toya flustered saying he is not aiming for damage (speaker: toya)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p56-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 117,
-          "type": "dialogue",
-          "speakerId": "mina",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p55-1",
-              "p56-1",
-              "p57-1"
-            ],
-            "reason": "Mina adding subtle clean fragrance tip (speaker: mina)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p57-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 25,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p58-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 187,
-          "type": "dialogue",
-          "speakerId": "mei",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p57-1",
-              "p58-1",
-              "p59-1"
-            ],
-            "reason": "Mei warmly sharing Rino notices small thoughtful efforts (speaker: mei)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p59-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 88,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p60-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 25,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p59-1",
-              "p60-1",
-              "p61-1"
-            ],
-            "reason": "Toya sincerely thanking Mei (speaker: toya)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p61-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 71,
-          "type": "dialogue",
-          "speakerId": "mei",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p60-1",
-              "p61-1",
-              "p62-1"
-            ],
-            "reason": "Mei wishing brother a great Sunday date (speaker: mei)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p62-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 62,
-          "type": "dialogue",
-          "speakerId": "mina",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p61-1",
-              "p62-1",
-              "p63-1"
-            ],
-            "reason": "Mina teasingly asking Toya-kun for post-date report (speaker: mina)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p63-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 37,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p62-1",
-              "p63-1",
-              "p64-1"
-            ],
-            "reason": "Toya refusing to share deep details (speaker: toya)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p64-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 183,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p65-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 1,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p66-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 40,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p67-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 132,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p68-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 150,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p69-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 200,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p70-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 55,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p69-1",
-              "p70-1",
-              "p71-1"
-            ],
-            "reason": "Toya muttering confirmation of aroma shop Sunday hours (speaker: toya)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p71-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 185,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p72-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 77,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p73-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 23,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p74-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 135,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p75-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 170,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p76-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 141,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p77-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 29,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p76-1",
-              "p77-1",
-              "p78-1"
-            ],
-            "reason": "Toya politely greeting Shion at accessory rack (speaker: toya)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p78-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 9,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p77-1",
-              "p78-1",
-              "p79-1"
-            ],
-            "reason": "Shion startled jump (speaker: shion)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p79-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 147,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p80-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 55,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p79-1",
-              "p80-1",
-              "p81-1"
-            ],
-            "reason": "Shion flustered asking how Toya showed up there (speaker: shion)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p81-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 98,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p80-1",
-              "p81-1",
-              "p82-1"
-            ],
-            "reason": "Toya apologizing for startling her while prepping (speaker: toya)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p82-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 103,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p83-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 49,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p82-1",
-              "p83-1",
-              "p84-1"
-            ],
-            "reason": "Toya gently asking if she is picking a gift for Rino (speaker: toya)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p84-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 29,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p83-1",
-              "p84-1",
-              "p85-1"
-            ],
-            "reason": "Shion loudly denying out of embarrassment (speaker: shion)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p85-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 142,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p86-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 54,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p85-1",
-              "p86-1",
-              "p87-1"
-            ],
-            "reason": "Shion signature tsk admitting Toya has sharp eyes (speaker: shion)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p87-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 100,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p86-1",
-              "p87-1",
-              "p88-1"
-            ],
-            "reason": "Toya mentioning Rino said Shion helps pick cute things like rabbit stickers (speaker: toya)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p88-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 57,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p87-1",
-              "p88-1",
-              "p89-1"
-            ],
-            "reason": "Shion embarrassed telling him not to mention stickers (speaker: shion)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p89-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 86,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p90-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 237,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p89-1",
-              "p90-1",
-              "p91-1"
-            ],
-            "reason": "Shion tsundere explanation buying small winter/hair items for Rino (speaker: shion)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p91-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 102,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p92-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 43,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p91-1",
-              "p92-1",
-              "p93-1"
-            ],
-            "reason": "Toya softly calling Shion a kind little sister (speaker: toya)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p93-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 62,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p92-1",
-              "p93-1",
-              "p94-1"
-            ],
-            "reason": "Shion protesting Toya warm gaze (speaker: shion)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p94-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 141,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p95-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 32,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p94-1",
-              "p95-1",
-              "p96-1"
-            ],
-            "reason": "Shion asking what Toya came to buy (speaker: shion)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p96-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 57,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p95-1",
-              "p96-1",
-              "p97-1"
-            ],
-            "reason": "Toya answering pocket warmers and checking tea shop (speaker: toya)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p97-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 34,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p96-1",
-              "p97-1",
-              "p98-1"
-            ],
-            "reason": "Shion knowingly guessing it is for tomorrow (speaker: shion)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p98-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 48,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p97-1",
-              "p98-1",
-              "p99-1"
-            ],
-            "reason": "Toya surprised asking how Shion knew (speaker: toya)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p99-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 112,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p98-1",
-              "p99-1",
-              "p100-1"
-            ],
-            "reason": "Shion reporting Rino spent two hours happily picking clothes last night (speaker: shion)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p100-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 64,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p101-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 230,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p100-1",
-              "p101-1",
-              "p102-1"
-            ],
-            "reason": "Shion adding Rino asked her opinion on sweater and skirt this morning (speaker: shion)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p102-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 140,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p103-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 46,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p102-1",
-              "p103-1",
-              "p104-1"
-            ],
-            "reason": "Shion teasing Toya grinning again (speaker: shion)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p104-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 51,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p103-1",
-              "p104-1",
-              "p105-1"
-            ],
-            "reason": "Toya apologizing smiling because he is happy (speaker: toya)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p105-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 132,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p106-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 20,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p105-1",
-              "p106-1",
-              "p107-1"
-            ],
-            "reason": "Shion solemnly calling Toya full name (speaker: shion)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p107-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 7,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p106-1",
-              "p107-1",
-              "p108-1"
-            ],
-            "reason": "Toya attentive reply (speaker: toya)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p108-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 144,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p107-1",
-              "p108-1",
-              "p109-1"
-            ],
-            "reason": "Shion earnestly thanking Toya for staying by Rino side (speaker: shion)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p109-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 69,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p110-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 67,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p109-1",
-              "p110-1",
-              "p111-1"
-            ],
-            "reason": "Toya humbly saying he gained a lot from Rino too (speaker: toya)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p111-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 47,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p110-1",
-              "p111-1",
-              "p112-1"
-            ],
-            "reason": "Shion nearly slipping secret about why Rino likes him (speaker: shion)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p112-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 137,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p113-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 107,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p112-1",
-              "p113-1",
-              "p114-1"
-            ],
-            "reason": "Shion clearing throat offering one hint for tomorrow (speaker: shion)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p114-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 20,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p113-1",
-              "p114-1",
-              "p115-1"
-            ],
-            "reason": "Toya curious question (speaker: toya)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p115-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 177,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p114-1",
-              "p115-1",
-              "p116-1"
-            ],
-            "reason": "Shion spilling Rino favorite warm tones and gentle herbal/citrus scents (speaker: shion)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p116-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 46,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p117-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 134,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p116-1",
-              "p117-1",
-              "p118-1"
-            ],
-            "reason": "Shion warning Rino hands get cold easily outdoors (speaker: shion)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p118-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 143,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p119-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 104,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p118-1",
-              "p119-1",
-              "p120-1"
-            ],
-            "reason": "Shion embarrassed trying to retract hints (speaker: shion)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p120-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 80,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p119-1",
-              "p120-1",
-              "p121-1"
-            ],
-            "reason": "Toya warmly thanking Shion for helpful info (speaker: toya)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p121-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 90,
-          "type": "dialogue",
-          "speakerId": "shion",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p120-1",
-              "p121-1",
-              "p122-1"
-            ],
-            "reason": "Shion tsk parting line heading to checkout (speaker: shion)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p122-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 207,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p123-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 52,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p124-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 199,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p125-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 1,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p126-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 29,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p127-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 193,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p128-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 131,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p129-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 54,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p130-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 50,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p131-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 49,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p130-1",
-              "p131-1",
-              "p132-1"
-            ],
-            "reason": "Saturday night SNS message asking if Toya is ready (speaker: rino)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p132-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 87,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p131-1",
-              "p132-1",
-              "p133-1"
-            ],
-            "reason": "Toya SNS reply confirming Sunday 11 AM at station (speaker: toya)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p133-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 72,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p132-1",
-              "p133-1",
-              "p134-1"
-            ],
-            "reason": "Rino excited SNS reply wondering if Toya will like her outfit (speaker: rino)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p134-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 77,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p135-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 91,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p136-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 117,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p135-1",
-              "p136-1",
-              "p137-1"
-            ],
-            "reason": "Toya reassuring SNS reply wishing her good rest (speaker: toya)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p137-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 72,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p136-1",
-              "p137-1",
-              "p138-1"
-            ],
-            "reason": "Rino happy heart-fluttering SNS goodnight reply (speaker: rino)."
-          }
-        }
-      ]
-    },
-    {
-      "id": "p138-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 47,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p139-1",
       "segments": [
         {
           "start": 0,
@@ -2152,11 +790,1101 @@
       ]
     },
     {
-      "id": "p140-1",
+      "id": "p49-1",
       "segments": [
         {
           "start": 0,
-          "end": 123,
+          "end": 149,
+          "type": "dialogue",
+          "speakerId": "mei",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p48-1",
+              "p49-1",
+              "p50-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p50-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 44,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p51-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 27,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p50-1",
+              "p51-1",
+              "p52-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p52-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 53,
+          "type": "dialogue",
+          "speakerId": "mei",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p51-1",
+              "p52-1",
+              "p53-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (mei) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p53-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 34,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p52-1",
+              "p53-1",
+              "p54-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p54-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p55-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 122,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p56-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 228,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p57-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p56-1",
+              "p57-1",
+              "p58-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p58-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 125,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p59-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 78,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p60-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 184,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p61-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 68,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p62-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 29,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p61-1",
+              "p62-1",
+              "p63-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p63-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 9,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p62-1",
+              "p63-1",
+              "p64-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p64-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 75,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p65-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 49,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p64-1",
+              "p65-1",
+              "p66-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p66-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 73,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p65-1",
+              "p66-1",
+              "p67-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p67-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 78,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p68-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 49,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p67-1",
+              "p68-1",
+              "p69-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p69-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 29,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p68-1",
+              "p69-1",
+              "p70-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p70-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 96,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p71-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 36,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p70-1",
+              "p71-1",
+              "p72-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p72-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 92,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p71-1",
+              "p72-1",
+              "p73-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p73-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 46,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p72-1",
+              "p73-1",
+              "p74-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p74-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 44,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p75-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 159,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p74-1",
+              "p75-1",
+              "p76-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p76-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 49,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p77-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p76-1",
+              "p77-1",
+              "p78-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p78-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 51,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p77-1",
+              "p78-1",
+              "p79-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p79-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 70,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p80-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 28,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p79-1",
+              "p80-1",
+              "p81-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p81-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 53,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p80-1",
+              "p81-1",
+              "p82-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p82-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 23,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p81-1",
+              "p82-1",
+              "p83-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p83-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 41,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p82-1",
+              "p83-1",
+              "p84-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p84-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 221,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p83-1",
+              "p84-1",
+              "p85-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p85-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 43,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p86-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 37,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p85-1",
+              "p86-1",
+              "p87-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p87-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p86-1",
+              "p87-1",
+              "p88-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p88-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 68,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p89-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p88-1",
+              "p89-1",
+              "p90-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p90-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 7,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p89-1",
+              "p90-1",
+              "p91-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p91-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 119,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p90-1",
+              "p91-1",
+              "p92-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p92-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 50,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p93-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p92-1",
+              "p93-1",
+              "p94-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p94-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 39,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p93-1",
+              "p94-1",
+              "p95-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p95-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 105,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p96-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 85,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p95-1",
+              "p96-1",
+              "p97-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p97-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p96-1",
+              "p97-1",
+              "p98-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p98-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 131,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p97-1",
+              "p98-1",
+              "p99-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p99-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 50,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p100-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 94,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p99-1",
+              "p100-1",
+              "p101-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p101-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 88,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p102-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 80,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p101-1",
+              "p102-1",
+              "p103-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p103-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 61,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p102-1",
+              "p103-1",
+              "p104-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p104-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 57,
+          "type": "dialogue",
+          "speakerId": "shion",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p103-1",
+              "p104-1",
+              "p105-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (shion) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p105-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 109,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p106-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 106,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p107-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p108-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 167,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p109-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 52,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p110-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 43,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p109-1",
+              "p110-1",
+              "p111-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p111-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 63,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p110-1",
+              "p111-1",
+              "p112-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p112-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 60,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p111-1",
+              "p112-1",
+              "p113-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p113-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 47,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p114-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 81,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p113-1",
+              "p114-1",
+              "p115-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p115-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 64,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p114-1",
+              "p115-1",
+              "p116-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.79."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p116-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 66,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p117-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 44,
           "type": "narration"
         }
       ]
