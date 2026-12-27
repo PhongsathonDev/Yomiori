@@ -1,5 +1,5 @@
 {
-  "sourceSha256": "f7e207ac32fa512a5a622fad897de5b5f19e62908e171cd6cdfdff0523043dab",
+  "sourceSha256": "b71de2180a1dad86d15580882d2b93efb64381bc991cf81a5f8dbdd514900e32",
   "tokens": [
     {
       "id": "p1-1",
@@ -7,7 +7,15 @@
         {
           "start": 0,
           "end": 138,
-          "type": "narration"
+          "type": "narration",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p1-1",
+              "p2-1"
+            ],
+            "reason": "Top-of-chapter author note labeling non-canon fan continuation; not spoken dialogue."
+          }
         }
       ]
     },
@@ -16,7 +24,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 167,
+          "end": 83,
           "type": "narration"
         }
       ]
@@ -26,18 +34,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 54,
-          "type": "dialogue",
-          "speakerId": "extra",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p2-1",
-              "p3-1",
-              "p4-1"
-            ],
-            "reason": "Unnamed café staff welcomes customers and shows window table"
-          }
+          "end": 121,
+          "type": "narration"
         }
       ]
     },
@@ -46,8 +44,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 118,
-          "type": "narration"
+          "end": 47,
+          "type": "dialogue",
+          "speakerId": "extra",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p3-1",
+              "p4-1",
+              "p5-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (extra) in Ch.81."
+          }
         }
       ]
     },
@@ -56,7 +64,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 158,
+          "end": 109,
           "type": "narration"
         }
       ]
@@ -66,7 +74,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 63,
+          "end": 56,
           "type": "dialogue",
           "speakerId": "rino",
           "review": {
@@ -76,7 +84,7 @@
               "p6-1",
               "p7-1"
             ],
-            "reason": "Rino praises the calm atmosphere of the café"
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
           }
         }
       ]
@@ -86,7 +94,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 154,
+          "end": 82,
           "type": "narration"
         }
       ]
@@ -106,7 +114,7 @@
               "p8-1",
               "p9-1"
             ],
-            "reason": "Rino asks how Toya found the café"
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
           }
         }
       ]
@@ -116,7 +124,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 122,
+          "end": 89,
           "type": "dialogue",
           "speakerId": "toya",
           "review": {
@@ -126,7 +134,7 @@
               "p9-1",
               "p10-1"
             ],
-            "reason": "Toya says he checked reviews for quiet spots so she could rest her eyes"
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
           }
         }
       ]
@@ -136,7 +144,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 28,
+          "end": 25,
           "type": "dialogue",
           "speakerId": "rino",
           "review": {
@@ -146,7 +154,7 @@
               "p10-1",
               "p11-1"
             ],
-            "reason": "Rino smiles softly praising Toya thoughtfulness"
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
           }
         }
       ]
@@ -156,7 +164,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 102,
+          "end": 109,
           "type": "narration"
         }
       ]
@@ -166,8 +174,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 181,
-          "type": "narration"
+          "end": 29,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p11-1",
+              "p12-1",
+              "p13-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
+          }
         }
       ]
     },
@@ -176,9 +194,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 40,
+          "end": 38,
           "type": "dialogue",
-          "speakerId": "toya",
+          "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
@@ -186,7 +204,7 @@
               "p13-1",
               "p14-1"
             ],
-            "reason": "Toya comments the chestnut Mont Blanc looks delicious"
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
           }
         }
       ]
@@ -196,18 +214,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 52,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p13-1",
-              "p14-1",
-              "p15-1"
-            ],
-            "reason": "Rino says chestnut sweets are her autumn favorite"
-          }
+          "end": 193,
+          "type": "narration"
         }
       ]
     },
@@ -216,8 +224,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 105,
-          "type": "narration"
+          "end": 108,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p14-1",
+              "p15-1",
+              "p16-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
         }
       ]
     },
@@ -226,8 +244,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 176,
-          "type": "narration"
+          "end": 60,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p15-1",
+              "p16-1",
+              "p17-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
+          }
         }
       ]
     },
@@ -236,7 +264,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 129,
+          "end": 92,
           "type": "dialogue",
           "speakerId": "rino",
           "review": {
@@ -246,7 +274,7 @@
               "p17-1",
               "p18-1"
             ],
-            "reason": "Rino chuckles sharing how Shion grumbles yet talks endlessly about Momozaki"
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
           }
         }
       ]
@@ -256,8 +284,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 71,
-          "type": "narration"
+          "end": 64,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p17-1",
+              "p18-1",
+              "p19-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
+          }
         }
       ]
     },
@@ -266,9 +304,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 81,
+          "end": 18,
           "type": "dialogue",
-          "speakerId": "toya",
+          "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
@@ -276,7 +314,7 @@
               "p19-1",
               "p20-1"
             ],
-            "reason": "Toya says he is relieved Shion is making close friends"
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
           }
         }
       ]
@@ -286,18 +324,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 121,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p19-1",
-              "p20-1",
-              "p21-1"
-            ],
-            "reason": "Rino thanks Toya for helping Shion open up during the festival"
-          }
+          "end": 72,
+          "type": "narration"
         }
       ]
     },
@@ -306,9 +334,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 77,
+          "end": 69,
           "type": "dialogue",
-          "speakerId": "toya",
+          "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
@@ -316,7 +344,7 @@
               "p21-1",
               "p22-1"
             ],
-            "reason": "Toya humbly credits Shion own effort"
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
           }
         }
       ]
@@ -326,9 +354,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 20,
+          "end": 31,
           "type": "dialogue",
-          "speakerId": "rino",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -336,7 +364,7 @@
               "p22-1",
               "p23-1"
             ],
-            "reason": "Rino teases Toya for always being modest"
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
           }
         }
       ]
@@ -346,8 +374,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 132,
-          "type": "narration"
+          "end": 94,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p22-1",
+              "p23-1",
+              "p24-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
         }
       ]
     },
@@ -356,18 +394,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 93,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p23-1",
-              "p24-1",
-              "p25-1"
-            ],
-            "reason": "Rino notes the tournament is about two weeks away"
-          }
+          "end": 34,
+          "type": "narration"
         }
       ]
     },
@@ -376,9 +404,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 40,
+          "end": 113,
           "type": "dialogue",
-          "speakerId": "toya",
+          "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
@@ -386,7 +414,7 @@
               "p25-1",
               "p26-1"
             ],
-            "reason": "Toya asks if practice has gotten heavier"
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
           }
         }
       ]
@@ -396,9 +424,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 116,
+          "end": 20,
           "type": "dialogue",
-          "speakerId": "rino",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
@@ -406,7 +434,7 @@
               "p26-1",
               "p27-1"
             ],
-            "reason": "Rino says slightly heavier and praises Ayamori support"
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
           }
         }
       ]
@@ -416,8 +444,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 68,
-          "type": "narration"
+          "end": 160,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p26-1",
+              "p27-1",
+              "p28-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
         }
       ]
     },
@@ -426,18 +464,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 122,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p27-1",
-              "p28-1",
-              "p29-1"
-            ],
-            "reason": "Rino admits feeling strange about stepping down as club captain"
-          }
+          "end": 128,
+          "type": "narration"
         }
       ]
     },
@@ -446,7 +474,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 32,
+          "end": 77,
           "type": "dialogue",
           "speakerId": "toya",
           "review": {
@@ -456,7 +484,7 @@
               "p29-1",
               "p30-1"
             ],
-            "reason": "Toya asks gently what feels strange"
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
           }
         }
       ]
@@ -466,18 +494,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 252,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p29-1",
-              "p30-1",
-              "p31-1"
-            ],
-            "reason": "Rino opens up about fearing emptiness once captain duties end"
-          }
+          "end": 27,
+          "type": "narration"
         }
       ]
     },
@@ -486,8 +504,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 41,
-          "type": "narration"
+          "end": 170,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p30-1",
+              "p31-1",
+              "p32-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
+          }
         }
       ]
     },
@@ -496,8 +524,18 @@
       "segments": [
         {
           "start": 0,
-          "end": 171,
-          "type": "narration"
+          "end": 49,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p31-1",
+              "p32-1",
+              "p33-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
         }
       ]
     },
@@ -506,7 +544,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 103,
+          "end": 56,
           "type": "dialogue",
           "speakerId": "toya",
           "review": {
@@ -516,7 +554,7 @@
               "p33-1",
               "p34-1"
             ],
-            "reason": "Toya reassures her she is still herself without the captain title"
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
           }
         }
       ]
@@ -526,7 +564,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 37,
+          "end": 62,
           "type": "narration"
         }
       ]
@@ -536,9 +574,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 241,
+          "end": 52,
           "type": "dialogue",
-          "speakerId": "toya",
+          "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
@@ -546,7 +584,7 @@
               "p35-1",
               "p36-1"
             ],
-            "reason": "Toya encourages her to rest, bake, or enjoy hobbies for herself"
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
           }
         }
       ]
@@ -556,18 +594,8 @@
       "segments": [
         {
           "start": 0,
-          "end": 56,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p35-1",
-              "p36-1",
-              "p37-1"
-            ],
-            "reason": "Rino playfully asks about rolling around more in Toya room"
-          }
+          "end": 96,
+          "type": "narration"
         }
       ]
     },
@@ -576,9 +604,9 @@
       "segments": [
         {
           "start": 0,
-          "end": 82,
+          "end": 49,
           "type": "dialogue",
-          "speakerId": "toya",
+          "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
@@ -586,7 +614,7 @@
               "p37-1",
               "p38-1"
             ],
-            "reason": "Toya says his relaxation spot is always open for her"
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
           }
         }
       ]
@@ -596,7 +624,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 99,
+          "end": 51,
           "type": "narration"
         }
       ]
@@ -606,7 +634,7 @@
       "segments": [
         {
           "start": 0,
-          "end": 72,
+          "end": 49,
           "type": "dialogue",
           "speakerId": "rino",
           "review": {
@@ -616,7 +644,7 @@
               "p39-1",
               "p40-1"
             ],
-            "reason": "Rino laughs feeling much lighter and thanks Toya"
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
           }
         }
       ]
@@ -626,883 +654,23 @@
       "segments": [
         {
           "start": 0,
-          "end": 105,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p41-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 46,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p42-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 49,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p41-1",
-              "p42-1",
-              "p43-1"
-            ],
-            "reason": "Rino playfully suggests switching to dessert"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p43-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 95,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p44-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 72,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p43-1",
-              "p44-1",
-              "p45-1"
-            ],
-            "reason": "Rino brings up the bench lunch from the other day (Ch.73)"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p45-1",
-      "segments": [
-        {
-          "start": 0,
           "end": 10,
           "type": "dialogue",
           "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
-              "p44-1",
-              "p45-1",
-              "p46-1"
+              "p39-1",
+              "p40-1",
+              "p41-1"
             ],
-            "reason": "Toya reacts guardedly sensing a prank"
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
           }
         }
       ]
     },
     {
-      "id": "p46-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 52,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p47-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 78,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p46-1",
-              "p47-1",
-              "p48-1"
-            ],
-            "reason": "Rino declares revenge for the dodged egg roll feeding"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p48-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 78,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p49-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 31,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p48-1",
-              "p49-1",
-              "p50-1"
-            ],
-            "reason": "Rino holds out a fork of Mont Blanc telling Toya not to dodge"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p50-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 78,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p51-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 110,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p52-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 125,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p53-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 50,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p54-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 98,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p55-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 69,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p56-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 12,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p55-1",
-              "p56-1",
-              "p57-1"
-            ],
-            "reason": "Rino blinks in shock when Toya actually accepts the bite"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p57-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 44,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p58-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 145,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p59-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 29,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p58-1",
-              "p59-1",
-              "p60-1"
-            ],
-            "reason": "Rino panics crimson-faced that he really ate it"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p60-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 34,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p59-1",
-              "p60-1",
-              "p61-1"
-            ],
-            "reason": "Toya deadpans she told him not to dodge"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p61-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 136,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p60-1",
-              "p61-1",
-              "p62-1"
-            ],
-            "reason": "Rino stammers she expected him to flee like last time"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p62-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 71,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p63-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 36,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p62-1",
-              "p63-1",
-              "p64-1"
-            ],
-            "reason": "Rino asks shyly if the cake tastes good"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p64-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 62,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p65-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 63,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p64-1",
-              "p65-1",
-              "p66-1"
-            ],
-            "reason": "Toya replies earnestly it is the sweetest cake he has ever had"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p66-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 4,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p65-1",
-              "p66-1",
-              "p67-1"
-            ],
-            "reason": "Rino gasps speechless from Toya sincere reply"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p67-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 135,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p68-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 59,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p67-1",
-              "p68-1",
-              "p69-1"
-            ],
-            "reason": "Rino mumbles muffled into her arms that her heart is exploding"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p69-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 134,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p70-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 110,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p71-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 1,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p72-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 42,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p73-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 169,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p74-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 109,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p75-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 35,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p74-1",
-              "p75-1",
-              "p76-1"
-            ],
-            "reason": "Rino remarks the evening air cooled down faster than expected"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p76-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 74,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p75-1",
-              "p76-1",
-              "p77-1"
-            ],
-            "reason": "Toya suggests wearing her new scarf to stay warm"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p77-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 17,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p76-1",
-              "p77-1",
-              "p78-1"
-            ],
-            "reason": "Rino thanks him and puts on the scarf"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p78-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 191,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p79-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 157,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p80-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 32,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p79-1",
-              "p80-1",
-              "p81-1"
-            ],
-            "reason": "Rino softly says today was very fun"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p81-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 53,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p82-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 100,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p81-1",
-              "p82-1",
-              "p83-1"
-            ],
-            "reason": "Toya agrees he feels recharged spending the day with her"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p83-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 84,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p82-1",
-              "p83-1",
-              "p84-1"
-            ],
-            "reason": "Rino notes she did not buy as much winter gear as she claimed"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p84-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 106,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p83-1",
-              "p84-1",
-              "p85-1"
-            ],
-            "reason": "Toya counts the aroma, scarf, and sweetest chestnut cake as worth it"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p85-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 34,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p84-1",
-              "p85-1",
-              "p86-1"
-            ],
-            "reason": "Rino squeaks asking him not to mention the cake again"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p86-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 62,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p87-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 79,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p88-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 146,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p89-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 36,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p88-1",
-              "p89-1",
-              "p90-1"
-            ],
-            "reason": "Toya notices Rino fingers curling and asks if her hands are cold"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p90-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 50,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p89-1",
-              "p90-1",
-              "p91-1"
-            ],
-            "reason": "Rino tries to brush off her cold hands shyly"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p91-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 104,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p92-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 107,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p93-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 45,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p92-1",
-              "p93-1",
-              "p94-1"
-            ],
-            "reason": "Toya asks her to wait one minute on the park bench"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p94-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 27,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p93-1",
-              "p94-1",
-              "p95-1"
-            ],
-            "reason": "Rino asks where he is going"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p95-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 59,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p94-1",
-              "p95-1",
-              "p96-1"
-            ],
-            "reason": "Toya points to the nearby vending machine"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p96-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 73,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p97-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 165,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p98-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 167,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p99-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 72,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p100-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 38,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p99-1",
-              "p100-1",
-              "p101-1"
-            ],
-            "reason": "Toya returns and hands a warm drink can to Rino"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p101-1",
+      "id": "p41-1",
       "segments": [
         {
           "start": 0,
@@ -1512,197 +680,27 @@
       ]
     },
     {
-      "id": "p102-1",
+      "id": "p42-1",
       "segments": [
         {
           "start": 0,
-          "end": 20,
+          "end": 67,
           "type": "dialogue",
           "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
-              "p101-1",
-              "p102-1",
-              "p103-1"
+              "p41-1",
+              "p42-1",
+              "p43-1"
             ],
-            "reason": "Rino asks surprisedly if it is hot chocolate"
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
           }
         }
       ]
     },
     {
-      "id": "p103-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 87,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p102-1",
-              "p103-1",
-              "p104-1"
-            ],
-            "reason": "Toya says something sweet and warm helps warm up quickly"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p104-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 112,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p105-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 58,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p104-1",
-              "p105-1",
-              "p106-1"
-            ],
-            "reason": "Rino warms her hands thanking Toya for knowing her well"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p106-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 105,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p107-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 15,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p106-1",
-              "p107-1",
-              "p108-1"
-            ],
-            "reason": "Toya asks if it tastes good"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p108-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 43,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p107-1",
-              "p108-1",
-              "p109-1"
-            ],
-            "reason": "Rino smiles saying it is perfectly sweet and warms her stomach"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p109-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 103,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p108-1",
-              "p109-1",
-              "p110-1"
-            ],
-            "reason": "Toya suggests walking slowly back to the station before dusk"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p110-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 19,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p109-1",
-              "p110-1",
-              "p111-1"
-            ],
-            "reason": "Rino agrees to head back"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p111-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 130,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p112-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 194,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p113-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 106,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p114-1",
+      "id": "p43-1",
       "segments": [
         {
           "start": 0,
@@ -1712,17 +710,447 @@
       ]
     },
     {
-      "id": "p115-1",
+      "id": "p44-1",
       "segments": [
         {
           "start": 0,
-          "end": 40,
+          "end": 31,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p43-1",
+              "p44-1",
+              "p45-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p45-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 115,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p116-1",
+      "id": "p46-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 39,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p47-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 80,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p48-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 12,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p47-1",
+              "p48-1",
+              "p49-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p49-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 85,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p50-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 28,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p49-1",
+              "p50-1",
+              "p51-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p51-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 34,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p50-1",
+              "p51-1",
+              "p52-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p52-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 104,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p51-1",
+              "p52-1",
+              "p53-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p53-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 34,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p54-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 33,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p53-1",
+              "p54-1",
+              "p55-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p55-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 66,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p54-1",
+              "p55-1",
+              "p56-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p56-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 4,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p55-1",
+              "p56-1",
+              "p57-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p57-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 65,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p58-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 40,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p57-1",
+              "p58-1",
+              "p59-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p59-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 97,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p60-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 1,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p61-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 104,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p62-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 18,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p61-1",
+              "p62-1",
+              "p63-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p63-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 53,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p62-1",
+              "p63-1",
+              "p64-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p64-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 14,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p63-1",
+              "p64-1",
+              "p65-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p65-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 139,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p66-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 28,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p65-1",
+              "p66-1",
+              "p67-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p67-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 53,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p66-1",
+              "p67-1",
+              "p68-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p68-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 70,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p67-1",
+              "p68-1",
+              "p69-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p69-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 64,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p68-1",
+              "p69-1",
+              "p70-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p70-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 30,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p69-1",
+              "p70-1",
+              "p71-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p71-1",
       "segments": [
         {
           "start": 0,
@@ -1732,17 +1160,327 @@
       ]
     },
     {
-      "id": "p117-1",
+      "id": "p72-1",
       "segments": [
         {
           "start": 0,
-          "end": 54,
+          "end": 32,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p71-1",
+              "p72-1",
+              "p73-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p73-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 39,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p72-1",
+              "p73-1",
+              "p74-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p74-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 73,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p118-1",
+      "id": "p75-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 25,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p74-1",
+              "p75-1",
+              "p76-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p76-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 18,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p75-1",
+              "p76-1",
+              "p77-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p77-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 36,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p76-1",
+              "p77-1",
+              "p78-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p78-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 113,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p79-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 20,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p78-1",
+              "p79-1",
+              "p80-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p80-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 53,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p79-1",
+              "p80-1",
+              "p81-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p81-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 29,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p82-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 33,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p81-1",
+              "p82-1",
+              "p83-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p83-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 61,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p84-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 15,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p83-1",
+              "p84-1",
+              "p85-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p85-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 21,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p84-1",
+              "p85-1",
+              "p86-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p86-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 71,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p85-1",
+              "p86-1",
+              "p87-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p87-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 16,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p86-1",
+              "p87-1",
+              "p88-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p88-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 159,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p89-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 37,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p90-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 64,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p91-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 43,
+          "type": "narration"
+        }
+      ]
+    },
+    {
+      "id": "p92-1",
       "segments": [
         {
           "start": 0,
@@ -1752,97 +1490,37 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p117-1",
-              "p118-1",
-              "p119-1"
+              "p91-1",
+              "p92-1",
+              "p93-1"
             ],
-            "reason": "Rino pauses surprised when Toya gently reaches for her left hand"
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
           }
         }
       ]
     },
     {
-      "id": "p119-1",
+      "id": "p93-1",
       "segments": [
         {
           "start": 0,
-          "end": 70,
+          "end": 49,
           "type": "dialogue",
           "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
-              "p118-1",
-              "p119-1",
-              "p120-1"
+              "p92-1",
+              "p93-1",
+              "p94-1"
             ],
-            "reason": "Toya explains her left hand has no warm can"
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
           }
         }
       ]
     },
     {
-      "id": "p120-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 96,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p121-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 50,
-          "type": "dialogue",
-          "speakerId": "toya",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p120-1",
-              "p121-1",
-              "p122-1"
-            ],
-            "reason": "Toya shyly asks to warm her hand on the walk to the station"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p122-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 163,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p123-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 9,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p122-1",
-              "p123-1",
-              "p124-1"
-            ],
-            "reason": "Rino whispers acceptance lacing her fingers with his"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p124-1",
+      "id": "p94-1",
       "segments": [
         {
           "start": 0,
@@ -1852,67 +1530,87 @@
       ]
     },
     {
-      "id": "p125-1",
+      "id": "p95-1",
       "segments": [
         {
           "start": 0,
-          "end": 22,
+          "end": 44,
           "type": "dialogue",
-          "speakerId": "rino",
+          "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
-              "p124-1",
-              "p125-1",
-              "p126-1"
+              "p94-1",
+              "p95-1",
+              "p96-1"
             ],
-            "reason": "Rino whispers leaning on him on the walk"
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
           }
         }
       ]
     },
     {
-      "id": "p126-1",
+      "id": "p96-1",
       "segments": [
         {
           "start": 0,
-          "end": 76,
+          "end": 69,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p127-1",
+      "id": "p97-1",
       "segments": [
         {
           "start": 0,
-          "end": 130,
+          "end": 9,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p96-1",
+              "p97-1",
+              "p98-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p98-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19,
+          "type": "dialogue",
+          "speakerId": "rino",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p97-1",
+              "p98-1",
+              "p99-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p99-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 124,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p128-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 125,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p129-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 213,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p130-1",
+      "id": "p100-1",
       "segments": [
         {
           "start": 0,
@@ -1922,211 +1620,181 @@
           "review": {
             "confirmed": true,
             "context": [
-              "p129-1",
-              "p130-1",
-              "p131-1"
+              "p99-1",
+              "p100-1",
+              "p101-1"
             ],
-            "reason": "Toya notes reluctantly they arrived at the station"
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
           }
         }
       ]
     },
     {
-      "id": "p131-1",
+      "id": "p101-1",
       "segments": [
         {
           "start": 0,
-          "end": 49,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p132-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 36,
+          "end": 24,
           "type": "dialogue",
           "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
-              "p131-1",
-              "p132-1",
-              "p133-1"
+              "p100-1",
+              "p101-1",
+              "p102-1"
             ],
-            "reason": "Rino agrees it went by too fast"
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
           }
         }
       ]
     },
     {
-      "id": "p133-1",
+      "id": "p102-1",
       "segments": [
         {
           "start": 0,
-          "end": 137,
+          "end": 62,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p134-1",
+      "id": "p103-1",
       "segments": [
         {
           "start": 0,
-          "end": 40,
+          "end": 31,
           "type": "dialogue",
           "speakerId": "toya",
           "review": {
             "confirmed": true,
             "context": [
-              "p133-1",
-              "p134-1",
-              "p135-1"
+              "p102-1",
+              "p103-1",
+              "p104-1"
             ],
-            "reason": "Toya asks her to message when she gets home"
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
           }
         }
       ]
     },
     {
-      "id": "p135-1",
+      "id": "p104-1",
       "segments": [
         {
           "start": 0,
-          "end": 29,
+          "end": 24,
           "type": "dialogue",
           "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
-              "p134-1",
-              "p135-1",
-              "p136-1"
+              "p103-1",
+              "p104-1",
+              "p105-1"
             ],
-            "reason": "Rino promises to message right away"
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
           }
         }
       ]
     },
     {
-      "id": "p136-1",
+      "id": "p105-1",
       "segments": [
         {
           "start": 0,
-          "end": 156,
+          "end": 77,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p137-1",
+      "id": "p106-1",
       "segments": [
         {
           "start": 0,
-          "end": 97,
+          "end": 93,
           "type": "dialogue",
           "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
-              "p136-1",
-              "p137-1",
-              "p138-1"
+              "p105-1",
+              "p106-1",
+              "p107-1"
             ],
-            "reason": "Rino softly thanks Toya for scarf, cake, hot chocolate, and holding hands"
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
           }
         }
       ]
     },
     {
-      "id": "p138-1",
+      "id": "p107-1",
       "segments": [
         {
           "start": 0,
-          "end": 75,
+          "end": 54,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p139-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 62,
-          "type": "dialogue",
-          "speakerId": "rino",
-          "review": {
-            "confirmed": true,
-            "context": [
-              "p138-1",
-              "p139-1",
-              "p140-1"
-            ],
-            "reason": "Rino whispers she was happiest today and says see you tomorrow"
-          }
-        }
-      ]
-    },
-    {
-      "id": "p140-1",
+      "id": "p108-1",
       "segments": [
         {
           "start": 0,
           "end": 48,
           "type": "dialogue",
-          "speakerId": "toya",
+          "speakerId": "rino",
           "review": {
             "confirmed": true,
             "context": [
-              "p139-1",
-              "p140-1",
-              "p141-1"
+              "p107-1",
+              "p108-1",
+              "p109-1"
             ],
-            "reason": "Toya wishes her a safe trip home until tomorrow"
+            "reason": "Context-reviewed dialogue speaker (rino) in Ch.81."
           }
         }
       ]
     },
     {
-      "id": "p141-1",
+      "id": "p109-1",
       "segments": [
         {
           "start": 0,
-          "end": 149,
+          "end": 42,
+          "type": "dialogue",
+          "speakerId": "toya",
+          "review": {
+            "confirmed": true,
+            "context": [
+              "p108-1",
+              "p109-1",
+              "p110-1"
+            ],
+            "reason": "Context-reviewed dialogue speaker (toya) in Ch.81."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p110-1",
+      "segments": [
+        {
+          "start": 0,
+          "end": 81,
           "type": "narration"
         }
       ]
     },
     {
-      "id": "p142-1",
+      "id": "p111-1",
       "segments": [
         {
           "start": 0,
-          "end": 106,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p143-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 173,
-          "type": "narration"
-        }
-      ]
-    },
-    {
-      "id": "p144-1",
-      "segments": [
-        {
-          "start": 0,
-          "end": 89,
+          "end": 72,
           "type": "narration"
         }
       ]
